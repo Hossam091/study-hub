@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discrete Mathematics · Lecture 9: The Basics of Counting</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#080e1c;--panel:#111a2d;--panel2:#17243b;--ink:#f4f7ff;--muted:#9daac3;--cyan:#5ee7f7;--violet:#a78bfa;--pink:#fb7185;--lime:#b9f27c;--line:#283753}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 5%,#1a2d4b 0,transparent 38%),var(--bg);color:var(--ink);font-family:Inter,sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer;color:inherit;border:1px solid var(--line);background:#15223a;border-radius:13px;padding:10px 14px;transition:.2s}button:hover{border-color:var(--cyan);transform:translateY(-1px)}button:focus-visible{outline:2px solid var(--cyan)}
+.app{height:100dvh;display:grid;grid-template-columns:260px 1fr;grid-template-rows:68px 1fr 66px;grid-template-areas:"side top" "side main" "side foot"}
+.top{grid-area:top;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid #24324a;background:#091120cc;backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#081020;font-weight:900}
+.topmeta{font-size:12px;color:var(--muted);letter-spacing:.14em}.topright{display:flex;align-items:center;gap:10px}
+.sidebar{grid-area:side;border-right:1px solid #24324a;background:#0a1222;padding:20px 14px;overflow:auto}
+.course-label{font-size:10px;color:#7484a3;letter-spacing:.2em;font-weight:800;padding:6px 10px 14px}
+.navitem{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:transparent;padding:10px;border-radius:12px;color:#9daac3;font-size:12px;margin:2px 0}
+.navitem .num{width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:#152139;font-size:10px;color:#8798b6}
+.navitem.active{background:#182743;color:#fff}.navitem.active .num{background:var(--cyan);color:#061322;font-weight:900}
+.navitem.done{color:#c5d1e8}.sidebottom{margin-top:22px;padding:14px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(140deg,#131f35,#0d1729)}
+.sidebottom strong{font-size:12px}.sidebottom p{font-size:11px;line-height:1.6;color:var(--muted)}
+.main{grid-area:main;position:relative;overflow-y:auto;overflow-x:hidden;padding:clamp(16px,3vw,42px);display:flex;align-items:flex-start;justify-content:center}
+.ambient{position:absolute;width:430px;height:430px;border-radius:50%;filter:blur(80px);opacity:.11;pointer-events:none;background:var(--violet);right:-100px;top:-130px;animation:float 9s ease-in-out infinite alternate}
+.slide{width:min(1120px,100%);min-height:min(690px,100%);height:auto;position:relative;display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(20px,4vw,56px);align-items:center;animation:enter .42s ease both}
+.slide.full{grid-template-columns:1fr}.copy{position:relative;z-index:2;min-width:0}.eyebrow{font-size:11px;letter-spacing:.22em;color:var(--cyan);font-weight:800;text-transform:uppercase;display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";height:2px;width:26px;background:var(--cyan)}
+h1{font-size:clamp(32px,4.5vw,64px);line-height:1.04;letter-spacing:-.045em;margin:18px 0 22px;font-weight:900}h1 .accent{background:linear-gradient(100deg,var(--cyan),var(--violet));-webkit-background-clip:text;color:transparent}
+.subtitle{font-size:clamp(15px,1.5vw,20px);line-height:1.6;color:#c1cce0;max-width:620px}
+ul.points{padding:0;margin:24px 0;list-style:none;display:grid;gap:12px}ul.points li{display:flex;gap:12px;align-items:flex-start;color:#dce5f7;line-height:1.55;font-size:clamp(13px,1.15vw,16px)}ul.points li:before{content:"";flex:0 0 8px;height:8px;margin-top:7px;border-radius:3px;background:var(--cyan);box-shadow:0 0 14px #5ee7f755}
+.note{margin-top:20px;padding:14px 16px;border-left:3px solid var(--violet);background:#141f34;border-radius:0 12px 12px 0;color:#aebdd7;font-size:13px;line-height:1.7}.note b{color:var(--violet)}
+.visual{height:min(530px,70vh);min-height:300px;border:1px solid #263955;border-radius:28px;background:linear-gradient(145deg,#14223aee,#0d1628f2);position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:0 30px 90px #0003}
+.visual:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:30px 30px;mask-image:linear-gradient(to bottom,black,transparent)}
+.visual .vlabel{position:absolute;top:20px;left:22px;font-size:10px;letter-spacing:.16em;color:#8192b1;font-weight:800;z-index:2}
+.visual svg{width:90%;height:84%;position:relative;z-index:1;overflow:visible}
+.caption{position:absolute;bottom:18px;left:22px;right:22px;color:#8090ad;font-size:11px;display:flex;justify-content:space-between;z-index:2}
+.pill{display:inline-flex;padding:7px 10px;border:1px solid #304363;border-radius:999px;color:#c4d1e9;font-size:11px;margin:4px 5px 0 0}
+.footer{grid-area:foot;border-top:1px solid #24324a;background:#091120dd;display:flex;align-items:center;gap:18px;padding:0 24px}
+.progress{height:4px;flex:1;background:#1d2a41;border-radius:20px;overflow:hidden}.progress>div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));width:0;transition:width .35s}
+.footnum{font-size:12px;color:var(--muted);min-width:65px}.controls{display:flex;gap:8px}.controls button{padding:9px 13px}.primary{background:var(--cyan);border-color:var(--cyan);color:#061322;font-weight:800}
+svg text{font-family:Inter,sans-serif}
+svg text .main{scroll-behavior:smooth;scrollbar-gutter:stable}.slide{padding-bottom:8px}
+@keyframes enter{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}@keyframes float{to{transform:translate(-70px,70px) scale(1.15)}}@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}@keyframes dash{to{stroke-dashoffset:-45}}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.mobilebar{display:none}.modal{position:fixed;inset:0;background:#020713dd;z-index:10;display:none;place-items:center;padding:20px;backdrop-filter:blur(10px)}.modal.open{display:grid}.modalbox{width:min(720px,100%);max-height:85vh;overflow:auto;border:1px solid var(--line);border-radius:24px;background:#101b30;padding:24px}.modalhead{display:flex;justify-content:space-between;align-items:center}.quizq{font-size:20px;font-weight:800;line-height:1.4;margin:22px 0}.answers{display:grid;gap:10px}.answers button{text-align:left}.answers button.correct{border-color:var(--lime);background:#1b382f}.answers button.wrong{border-color:var(--pink);background:#3b202d}.quizresult{margin-top:16px;color:var(--cyan)}
+@media(max-width:900px){.sidebar.mobile-open{display:block;position:fixed;z-index:20;top:58px;bottom:64px;left:0;width:min(300px,85vw);box-shadow:20px 0 50px #0008}.app{grid-template-columns:1fr;grid-template-rows:58px 1fr 64px;grid-template-areas:"top" "main" "foot"}.sidebar{display:none}.top{padding:0 14px}.topmeta{display:none}.main{padding:16px}.slide{grid-template-columns:1fr;grid-template-rows:auto minmax(200px,auto);gap:10px;overflow:visible;align-content:start}.slide.full{grid-template-rows:auto}.copy{padding:8px 4px}.eyebrow{font-size:12.5px}h1{font-size:clamp(29px,8vw,46px);margin:10px 0 12px}.subtitle{font-size:16px}.points{margin:14px 0!important;gap:7px!important}.points li{font-size:16.5px!important;line-height:1.45}.note{font-size:16px;padding:9px 11px;margin-top:10px;line-height:1.4}.visual{min-height:190px;height:clamp(220px,40vh,360px);border-radius:20px}.visual svg{width:80%;height:80%}.footer{padding:0 12px;gap:10px}.controls button{padding:9px 10px}.footnum{min-width:52px;font-size:10px}.topright button{padding:8px 10px;font-size:11px}.mobilebar{display:inline-flex}}
+@media(max-height:700px) and (min-width:901px){.slide{height:100%;gap:28px}.visual{height:95%;min-height:250px}h1{font-size:46px}.points{gap:8px}.note{margin-top:10px}}
+
+.codepanel{display:block;padding:0;overflow:hidden}
+.codepanel pre{margin:0;padding:18px 16px 32px;font:500 12.4px/1.66 ui-monospace,Menlo,Consolas,monospace;color:#cfdcf0;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;width:100%;box-sizing:border-box}
+.bnarrow{display:none}
+@media(min-width:901px){.bnarrow{display:none}.bwide{display:inline}}
+@media(max-width:900px){
+ .bwide{display:none}.bnarrow{display:inline}
+ .app{grid-template-rows:52px 1fr 56px}
+ .top{padding:0 11px}
+ .brand{font-size:11.5px;gap:8px;letter-spacing:0;white-space:nowrap;min-width:0}
+ .brand>div{white-space:nowrap;overflow:hidden}
+ .logo{width:29px;height:29px;border-radius:9px;font-size:12px;flex:0 0 29px}
+ .main{padding:7px 11px 2px;overflow:hidden;align-items:center}
+ .slide{grid-template-columns:1fr;grid-template-rows:auto auto;gap:6px;align-content:start;min-height:0;height:auto;padding-bottom:0}
+ .copy{padding:0}
+ .eyebrow{font-size:14px;letter-spacing:.12em;gap:7px}
+ .eyebrow:before{width:18px}
+ h1{font-size:clamp(23px,6.6vw,30px);margin:6px 0 7px;line-height:1.08;letter-spacing:-.03em}
+ .subtitle{font-size:15px;line-height:1.38}
+ ul.points{margin:5px 0!important;gap:4px!important}
+ ul.points li{font-size:15px!important;line-height:1.4;gap:7px}
+ ul.points li:before{flex:0 0 5px;height:5px;margin-top:4.5px;border-radius:2px}
+ .note{font-size:14.5px;padding:7px 9px;margin-top:7px;line-height:1.36;border-radius:0 8px 8px 0}
+ .visual{height:200px;min-height:0;border-radius:14px;align-self:stretch}
+ .visual svg{width:93%;height:89%}
+ .visual .vlabel{top:8px;left:9px;font-size:11.5px}
+ .caption{bottom:6px;left:9px;right:9px;font-size:11.5px}
+ .codepanel pre{font-size:calc(9.5px*var(--fit,1));line-height:1.5;padding:9px 10px 26px}
+ .footer{padding:0 9px;gap:8px}
+ .footnum{min-width:46px;font-size:9px}
+ .controls button{padding:8px 9px;font-size:11px}
+ .topright button{padding:7px 9px;font-size:10.5px}
+}
+</style></head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="logo">DM</div><div><span class="bwide">DISCRETE MATHEMATICS <span style="color:var(--cyan)">/</span> <span style="color:#8090ad;font-size:12px">ROSEN CH 6</span></span><span class="bnarrow">DISCRETE MATH <span style="color:#8090ad;font-size:10px">CH 6</span></span></div></div><div class="topmeta">LECTURE 9 · PRODUCT, SUM AND SUBTRACTION RULES</div><div class="topright"><button class="mobilebar" id="outlineBtn">☰ Slides</button><button id="quizBtn">✦ Quick quiz</button><button id="fullBtn" title="Fullscreen">⛶</button></div></header>
+<aside class="sidebar"><div class="course-label">LECTURE CONTENTS</div><div id="nav"></div><div class="sidebottom"><strong>✦ Study mode</strong><p>Move through the concepts, explore the diagrams, then test yourself with the quick quiz.</p><div class="pill" id="pillCount">36 concepts</div><div class="pill">Interactive diagrams</div></div></aside>
+<main class="main"><div class="ambient"></div><div class="slide" id="slide"></div></main>
+<footer class="footer"><div class="footnum" id="counter">01 / 36</div><div class="progress"><div id="progressFill"></div></div><div class="controls"><button id="prev">← <span class="desktop">Prev</span></button><button id="next" class="primary"><span class="desktop">Next</span> →</button></div></footer>
+</div>
+<div class="modal" id="quizModal"><div class="modalbox"><div class="modalhead"><div><div class="eyebrow">KNOWLEDGE CHECK</div><h2 style="margin:8px 0 0">Quick quiz</h2></div><button id="closeQuiz">✕</button></div><div id="quizContent"></div></div></div>
+<script>
+const slides=[{"section": "START HERE", "title": "The Basics of Counting", "kicker": "DISCRETE MATHEMATICS · LECTURE 9", "kind": "hero", "subtitle": "Rosen chapter 6, section 6.1: the product rule, the sum rule, the subtraction rule, and tree diagrams", "bullets": ["Discrete Mathematics · Lecture 9", "The Product Rule", "The Sum Rule", "The Subtraction Rule", "Tree Diagrams"], "note": "Counting answers one question: how many ways can this be done? The rules here let you count without listing every case.", "ht": "The Basics of <span class=\"accent\">Counting</span>", "hb": ["PRODUCT", "SUM", "SUBTRACT"], "hn": ["RULES", "TREES", "WAYS"]}, {"section": "ROADMAP", "title": "What We Will Explore", "kicker": "LECTURE ROADMAP", "kind": "roadmap", "bullets": ["The product rule and its many examples", "Counting functions, one-to-one functions and phone numbers", "The product rule in terms of sets", "The sum rule and disjoint sets", "Combining the sum and product rules: labels, passwords, IPv4 addresses", "The subtraction rule (inclusion-exclusion)", "Tree diagrams for choices and outcomes"], "note": "Section 6.1 is mostly examples: one idea, then a run of problems that need it."}, {"section": "PRODUCT RULE", "title": "The Product Rule", "kicker": "DEFINITION + EXAMPLE", "kind": "quote", "vis": {"t": "quote", "quote": "A procedure can be broken down into a sequence of two tasks. There are n₁ ways to do the first task and n₂ ways to do the second task. Then there are n₁ · n₂ ways to do the procedure.", "quoteLabel": "THE PRODUCT RULE", "items": [{"t": "Task 1", "d": "n₁ ways", "c": "cyan"}, {"t": "Task 2", "d": "n₂ ways", "c": "violet"}, {"t": "Together", "d": "n₁ · n₂ ways", "c": "lime"}]}, "bullets": ["Example: how many bit strings of length seven are there?", "Since each of the seven bits is either a 0 or a 1, the answer is 2⁷ = 128."], "note": "When one choice comes after another, multiply the numbers of choices."}, {"section": "PRODUCT RULE", "title": "Assigning Offices", "kicker": "EXAMPLE", "kind": "vflow", "vis": {"t": "vflow", "items": [{"t": "Mahmoud", "d": "An office can be assigned in 12 ways.", "c": "cyan"}, {"t": "Ali", "d": "An office different from Mahmoud’s: 11 ways.", "c": "violet"}, {"t": "Product rule", "d": "12 · 11 = 132 ways.", "c": "lime"}]}, "bullets": ["A new company with just two employees, Mahmoud and Ali, rents a floor of a building with 12 offices. How many ways are there to assign different offices to these two employees?", "The procedure consists of assigning an office to Mahmoud, then assigning Ali an office different from Mahmoud’s."], "note": "The second task has one fewer option because the first office is taken."}, {"section": "PRODUCT RULE", "title": "Labeling Theater Chairs", "kicker": "EXAMPLE", "kind": "cards", "vis": {"t": "cards", "cols": 2, "items": [{"t": "26 letters", "d": "One uppercase English letter.", "c": "cyan"}, {"t": "100 integers", "d": "A positive integer not exceeding 100.", "c": "violet"}]}, "bullets": ["The chairs of a theater are to be labeled with an uppercase English letter followed by a positive integer not exceeding 100. What is the largest number of chairs that can be labeled differently?", "Labeling a chair is two tasks: assign one of the 26 letters, then one of the 100 integers.", "26 · 100 = 2600, so the largest number of chairs that can be labeled differently is 2600."], "note": "Two independent choices multiply: 26 letters times 100 numbers."}, {"section": "PRODUCT RULE", "title": "Ports in a Data Center", "kicker": "EXAMPLE", "kind": "cards", "vis": {"t": "cards", "cols": 2, "items": [{"t": "32 computers", "d": "Each computer can be picked in 32 ways.", "c": "cyan"}, {"t": "24 ports", "d": "Each computer has 24 ports.", "c": "violet"}]}, "bullets": ["There are 32 computers in a data center in the cloud. Each of these computers has 24 ports. How many different computer ports are there in this data center?", "Choosing a port is two tasks: pick a computer, then pick a port on it. The number of ports is the same whichever computer is selected.", "32 · 24 = 768 ports."], "note": "It does not matter that the second task depends on the first: the count of options stays the same."}, {"section": "PRODUCT RULE", "title": "License Plates", "kicker": "EXAMPLE", "kind": "vflow", "vis": {"t": "vflow", "items": [{"t": "Three letters", "d": "26 · 26 · 26", "c": "cyan"}, {"t": "Three digits", "d": "10 · 10 · 10", "c": "violet"}, {"t": "Whole plate", "d": "26 · 26 · 26 · 10 · 10 · 10 = 17,576,000", "c": "lime"}]}, "bullets": ["How many different license plates can be made if each plate contains a sequence of three uppercase English letters followed by three digits?"], "note": "Six positions, each with its own number of choices, all multiplied."}, {"section": "PRODUCT RULE", "title": "Counting Functions", "kicker": "TWO FORMULAS", "kind": "cards", "vis": {"t": "cards", "cols": 2, "items": [{"t": "All functions: nᵐ", "d": "Each of the m domain elements picks one of the n codomain elements: n · n ·…· n.", "c": "cyan"}, {"t": "One-to-one: n(n−1)…(n−m+1)", "d": "a₁ has n choices, a₂ has n − 1, and so on.", "c": "violet"}]}, "bullets": ["How many functions are there from a set with m elements to a set with n elements?", "How many one-to-one functions are there from a set with m elements to one with n elements?"], "note": "A function is a choice for every input; one-to-one means no value gets reused."}, {"section": "PRODUCT RULE", "title": "The Telephone Numbering Plan", "kicker": "EXAMPLE · NANP", "kind": "table", "vis": {"t": "table", "head": ["Code", "Format", "Count"], "rows": [["Area code, old", "NYX", "8 · 2 · 10 = 160"], ["Area code, new", "NXX", "8 · 10 · 10 = 800"], ["Office code", "NNX", "8 · 8 · 10 = 640"], ["Station code", "XXXX", "10 · 10 · 10 · 10 = 10,000"]]}, "bullets": ["A telephone number is ten digits: a three-digit area code, a three-digit office code and a four-digit station code, with restrictions.", "X is a digit 0 through 9, N is a digit 2 through 9, and Y is a digit 0 or 1.", "Old plan numbers: 160 · 640 · 10,000 = 1,024,000,000.", "New plan numbers: 800 · 800 · 10,000 = 6,400,000,000."], "note": "Each block of digits is counted with the product rule, then the blocks are multiplied."}, {"section": "PRODUCT RULE", "title": "The Product Rule in Terms of Sets", "kicker": "CARTESIAN PRODUCT", "kind": "quote", "vis": {"t": "quote", "quote": "|A₁ × A₂ × … × Aₘ| = |A₁| · |A₂| · … · |Aₘ|", "quoteLabel": "PRODUCT RULE FOR SETS", "items": [{"t": "The task", "d": "Choosing an element in the Cartesian product is choosing an element in A₁, then in A₂, …, then in Aₘ.", "c": "cyan"}]}, "bullets": ["If A₁, A₂, …, Aₘ are finite sets, the number of elements in their Cartesian product is the product of the numbers of elements of each set."], "note": "The product rule restated in the language of sets."}, {"section": "SUM RULE", "title": "The Sum Rule", "kicker": "DEFINITION + EXAMPLE", "kind": "quote", "vis": {"t": "quote", "quote": "If a task can be done either in one of n₁ ways or in one of n₂ ways, where none of the set of n₁ ways is the same as any of the n₂ ways, then there are n₁ + n₂ ways to do the task.", "quoteLabel": "THE SUM RULE", "items": [{"t": "Faculty", "d": "37 members", "c": "cyan"}, {"t": "Majors", "d": "83 students", "c": "violet"}, {"t": "Representative", "d": "37 + 83 = 120 choices", "c": "lime"}]}, "bullets": ["Example: the mathematics department must choose either a student or a faculty member as a representative. How many choices are there if there are 37 faculty members and 83 mathematics majors, and no one is both?"], "note": "When the options are alternatives rather than steps, add instead of multiplying."}, {"section": "SUM RULE", "title": "The Sum Rule in Terms of Sets", "kicker": "DISJOINT SETS", "kind": "vflow", "vis": {"t": "vflow", "items": [{"t": "|A ∪ B| = |A| + |B|", "d": "As long as A and B are disjoint.", "c": "cyan"}, {"t": "|A₁ ∪ A₂ ∪ … ∪ Aₘ|", "d": "= |A₁| + |A₂| + … + |Aₘ| when Aᵢ ∩ Aⱼ = ∅ for all i, j.", "c": "violet"}, {"t": "Sets with elements in common", "d": "Handled by the subtraction rule.", "c": "lime"}]}, "bullets": ["The sum rule phrased in terms of sets requires the sets to have nothing in common."], "note": "No overlap means the sizes just add up."}, {"section": "SUM RULE", "title": "Choosing a Project", "kicker": "EXAMPLE", "kind": "cards", "vis": {"t": "cards", "cols": 3, "items": [{"t": "List 1", "d": "23 projects", "c": "cyan"}, {"t": "List 2", "d": "15 projects", "c": "violet"}, {"t": "List 3", "d": "19 projects", "c": "lime"}]}, "bullets": ["A student can choose a computer project from one of three lists containing 23, 15 and 19 possible projects. No project is on more than one list.", "Because no project is on more than one list, the sum rule gives 23 + 15 + 19 = 57 ways to choose a project."], "note": "Three separate lists, so the counts add."}, {"section": "SUM RULE", "title": "Combining the Sum and Product Rules", "kicker": "EXAMPLE · LABELS", "kind": "vflow", "vis": {"t": "vflow", "items": [{"t": "A single letter", "d": "26 labels", "c": "cyan"}, {"t": "A letter then a digit", "d": "26 · 10 = 260 labels", "c": "violet"}, {"t": "Either kind", "d": "26 + 26 · 10 = 286 labels", "c": "lime"}]}, "bullets": ["Suppose statement labels in a programming language can be either a single letter or a letter followed by a digit. Find the number of possible labels."], "note": "Multiply inside each shape of label, add across the shapes."}, {"section": "SUM RULE", "title": "Counting Passwords", "kicker": "EXAMPLE · AT LEAST ONE DIGIT", "kind": "table", "vis": {"t": "table", "head": ["Length", "Count", "Value"], "rows": [["6", "36⁶ − 26⁶", "1,867,866,560"], ["7", "36⁷ − 26⁷", "70,332,353,920"], ["8", "36⁸ − 26⁸", "2,612,282,842,880"]]}, "bullets": ["Each password is six to eight characters long, each character an uppercase letter or a digit, and each password must contain at least one digit.", "Let P be the total, with P₆, P₇ and P₈ the passwords of each length. By the sum rule P = P₆ + P₇ + P₈.", "For each length, count all letter-and-digit strings and subtract those made only of letters: P₆ = 36⁶ − 26⁶, P₇ = 36⁷ − 26⁷, P₈ = 36⁸ − 26⁸.", "P = 2,176,782,336 − 308,915,776 + 78,364,164,096 − 8,031,810,176 + 2,821,109,907,456 − 208,827,064,576 = 2,684,483,063,360."], "note": "\"At least one digit\" is counted by taking everything and removing the cases with no digit."}, {"section": "SUM RULE", "title": "Counting Internet Addresses", "kicker": "EXAMPLE · IPv4", "kind": "table", "vis": {"t": "table", "head": ["Class", "Netids", "Hostids", "Addresses"], "rows": [["A", "2⁷ − 1 = 127", "2²⁴ − 2 = 16,777,214", "2,130,706,178"], ["B", "2¹⁴ = 16,384", "2¹⁶ − 2 = 16,534", "1,073,709,056"], ["C", "2²¹ = 2,097,152", "2⁸ − 2 = 254", "532,676,608"]]}, "bullets": ["IPv4 uses 32 bits. Class A is a 0 followed by a 7-bit netid and a 24-bit hostid; Class B is 10 followed by a 14-bit netid and a 16-bit hostid; Class C is 110 followed by a 21-bit netid and an 8-bit hostid.", "1111111 is not available as the netid of a Class A network, and hostids of all 0s or all 1s are not available in any network.", "Total: 2,130,706,178 + 1,073,709,056 + 532,676,608 = 3,737,091,842, which is not enough today.", "The newer IPv6 protocol solves the problem of too few addresses."], "note": "Multiply netids by hostids inside a class, then add the classes."}, {"section": "SUBTRACTION RULE", "title": "The Subtraction Rule", "kicker": "DEFINITION", "kind": "quote", "vis": {"t": "quote", "quote": "If a task can be done either in one of n₁ ways or in one of n₂ ways, then the total number of ways to do the task is n₁ + n₂ minus the number of ways to do the task that are common to the two different ways.", "quoteLabel": "THE SUBTRACTION RULE", "items": [{"t": "Also known as", "d": "The principle of inclusion-exclusion.", "c": "cyan"}]}, "bullets": ["Use it when the two ways of doing the task can overlap."], "note": "Add both counts, then take back the cases you counted twice."}, {"section": "SUBTRACTION RULE", "title": "Counting Bit Strings", "kicker": "EXAMPLE · LENGTH EIGHT", "kind": "vflow", "vis": {"t": "vflow", "items": [{"t": "Start with 1", "d": "2⁷ = 128", "c": "cyan"}, {"t": "End with 00", "d": "2⁶ = 64", "c": "violet"}, {"t": "Both", "d": "2⁵ = 32", "c": "pink"}, {"t": "Answer", "d": "128 + 64 − 32 = 160", "c": "lime"}]}, "bullets": ["How many bit strings of length eight either start with a 1 bit or end with the two bits 00?", "The strings that start with 1 and end with 00 were counted in both groups, so they are subtracted once."], "note": "The overlap is the only thing that needs fixing."}, {"section": "TREE DIAGRAMS", "title": "Tree Diagrams", "kicker": "BRANCHES AND LEAVES", "kind": "vflow", "vis": {"t": "vflow", "items": [{"t": "A branch", "d": "Represents a possible choice.", "c": "cyan"}, {"t": "A leaf", "d": "Represents a possible outcome.", "c": "violet"}, {"t": "The count", "d": "The number of leaves is the number of outcomes.", "c": "lime"}]}, "bullets": ["Many counting problems can be solved with tree diagrams."], "note": "Draw the choices as branches and the results as the ends of the tree."}, {"section": "TREE DIAGRAMS", "title": "Stocking T-Shirts", "kicker": "EXAMPLE", "kind": "table", "vis": {"t": "table", "head": ["Size", "Colors", "Count"], "rows": [["S", "white, red, green, black", "4"], ["M", "white, red, green, black", "4"], ["L", "white, red, green, black", "4"], ["XL", "red, green, black", "3"], ["XXL", "green, black", "2"]]}, "bullets": ["T-shirts come in five sizes: S, M, L, XL and XXL. Each size comes in four colors (white, red, green and black), except XL, which comes only in red, green and black, and XXL, which comes only in green and black.", "What is the minimum number of shirts the campus bookstore needs to stock to have one of each size and color available?", "Reading the leaves of the tree diagram gives 4 + 4 + 4 + 3 + 2, so the store must stock 17 T-shirts."], "note": "The tree has one leaf per shirt that must be on the shelf."}, {"section": "WRAP-UP", "title": "What to Remember", "kicker": "SUMMARY", "kind": "roadmap", "bullets": ["Sequence of tasks: multiply (product rule)", "Alternatives that do not overlap: add (sum rule)", "Alternatives that overlap: add and subtract the overlap (subtraction rule)", "A function is a choice for each input: nᵐ functions", "A tree diagram turns choices into leaves you can count"], "note": "Four rules and one picture cover every example in this section."}, {"kind": "end", "title": "End of Lecture 9", "kicker": "END OF PART 1", "subtitle": "Counting continues with the pigeonhole principle, permutations and combinations.", "section": "END", "bullets": []}];
+
+
+let current=0;
+const $=s=>document.querySelector(s);
+const C={cyan:'#5ee7f7',violet:'#a78bfa',pink:'#fb7185',lime:'#b9f27c',blue:'#7aa7ff'};
+const PAL=['cyan','violet','pink','lime','blue'];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function col(c){return C[c]||C.cyan}
+const GLY={
+'\u2229':"M10 96 V52 A40 40 0 0 1 90 52 V96",
+'\u222a':"M10 4 V48 A40 40 0 0 0 90 48 V4",
+'\u2286':"M80 14 A36 36 0 1 0 80 86 M22 94 H84",
+'\u2287':"M20 14 A36 36 0 1 1 20 86 M16 94 H78",
+'\u2208':"M74 18 A34 34 0 1 0 74 82 M30 50 H68",
+'\u2209':"M74 18 A34 34 0 1 0 74 82 M30 50 H68 M16 84 L84 16",
+'\u2205':"M50 14 A36 36 0 1 0 50 86 A36 36 0 1 0 50 14 M24 76 L76 24",
+'\u03a3':"M82 14 H20 L58 50 L20 86 H82",
+'\u2211':"M84 8 H18 L56 50 L18 92 H84"
+};
+const GLYRE=/[\u2229\u222a\u2286\u2287\u2208\u2209\u2205\u03a3\u2211]/g;
+function glySvg(c){return `<svg class="osvg" viewBox="0 0 100 100" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><path d="${GLY[c]}" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+function mop(h){return String(h).replace(GLYRE,c=>glySvg(c))}
+function fixGlyphs(root){
+  const t=root.querySelector('.visual svg'); if(!t)return;
+  t.querySelectorAll('text').forEach(tx=>{
+    if(!GLYRE.test(tx.textContent))return;
+    tx.querySelectorAll('tspan').forEach(tp=>{
+      const s=tp.textContent; if(!GLYRE.test(s))return;
+      const parts=[]; let buf='';
+      for(const ch of s){ if(GLY[ch]){ if(buf){parts.push({t:buf});buf='';} parts.push({g:ch}); } else buf+=ch; }
+      if(buf)parts.push({t:buf});
+      const fs=parseFloat(getComputedStyle(tp).fontSize)||12;
+      tp.textContent='';
+      const marks=[];
+      parts.forEach(p=>{
+        const el=document.createElementNS('http://www.w3.org/2000/svg','tspan');
+        el.textContent=p.g||p.t;
+        if(p.g)el.setAttribute('opacity','0');
+        tp.appendChild(el);
+        if(p.g)marks.push({el:el,c:p.g});
+      });
+      marks.forEach(m=>{
+        try{
+          const pos=m.el.getStartPositionOfChar(0);
+          const h=fs*0.86;
+          const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+          path.setAttribute('d',GLY[m.c]);
+          path.setAttribute('fill','none');
+          path.setAttribute('stroke','currentColor');
+          path.setAttribute('stroke-width','12');
+          path.setAttribute('stroke-linecap','round');
+          path.setAttribute('stroke-linejoin','round');
+          path.setAttribute('data-gly','1');
+          path.setAttribute('transform',`translate(${pos.x},${pos.y-h}) scale(${h/100})`);
+          tx.parentNode.appendChild(path);
+        }catch(e){}
+      });
+    });
+  });
+}
+function wrap(t,max){t=String(t).replace(/\s+·/g,'\u00a0·');const w=String(t).split(/\s+/),out=[];let l='';for(const x of w){if(l&&(l+' '+x).length>max){out.push(l);l=x}else l=l?l+' '+x:x}if(l)out.push(l);return out}
+function txt(x,y,lines,o){o=o||{};const s=o.s||12,c=o.c||'#dce5f7',a=o.a||'start',w=o.w||600,lh=o.lh||s*1.3;
+ if(!lines||!lines.length)return '';
+ return `<text x="${x}" y="${y}" font-size="${s}" fill="${c}" font-weight="${w}" text-anchor="${a}">`+lines.map((l,i)=>`<tspan x="${x}" dy="${i?lh:0}">${esc(l)}</tspan>`).join('')+`</text>`}
+function panel(x,y,w,h,r,stroke,fill){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r||13}" fill="${fill||'#17263f'}" stroke="${stroke||'#2b3d5c'}"/>`}
+function node(x,y,label,c,r){c=col(c);r=r||26;return `<circle cx="${x}" cy="${y}" r="${r+7}" fill="${c}" opacity=".08"/><circle cx="${x}" cy="${y}" r="${r}" fill="#14233b" stroke="${c}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${r-6}" fill="${c}" opacity=".14"/><text x="${x}" y="${y+4}" fill="#f4f7ff" font-size="${r>24?11:9}" font-weight="800" text-anchor="middle">${esc(label)}</text>`}
+
+function draw(v,s){
+ const t=v&&v.t;let o='';
+ if(t==='flow'){
+   const it=v.items||[],n=it.length,gap=12,bw=(452-(n-1)*gap)/n,y=155,h=92;
+   it.forEach((x,i)=>{const bx=24+i*(bw+gap),c=col(x.c||PAL[i%5]);
+     o+=panel(bx,y,bw,h,13,c+'55');
+     o+=txt(bx+bw/2,y+30,wrap(x.t,Math.max(9,Math.floor(bw/7))).slice(0,2),{s:11.5,w:800,c:'#f4f7ff',a:'middle',lh:13});
+     if(x.d)o+=txt(bx+bw/2,y+62,wrap(x.d,Math.max(8,Math.floor(bw/5.2))).slice(0,2),{s:9,c:'#9daac3',a:'middle',lh:10.5});
+     if(i<n-1)o+=`<path d="M${bx+bw+1} ${y+h/2} l9 -4 l0 8 z" fill="#334765"/>`;});
+   o+=txt(250,330,['Digital steps, one artefact at a time'],{s:9.5,c:'#6f82a3',a:'middle'});
+   return o;
+ }
+ if(t==='vflow'){
+   const it=v.items||[],n=it.length,g=8,h=(350-(n-1)*g)/n;
+   it.forEach((x,i)=>{const y=26+i*(h+g),c=col(x.c||PAL[i%5]);
+     o+=panel(34,y,432,h,12,c+'44');
+     o+=`<circle cx="62" cy="${y+h/2}" r="15" fill="${c}" opacity=".16"/><text x="62" y="${y+h/2+4.5}" text-anchor="middle" font-size="12" font-weight="900" fill="${c}">${i+1}</text>`;
+     const tl=wrap(x.t,26).slice(0,2);
+     const dl=x.d?wrap(x.d,34).slice(0,2):[];
+     const lh1=25,lh2=22;
+     const bh=tl.length*lh1+(dl.length?dl.length*lh2+6:0);
+     const top=y+h/2-bh/2;
+     o+=txt(90,top+16,tl,{s:22,w:750,c:'#f4f7ff',lh:lh1});
+     if(dl.length)o+=txt(90,top+tl.length*lh1+14,dl,{s:20,c:'#9fb0cc',lh:lh2});
+   });
+   return o;
+ }
+ if(t==='cards'){
+   const it=v.items||[],n=it.length;
+   const longT=it.some(function(x){return String(x.t).length>16});
+   const cols=(n<=1||longT||n===3)?1:2,rows=Math.ceil(n/cols),gx=12,gy=12;
+   const cw=(452-(cols-1)*gx)/cols,ch=(350-(rows-1)*gy)/rows,y0=25;
+   it.forEach((x,i)=>{const cx=24+(i%cols)*(cw+gx),cy=y0+Math.floor(i/cols)*(ch+gy),c=col(x.c||PAL[i%5]);
+     o+=panel(cx,cy,cw,ch,14,c+'55','#16253d');
+     const tl=wrap(x.t,Math.max(9,Math.floor((cw-46)/14))).slice(0,3);
+     const dl=x.d?wrap(x.d,Math.max(10,Math.floor((cw-30)/11.5))).slice(0,7):[];
+     const bh=tl.length*29+(dl.length?dl.length*24+8:0);
+     const top=cy+Math.max(16,(ch-bh)/2);
+     o+=`<circle cx="${cx+20}" cy="${top+11}" r="6" fill="${c}"/>`;
+     o+=txt(cx+34,top+20,tl,{s:26,w:800,c:'#f4f7ff',lh:29});
+     if(dl.length)o+=txt(cx+16,top+tl.length*29+10,dl,{s:21,c:'#a9b8d2',w:500,lh:24});
+   });
+   return o;
+ }
+ if(t==='table'){
+   const head=v.head||[],rows=v.rows||[],all=head.length?[head].concat(rows):rows,n=all.length;
+   const cols=Math.max.apply(null,all.map(r=>r.length));
+   const x0=24,w=452,cw0=cols>2?112:140,cwr=(w-cw0-16)/Math.max(1,cols-1);
+   const h=Math.min(72,(326-(n-1)*6)/n);
+   all.forEach((r,i)=>{const y=26+i*(h+6),isHead=head.length>0&&i===0;
+     o+=`<rect x="${x0}" y="${y}" width="${w}" height="${h}" rx="9" fill="${(i%2)?'#152238':'#17263f'}" stroke="#2b3d5c"/>`;
+     let cx=x0+14;
+     r.forEach((cell,ci)=>{
+       const span=ci===0?cw0:cwr,avail=span*(ci===r.length-1?(cols-r.length+1):1);
+       const maxc=Math.max(5,Math.floor((avail-10)/10.5));
+       o+=txt(cx,y+h/2+7,wrap(cell,maxc).slice(0,2),{s:21,w:ci===0?800:600,c:(isHead||ci===0)?'#5ee7f7':'#cfd9ec',lh:23});
+       cx+=span;});
+   });
+   return o;
+ }
+ if(t==='checklist'){
+   const it=v.items||[],n=it.length,h=Math.min(84,(354-(n-1)*8)/n);
+   it.forEach((x,i)=>{const y=26+i*(h+6),c=col(x.c||PAL[i%5]);
+     o+=`<rect x="26" y="${y}" width="448" height="${h}" rx="11" fill="#16253d" stroke="${c}" stroke-opacity=".45"/>`;
+     o+=`<circle cx="52" cy="${y+h/2}" r="13" fill="${c}" opacity=".16"/><path d="M46 ${y+h/2} l4 5 l8 -9" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+     const tl=wrap(x.t,13).slice(0,2);
+     o+=txt(76,y+h/2+(tl.length>1?-10:6),tl,{s:21,w:800,c:'#f4f7ff',lh:24});
+     const dl=wrap(x.d,34).slice(0,3);
+     if(dl.length)o+=txt(210,y+h/2+(dl.length>1?-22:6),dl,{s:19,c:'#a9b8d2',lh:22});
+   });
+   return o;
+ }
+ if(t==='tree'){
+   const it=v.items||[],n=it.length;
+   o+=panel(150,40,200,58,14,'#5ee7f777');
+   o+=txt(250,76,[v.root],{s:13,w:900,c:'#f4f7ff',a:'middle'});
+   const cw=132,gap=(452-n*cw)/(n-1||1);
+   it.forEach((x,i)=>{const cx=26+i*(cw+(n>1?(452-n*cw)/(n-1):0))+cw/2,cy=265,c=col(x.c);
+     o+=`<path d="M250 98 C250 190 ${cx} 170 ${cx} 228" fill="none" stroke="${c}" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 6"/>`;
+     o+=panel(cx-cw/2,cy,cw,74,14,c+'66','#16253d');
+     o+=txt(cx,cy+34,wrap(x.t,18).slice(0,1),{s:12.5,w:800,c:'#fff',a:'middle'});
+     o+=`<circle cx="${cx}" cy="${cy+52}" r="3" fill="${c}"/>`;
+   });
+   return o;
+ }
+ if(t==='hub'){
+   const it=v.items||[],n=it.length,cx=250,cy=196,R=124;
+   it.forEach((x,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,px=cx+Math.cos(a)*R,py=cy+Math.sin(a)*R;
+     o+=`<line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="#334765" stroke-dasharray="4 6"/>`;
+     o+=node(px,py,'',PAL[i%5],30);
+     o+=txt(px,py+3,wrap(x,11).slice(0,2),{s:8.6,w:800,c:'#f4f7ff',a:'middle',lh:9.4});
+   });
+   o+=`<circle cx="${cx}" cy="${cy}" r="62" fill="#16253d" stroke="#5ee7f7" stroke-width="1.5" opacity=".95"/>`;
+   o+=txt(cx,cy-4,wrap(v.center[0],12),{s:12,w:900,c:'#5ee7f7',a:'middle'});
+   o+=txt(cx,cy+14,wrap(v.center[1],12),{s:9,w:800,c:'#9daac3',a:'middle'});
+   return o;
+ }
+ if(t==='cycle'){
+   const it=v.items||[],n=it.length,cx=250,cy=192,R=116;
+   o+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#334765" stroke-dasharray="5 8"/>`;
+   o+=`<circle cx="${cx}" cy="${cy}" r="50" fill="#16253d" stroke="#5ee7f7" stroke-opacity=".5"/>`;
+   o+=txt(cx,cy-2,['RE'],{s:15,w:900,c:'#5ee7f7',a:'middle'});
+   o+=txt(cx,cy+16,['PROCESS'],{s:8.5,w:800,c:'#9daac3',a:'middle'});
+   it.forEach((x,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,px=cx+Math.cos(a)*R,py=cy+Math.sin(a)*R,c=col(x.c||PAL[i%5]);
+     o+=`<circle cx="${px}" cy="${py}" r="34" fill="#17263f" stroke="${c}" stroke-width="1.6"/>`;
+     o+=txt(px,py-2,wrap(x.t,11).slice(0,2),{s:8.6,w:800,c:'#f4f7ff',a:'middle',lh:9.4});
+   });
+   return o;
+ }
+ if(t==='ladder'){
+   const it=v.items||[],n=it.length;
+   o+=`<path d="M96 352 V58" stroke="#334765" stroke-width="2"/><path d="M96 54 l-5 10 h10 z" fill="#334765"/>`;
+   o+=txt(74,206,['MORE','DETAIL'],{s:8,c:'#6f82a3',a:'middle',w:800,lh:10});
+   it.forEach((x,i)=>{const y=296-i*66,w=140+i*50,c=col(x.c||PAL[i%5]);
+     o+=panel(268-w/2,y,w,50,12,c+'55');
+     o+=txt(268,y+28,wrap(x.t,Math.floor(w/7)).slice(0,2),{s:10,w:800,c:'#f4f7ff',a:'middle',lh:11.5});
+   });
+   return o;
+ }
+ if(t==='quote'){
+   const it=v.items||[];
+   const qtxt=String(v.quote||'');
+   const ql=wrap(qtxt,qtxt.length>150?40:46).slice(0,9);
+   const qh=Math.max(66,66+(ql.length-1)*26);
+   o+=panel(24,20,452,qh,18,'#5ee7f766','#132033');
+   o+=txt(44,46,[v.quoteLabel||'QUOTE'],{s:19,w:800,c:'#5ee7f7'});
+   o+=txt(44,76,ql,{s:21,c:'#e6eefb',lh:26});
+   let qy=20+qh+12;
+   it.forEach(function(x,i){const c=col(x.c||PAL[i%5]);
+     const tl=wrap(x.t,38).slice(0,2),dl=x.d?wrap(x.d,42).slice(0,3):[];
+     const ih=16+tl.length*27+(dl.length?dl.length*25+4:0)+14;
+     if(qy+ih>340)return;
+     o+=panel(24,qy,452,ih,14,c+'55','#16253d');
+     o+=`<circle cx="46" cy="${qy+26}" r="6" fill="${c}"/>`;
+     o+=txt(64,qy+34,tl,{s:24,w:800,c:c,lh:27});
+     if(dl.length)o+=txt(64,qy+34+tl.length*27,dl,{s:22,c:'#a9b8d2',lh:25});
+     qy+=ih+10;
+   });
+   return o;
+ }
+ if(t==='cards'){
+   const it=v.items||[],n=it.length;
+   const longT=it.some(function(x){return String(x.t).length>16});
+   const cols=(n<=1||longT||n===3)?1:2,rows=Math.ceil(n/cols),gx=12,gy=12;
+   const cw=(452-(cols-1)*gx)/cols,ch=(350-(rows-1)*gy)/rows,y0=25;
+   it.forEach((x,i)=>{const cx=24+(i%cols)*(cw+gx),cy=y0+Math.floor(i/cols)*(ch+gy),c=col(x.c||PAL[i%5]);
+     o+=panel(cx,cy,cw,ch,14,c+'55','#16253d');
+     const tl=wrap(x.t,Math.max(9,Math.floor((cw-46)/14))).slice(0,3);
+     const dl=x.d?wrap(x.d,Math.max(10,Math.floor((cw-30)/11.5))).slice(0,7):[];
+     const bh=tl.length*29+(dl.length?dl.length*24+8:0);
+     const top=cy+Math.max(16,(ch-bh)/2);
+     o+=`<circle cx="${cx+20}" cy="${top+11}" r="6" fill="${c}"/>`;
+     o+=txt(cx+34,top+20,tl,{s:26,w:800,c:'#f4f7ff',lh:29});
+     if(dl.length)o+=txt(cx+16,top+tl.length*29+10,dl,{s:21,c:'#a9b8d2',w:500,lh:24});
+   });
+   return o;
+ }
+ if(t==='table'){
+   const head=v.head||[],rows=v.rows||[],all=head.length?[head].concat(rows):rows,n=all.length;
+   const cols=Math.max.apply(null,all.map(r=>r.length));
+   const x0=24,w=452,cw0=cols>2?112:140,cwr=(w-cw0-16)/Math.max(1,cols-1);
+   const h=Math.min(72,(326-(n-1)*6)/n);
+   all.forEach((r,i)=>{const y=26+i*(h+6),isHead=head.length>0&&i===0;
+     o+=`<rect x="${x0}" y="${y}" width="${w}" height="${h}" rx="9" fill="${(i%2)?'#152238':'#17263f'}" stroke="#2b3d5c"/>`;
+     let cx=x0+14;
+     r.forEach((cell,ci)=>{
+       const span=ci===0?cw0:cwr,avail=span*(ci===r.length-1?(cols-r.length+1):1);
+       const maxc=Math.max(5,Math.floor((avail-10)/10.5));
+       o+=txt(cx,y+h/2+7,wrap(cell,maxc).slice(0,2),{s:21,w:ci===0?800:600,c:(isHead||ci===0)?'#5ee7f7':'#cfd9ec',lh:23});
+       cx+=span;});
+   });
+   return o;
+ }
+ if(t==='checklist'){
+   const it=v.items||[],n=it.length,h=Math.min(84,(354-(n-1)*8)/n);
+   it.forEach((x,i)=>{const y=26+i*(h+6),c=col(x.c||PAL[i%5]);
+     o+=`<rect x="26" y="${y}" width="448" height="${h}" rx="11" fill="#16253d" stroke="${c}" stroke-opacity=".45"/>`;
+     o+=`<circle cx="52" cy="${y+h/2}" r="13" fill="${c}" opacity=".16"/><path d="M46 ${y+h/2} l4 5 l8 -9" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+     const tl=wrap(x.t,13).slice(0,2);
+     o+=txt(76,y+h/2+(tl.length>1?-10:6),tl,{s:21,w:800,c:'#f4f7ff',lh:24});
+     const dl=wrap(x.d,34).slice(0,3);
+     if(dl.length)o+=txt(210,y+h/2+(dl.length>1?-22:6),dl,{s:19,c:'#a9b8d2',lh:22});
+   });
+   return o;
+ }
+ if(t==='tree'){
+   const it=v.items||[],n=it.length;
+   o+=panel(150,40,200,58,14,'#5ee7f777');
+   o+=txt(250,76,[v.root],{s:13,w:900,c:'#f4f7ff',a:'middle'});
+   const cw=132,gap=(452-n*cw)/(n-1||1);
+   it.forEach((x,i)=>{const cx=26+i*(cw+(n>1?(452-n*cw)/(n-1):0))+cw/2,cy=265,c=col(x.c);
+     o+=`<path d="M250 98 C250 190 ${cx} 170 ${cx} 228" fill="none" stroke="${c}" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 6"/>`;
+     o+=panel(cx-cw/2,cy,cw,74,14,c+'66','#16253d');
+     o+=txt(cx,cy+34,wrap(x.t,18).slice(0,1),{s:12.5,w:800,c:'#fff',a:'middle'});
+     o+=`<circle cx="${cx}" cy="${cy+52}" r="3" fill="${c}"/>`;
+   });
+   return o;
+ }
+ if(t==='hub'){
+   const it=v.items||[],n=it.length,cx=250,cy=196,R=124;
+   it.forEach((x,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,px=cx+Math.cos(a)*R,py=cy+Math.sin(a)*R;
+     o+=`<line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="#334765" stroke-dasharray="4 6"/>`;
+     o+=node(px,py,'',PAL[i%5],30);
+     o+=txt(px,py+3,wrap(x,11).slice(0,2),{s:8.6,w:800,c:'#f4f7ff',a:'middle',lh:9.4});
+   });
+   o+=`<circle cx="${cx}" cy="${cy}" r="62" fill="#16253d" stroke="#5ee7f7" stroke-width="1.5" opacity=".95"/>`;
+   o+=txt(cx,cy-4,wrap(v.center[0],12),{s:12,w:900,c:'#5ee7f7',a:'middle'});
+   o+=txt(cx,cy+14,wrap(v.center[1],12),{s:9,w:800,c:'#9daac3',a:'middle'});
+   return o;
+ }
+ if(t==='cycle'){
+   const it=v.items||[],n=it.length,cx=250,cy=192,R=116;
+   o+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#334765" stroke-dasharray="5 8"/>`;
+   o+=`<circle cx="${cx}" cy="${cy}" r="50" fill="#16253d" stroke="#5ee7f7" stroke-opacity=".5"/>`;
+   o+=txt(cx,cy-2,['RE'],{s:15,w:900,c:'#5ee7f7',a:'middle'});
+   o+=txt(cx,cy+16,['PROCESS'],{s:8.5,w:800,c:'#9daac3',a:'middle'});
+   it.forEach((x,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,px=cx+Math.cos(a)*R,py=cy+Math.sin(a)*R,c=col(x.c||PAL[i%5]);
+     o+=`<circle cx="${px}" cy="${py}" r="34" fill="#17263f" stroke="${c}" stroke-width="1.6"/>`;
+     o+=txt(px,py-2,wrap(x.t,11).slice(0,2),{s:8.6,w:800,c:'#f4f7ff',a:'middle',lh:9.4});
+   });
+   return o;
+ }
+ if(t==='ladder'){
+   const it=v.items||[],n=it.length;
+   o+=`<path d="M96 352 V58" stroke="#334765" stroke-width="2"/><path d="M96 54 l-5 10 h10 z" fill="#334765"/>`;
+   o+=txt(74,206,['MORE','DETAIL'],{s:8,c:'#6f82a3',a:'middle',w:800,lh:10});
+   it.forEach((x,i)=>{const y=296-i*66,w=140+i*50,c=col(x.c||PAL[i%5]);
+     o+=panel(268-w/2,y,w,50,12,c+'55');
+     o+=txt(268,y+28,wrap(x.t,Math.floor(w/7)).slice(0,2),{s:10,w:800,c:'#f4f7ff',a:'middle',lh:11.5});
+   });
+   return o;
+ }
+ }
+
+/* ===== extra figure engine: usecase / seq / act / cls ===== */
+const HOLLOW='#152239';
+function _ln(x1,y1,x2,y2,c,dash,w){return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="${w||1.8}" ${dash?`stroke-dasharray="${dash}"`:''}/>`}
+function _ah(x,y,ang,c,kind){
+  const s=8.5,a1=ang-0.44,a2=ang+0.44;
+  const p2=[x-s*Math.cos(a1),y-s*Math.sin(a1)],p3=[x-s*Math.cos(a2),y-s*Math.sin(a2)];
+  const pts=`${x.toFixed(1)},${y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)} ${p3[0].toFixed(1)},${p3[1].toFixed(1)}`;
+  if(kind==='hollow')return `<polygon points="${pts}" fill="${HOLLOW}" stroke="${c}" stroke-width="1.5"/>`;
+  return `<polygon points="${pts}" fill="${c}"/>`;
+}
+function _dia(x,y,ang,c,filled){
+  const s=8.5,w=4.6;
+  const bx=x-s*Math.cos(ang),by=y-s*Math.sin(ang);
+  const nx=-Math.sin(ang)*w,ny=Math.cos(ang)*w;
+  return `<polygon points="${x.toFixed(1)},${y.toFixed(1)} ${(bx+nx).toFixed(1)},${(by+ny).toFixed(1)} ${(x-2*s*Math.cos(ang)).toFixed(1)},${(y-2*s*Math.sin(ang)).toFixed(1)} ${(bx-nx).toFixed(1)},${(by-ny).toFixed(1)}" fill="${filled?c:HOLLOW}" stroke="${c}" stroke-width="1.4"/>`;
+}
+function _actor(x,y,c,label,sub){
+  let o=`<circle cx="${x}" cy="${y-18}" r="7" fill="none" stroke="${c}" stroke-width="2"/>`;
+  o+=_ln(x,y-11,x,y+4,c,null,2)+_ln(x-11,y-6,x+11,y-6,c,null,2)+_ln(x,y+4,x-9,y+18,c,null,2)+_ln(x,y+4,x+9,y+18,c,null,2);
+  if(label)o+=txt(x,y+34,wrap(label,13).slice(0,2),{s:9.4,w:800,c:'#dce5f7',a:'middle',lh:10.8});
+  if(sub)o+=txt(x,y+34+(wrap(label,13).slice(0,2).length>1?11:0),[sub],{s:8,c:'#8192b1',a:'middle'});
+  return o;
+}
+function _ell(cx,cy,rx,ry,c,label){
+  let o=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${HOLLOW}" stroke="${c}" stroke-width="1.8"/>`;
+  const ls=wrap(label,Math.floor(rx/3.1)).slice(0,3);
+  o+=txt(cx,cy+4-(ls.length-1)*5.6,ls,{s:9.6,w:700,c:'#eaf1fb',a:'middle',lh:11.2});
+  return o;
+}
+function _trim(f,t,rx,ry){const ang=Math.atan2(t.y-f.y,t.x-f.x);const k=Math.min(Math.abs(rx/Math.cos(ang)||1e6),Math.abs(ry/Math.sin(ang)||1e6));return {ang,sx:f.x+k*Math.cos(ang),sy:f.y+k*Math.sin(ang),ex:t.x-k*Math.cos(ang),ey:t.y-k*Math.sin(ang)}}
+
+function figUC(v){
+  const b=v.b||[170,34,200,332];
+  let o=panel(b[0],b[1],b[2],b[3],16,'#31445f','#0f1c31');
+  o+=txt(b[0]+b[2]/2,b[1]+22,[v.bn||'SYSTEM'],{s:9.6,w:800,c:'#8192b1',a:'middle'});
+  const A=v.a||[],Cs=v.cs||[];
+  (v.as||[]).forEach(p=>{const a=A[p[0]],c=Cs[p[1]];if(!a||!c)return;
+    const dx=c.x-a.x,dy=c.y-a.y,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+    o+=_ln(a.x+14*ux,a.y-2+14*uy,c.x-60*ux,c.y-30*uy,'#5b7291',null,1.6);});
+  (v.ga||[]).forEach(p=>{const ch=A[p[0]],pa=A[p[1]];if(!ch||!pa)return;
+    const ang=Math.atan2(pa.y-ch.y,pa.x-ch.x);
+    o+=_ln(ch.x+12*Math.cos(ang),ch.y+12*Math.sin(ang),pa.x-14*Math.cos(ang),pa.y-14*Math.sin(ang),'#b9f27c',null,1.6);
+    o+=_ah(pa.x-14*Math.cos(ang),pa.y-14*Math.sin(ang),ang,'#b9f27c','hollow');});
+  let labs='';
+  const rel=(p,c,kind)=>{const f=Cs[p[0]],t=Cs[p[1]];if(!f||!t)return '';
+    const g=_trim(f,t,60,30);
+    const lab=kind==='inc'?'\u00abinclude\u00bb':'\u00abextend\u00bb';
+    {const mx=(g.sx+g.ex)/2,my=(g.sy+g.ey)/2,pw=lab.length*5.4+14;
+     labs+=`<rect x="${(mx-pw/2).toFixed(1)}" y="${(my-9).toFixed(1)}" width="${pw.toFixed(1)}" height="14" rx="7" fill="#0c1626" opacity=".92" stroke="${c}" stroke-opacity=".45"/>`;
+     labs+=txt(mx,my+2,[lab],{s:10.2,w:900,c:c,a:'middle'});}
+    return _ln(g.sx,g.sy,g.ex,g.ey,c,'6 5',1.7)+_ah(g.ex,g.ey,g.ang,c,'open');};
+  (v.inc||[]).forEach(p=>o+=rel(p,'#a78bfa','inc'));
+  (v.ext||[]).forEach(p=>o+=rel(p,'#fb7185','ext'));
+  Cs.forEach(c=>{o+=_ell(c.x,c.y,c.rx||60,c.ry||30,col(c.c||'cyan'),c.n)});
+  o+=labs;
+  A.forEach(a=>{o+=_actor(a.x,a.y,col(a.c||'cyan'),a.n,a.sub)});
+  if(v.cap)o+=txt(250,388,[v.cap],{s:9,c:'#6f82a3',a:'middle'});
+  return o;
+}
+
+function figSEQ(v){
+  const P=v.p||[],n=P.length;
+  let o='';
+  const xs=P.map((p,i)=>p.x||(70+i*((400-((n-1)*0))+0)));
+  (v.fr||[]).forEach(f=>{
+    o+=`<rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" rx="6" fill="none" stroke="${col(f.c||'violet')}" stroke-opacity=".75" stroke-width="1.5"/>`;
+    o+=`<path d="M${f.x} ${f.y} v-14 h52 v14" fill="none" stroke="${col(f.c||'violet')}" stroke-width="1.5"/>`;
+    o+=txt(f.x+8,f.y-4,[f.k||'alt'],{s:8.6,w:800,c:col(f.c||'violet')});
+    if(f.l)o+=txt(f.x+f.w/2,f.y+16,[f.l],{s:8.6,c:'#9daac3',a:'middle'});
+  });
+  P.forEach((p,i)=>{const x=xs[i];
+    o+=_ln(x,86,x,372,'#3b5170','5 7',1.5);
+    if(p.k==='actor')o+=_actor(x,64,col(p.c||'cyan'),p.n);
+    else{o+=panel(x-46,46,92,30,7,col(p.c||'lime')+'99','#16253d');
+      o+=txt(x,64,wrap(p.n,13).slice(0,2),{s:8.8,w:800,c:'#f4f7ff',a:'middle',lh:9.6});}
+    if(p.act)o+=`<rect x="${x-6}" y="${p.act[0]}" width="12" height="${p.act[1]-p.act[0]}" rx="3" fill="${col(p.c||'cyan')}" opacity=".18" stroke="${col(p.c||'cyan')}" stroke-opacity=".5"/>`;
+  });
+  (v.m||[]).forEach(m=>{
+    const x1=xs[m.f],x2=xs[m.t],y=m.y,c=col(m.c||'cyan');
+    if(m.f===m.t){
+      o+=`<path d="M${x1} ${y} h40 v22 h-40" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="0"/>`;
+      o+=_ah(x1,y+22,Math.PI,c,'open');
+    }else{
+      const dir=x2>x1?1:-1;
+      o+=_ln(x1,y,x2-9*dir,y,c,m.k==='ret'?'6 5':null,1.6);
+      o+=_ah(x2,y,x2>x1?0:Math.PI,c,'open');
+    }
+    if(m.l)o+=txt(m.f===m.t?x1+46:(x1+x2)/2,y-7,wrap(m.l,34).slice(0,2),{s:9.4,c:'#dce5f7',a:m.f===m.t?'start':'middle',lh:9.6});
+  });
+  if(v.cap)o+=txt(250,390,[v.cap],{s:9,c:'#6f82a3',a:'middle'});
+  return o;
+}
+
+function figACT(v){
+  let o='';
+  (v.sw||[]).forEach((s,i)=>{o+=`<rect x="${s.x}" y="24" width="${s.w}" height="340" rx="10" fill="${col(s.c||PAL[i%5])}" opacity=".05" stroke="${col(s.c||PAL[i%5])}" stroke-opacity=".35"/>`;
+    o+=txt(s.x+s.w/2,42,[s.n],{s:9.6,w:800,c:col(s.c||PAL[i%5]),a:'middle'});});
+  const N=v.n||[];
+  const box=n=>{
+    if(n.k==='action'){const w=n.w||150,h=n.h||38;return {x:n.x-w/2,y:n.y-h/2,w:w,h:h};}
+    if(n.k==='decision'){const s=n.s||42;return {x:n.x-s,y:n.y-s,w:2*s,h:2*s};}
+    if(n.k==='start'||n.k==='end'){const s=11;return {x:n.x-s,y:n.y-s,w:2*s,h:2*s};}
+    if(n.k==='fork'){const w=n.w||110,h=7;return {x:n.x-w/2,y:n.y-h/2,w:w,h:h};}
+    if(n.k==='note'){const w=n.w||120,h=n.h||40;return {x:n.x-w/2,y:n.y-h/2,w:w,h:h};}
+    return {x:n.x-10,y:n.y-10,w:20,h:20};
+  };
+  N.forEach(n=>{const bb=box(n),c=col(n.c||'cyan');
+    if(n.k==='action'){o+=panel(bb.x,bb.y,bb.w,bb.h,11,c+'88','#16253d');
+      o+=txt(n.x,n.y+4,wrap(n.n,Math.floor((bb.w-14)/5.2)).slice(0,2),{s:9.8,w:700,c:'#eaf1fb',a:'middle',lh:10.8});}
+    else if(n.k==='decision'){o+=`<polygon points="${n.x},${bb.y} ${bb.x+bb.w},${n.y} ${n.x},${bb.y+bb.h} ${bb.x},${n.y}" fill="#16253d" stroke="${c}" stroke-width="1.6"/>`;
+      o+=txt(n.x,n.y+3.5,wrap(n.n,11).slice(0,3),{s:8.4,w:700,c:'#eaf1fb',a:'middle',lh:9.2});}
+    else if(n.k==='start'){o+=`<circle cx="${n.x}" cy="${n.y}" r="8" fill="#eaf1fb"/>`;}
+    else if(n.k==='end'){o+=`<circle cx="${n.x}" cy="${n.y}" r="10" fill="none" stroke="#eaf1fb" stroke-width="2"/><circle cx="${n.x}" cy="${n.y}" r="5.4" fill="#eaf1fb"/>`;}
+    else if(n.k==='fork'){o+=`<rect x="${bb.x}" y="${bb.y}" width="${bb.w}" height="${bb.h}" rx="3.5" fill="${c}" opacity=".9"/>`;}
+    else if(n.k==='note'){o+=`<rect x="${bb.x}" y="${bb.y}" width="${bb.w}" height="${bb.h}" rx="6" fill="#1b2b45" stroke="#4a6285" stroke-dasharray="5 4"/>`;
+      o+=txt(n.x,n.y+3,wrap(n.n,30).slice(0,3),{s:8.4,c:'#b7c5dc',a:'middle',lh:9.6});}
+  });
+  (v.e||[]).forEach(e=>{
+    const ia=N[e[0]],ib=N[e[1]],a=box(ia),b=box(ib);
+    const acx=a.x+a.w/2,bcx=b.x+b.w/2;
+    const sx=(ia.k==='fork')?bcx:acx, ex=(ib.k==='join')?acx:bcx;
+    const y1=a.y+a.h, y2=b.y;
+    let path,lx,ly,la='start';
+    if(y2<=y1){o+=_ln(acx,y1,bcx,y2,'#5b7291',null,1.6)+_ah(bcx,y2,Math.PI/2,'#7d93b3','open');return;}
+    if(Math.abs(sx-ex)<6){path=`M${sx} ${y1} V${y2}`;lx=sx+8;ly=(y1+y2)/2;la='start';}
+    else{const my=y1+(y2-y1)/2;path=`M${sx} ${y1} V${my} H${ex} V${y2}`;lx=ex+8;ly=y2-6;la='start';}
+    o+=`<path d="${path}" fill="none" stroke="#5b7291" stroke-width="1.6"/>`;
+    o+=_ah(ex,y2,Math.PI/2,'#7d93b3','open');
+    if(e[2])o+=txt(acx+(bcx>acx?10:-10),y1+14,[e[2]],{s:8.4,w:700,c:'#9daac3',a:bcx>acx?'start':'end'});
+  });
+  if(v.cap)o+=txt(250,392,[v.cap],{s:9,c:'#6f82a3',a:'middle'});
+  return o;
+}
+function _clsBox(b){
+  const w=b.w||165,at=b.at||[],op=b.op||[];
+  const ah=Math.max(1,at.length)*14+8, oh=Math.max(1,op.length)*14+8;
+  const h=26+ah+oh;
+  let o=panel(b.x,b.y,w,h,8,'#3f5878','#111d31');
+  o+=txt(b.x+w/2,b.y+18,[b.n],{s:11.6,w:800,c:'#f4f7ff',a:'middle'});
+  o+=_ln(b.x,b.y+26,b.x+w,b.y+26,'#3f5878',null,1.2);
+  let y=b.y+26+15; at.forEach(t=>{o+=txt(b.x+8,y,[t],{s:9.4,c:'#c3d2e8'});y+=14;});
+  o+=_ln(b.x,b.y+26+ah,b.x+w,b.y+26+ah,'#3f5878',null,1.2);
+  y=b.y+26+ah+15; op.forEach(t=>{o+=txt(b.x+8,y,[t],{s:9.4,c:'#c3d2e8'});y+=14;});
+  b._h=h;
+  return o;
+}
+function figCLS(v){
+  const B=v.bx||[];
+  let o=B.map(_clsBox).join('');
+  const edge=(b,tx,ty)=>{const w=b.w||150,h=b._h||60,cx=b.x+w/2,cy=b.y+h/2,dx=tx-cx,dy=ty-cy;
+    const s=Math.min(Math.abs((w/2)/(dx||1e-6)),Math.abs((h/2)/(dy||1e-6)));return {x:cx+dx*s,y:cy+dy*s};};
+  (v.lk||[]).forEach(l=>{
+    const A=B[l.f],Bt=B[l.t];if(!A||!Bt)return;
+    const ac={x:A.x+(A.w||150)/2,y:A.y+(A._h||60)/2},bc={x:Bt.x+(Bt.w||150)/2,y:Bt.y+(Bt._h||60)/2};
+    const p1=edge(A,bc.x,bc.y),p2=edge(Bt,ac.x,ac.y);
+    const c=col(l.c||'violet');
+    o+=_ln(p1.x,p1.y,p2.x,p2.y,c,null,1.6);
+    const ang=Math.atan2(p2.y-p1.y,p2.x-p1.x);
+    if(l.k==='agg')o+=_dia(p1.x,p1.y,ang+Math.PI,c,false);
+    if(l.k==='comp')o+=_dia(p1.x,p1.y,ang+Math.PI,c,true);
+    if(l.k==='gen')o+=_ah(p2.x,p2.y,ang,c,'hollow');
+    if(l.k==='dir')o+=_ah(p2.x,p2.y,ang,c,'open');
+    if(l.m){const L=Math.hypot(p2.x-p1.x,p2.y-p1.y)||1,ux=(p2.x-p1.x)/L,uy=(p2.y-p1.y)/L,px=-uy,py=ux;
+      o+=txt(p1.x+ux*26+px*9,p1.y+uy*26+py*9+3,[l.m[0]],{s:8.6,w:800,c:c});
+      o+=txt(p2.x-ux*26+px*9,p2.y-uy*26+py*9+3,[l.m[1]],{s:8.6,w:800,c:c,a:'middle'});}
+    if(l.l)o+=txt((p1.x+p2.x)/2,(p1.y+p2.y)/2-6,wrap(l.l,18).slice(0,2),{s:8.2,c:'#9daac3',a:'middle',lh:9.4});
+  });
+  if(v.cap)o+=txt(250,392,[v.cap],{s:9,c:'#6f82a3',a:'middle'});
+  return o;
+}
+
+function figCMP(v){
+  let o='';
+  const x0=24,w=452,c0=v.c0||120,c1=(w-c0)/2;
+  const head=42;
+  let y=26;
+  o+=panel(x0,y,w,head,10,'#3a5075','#152238');
+  o+=txt(x0+c0+c1/2,y+26,[v.h[0]],{s:11,w:900,c:'#5ee7f7',a:'middle'});
+  o+=txt(x0+c0+c1+c1/2,y+26,[v.h[1]],{s:11,w:900,c:'#fb7185',a:'middle'});
+  y+=head+6;
+  const lw=Math.floor((c0-24)/5.4), rw=Math.floor((c1-22)/5.0);
+  v.rows.forEach((r,i)=>{
+    const l1=wrap(r[1],rw).slice(0,4), l2=wrap(r[2],rw).slice(0,4);
+    const lines=Math.max(l1.length,l2.length,1);
+    const h=Math.max(34,lines*10.8+18);
+    o+=`<rect x="${x0}" y="${y}" width="${w}" height="${h}" rx="9" fill="${i%2?'#152238':'#17263f'}" stroke="#2b3d5c"/>`;
+    o+=`<line x1="${x0+c0}" y1="${y+6}" x2="${x0+c0}" y2="${y+h-6}" stroke="#2b3d5c"/>`;
+    o+=`<line x1="${x0+c0+c1}" y1="${y+6}" x2="${x0+c0+c1}" y2="${y+h-6}" stroke="#2b3d5c"/>`;
+    o+=txt(x0+12,y+h/2+3.5,wrap(r[0],lw).slice(0,2),{s:9.4,w:800,c:'#8fa0bf',lh:10.6});
+    o+=txt(x0+c0+c1/2,y+h/2+3.5-(l1.length-1)*5.2,l1,{s:9.2,c:'#dce5f7',a:'middle',lh:10.4});
+    o+=txt(x0+c0+c1+c1/2,y+h/2+3.5-(l2.length-1)*5.2,l2,{s:9.2,c:'#dce5f7',a:'middle',lh:10.4});
+    y+=h+5;
+  });
+  return o;
+}
+/* ===== added figure kinds: matrix / array / leaves / trace ===== */
+function figMAT(v){
+  const parts=v.parts||[];let o='';
+  let hmax=0;
+  const cellW=v.cw||44, cellH=v.ch||32, pad=9, cy=v.cy||200;
+  const widths=parts.map(p=>p.k==='op'?(cellW*0.8):((p.m&&p.m[0]?p.m[0].length:1)*cellW+pad*2));
+  const total=widths.reduce((a,b)=>a+b+12,0)-12;
+  let x=(500-total)/2;
+  parts.forEach((p,pi)=>{
+    const w=widths[pi];
+    if(p.k==='op'){o+=txt(x+w/2,cy+7,[p.s],{s:17,w:800,c:'#c7d3e8',a:'middle'});x+=w+12;return;}
+    const m=p.m||[], cols=m[0]?m[0].length:1, rows=m.length;
+    const h=rows*cellH+pad*2, top=cy-h/2;
+    if(h+22>hmax)hmax=h+22;
+    const c=col(p.c||'cyan');
+    o+=`<path d="M${x+7} ${top} h-7 v${h} h7" fill="none" stroke="${c}" stroke-width="2"/>`;
+    o+=`<path d="M${x+w-7} ${top} h7 v${h} h-7" fill="none" stroke="${c}" stroke-width="2"/>`;
+    m.forEach((row,r)=>row.forEach((val,ci)=>{
+      const hl=(p.hl||[]).some(q=>q[0]===r&&q[1]===ci);
+      const cx=x+pad+ci*cellW+cellW/2, cy2=top+pad+r*cellH+cellH/2;
+      if(hl)o+=`<rect x="${cx-cellW/2+2}" y="${cy2-cellH/2+2}" width="${cellW-4}" height="${cellH-4}" rx="6" fill="${c}" opacity=".18" stroke="${c}" stroke-opacity=".5"/>`;
+      o+=txt(cx,cy2+5,[String(val)],{s:v.fs||13.5,w:hl?800:600,c:hl?c:'#e7eefb',a:'middle'});
+    }));
+    if(p.lab)o+=txt(x+w/2,top-9,[p.lab],{s:9.6,w:800,c:c,a:'middle'});
+    x+=w+12;
+  });
+  if(v.cap)o+=txt(250,386,[v.cap],{s:9,c:'#6f82a3',a:'middle'});
+  const k=Math.min(470/Math.max(total,1), 330/Math.max(hmax,1), 1.75);
+  if(k>1.02)return `<g transform="translate(250,200) scale(${k.toFixed(3)}) translate(-250,-200)">${o}</g>`;
+  return o;
+}
+function figARR(v){
+  const vals=v.vals||[], cw=Math.min(30,452/Math.max(vals.length,1)), ch=25, y=v.y||148;
+  const x0=(500-vals.length*cw)/2; let o='';
+  vals.forEach((val,i)=>{
+    const x=x0+i*cw;
+    const hl=(v.hl||[]).includes(i);
+    o+=`<rect x="${x+1}" y="${y}" width="${cw-2}" height="${ch}" rx="4" fill="${hl?'#1e3a34':'#16253d'}" stroke="${hl?'#b9f27c':'#2b3d5c'}"/>`;
+    o+=txt(x+cw/2,y+ch/2+4,[String(val)],{s:9.6,w:800,c:hl?'#b9f27c':'#dce5f7',a:'middle'});
+    o+=txt(x+cw/2,y-6,[String(i+1)],{s:7.4,c:'#5f7391',a:'middle'});
+  });
+  (v.labels||[]).forEach(l=>{
+    const x=x0+l.a*cw, w=(l.b-l.a+1)*cw, ly=l.y||(y+ch+12);
+    o+=`<path d="M${x+2} ${ly} h${w-4}" stroke="${col(l.c||'cyan')}" stroke-width="2"/>`;
+    o+=`<path d="M${x+2} ${ly-4} v8 M${x+w-2} ${ly-4} v8" stroke="${col(l.c||'cyan')}" stroke-width="2"/>`;
+    o+=txt(x+w/2,ly+15,[l.t],{s:8.6,w:700,c:col(l.c||'cyan'),a:'middle'});
+  });
+  if(v.cap)o+=txt(250,386,[v.cap],{s:9,c:'#6f82a3',a:'middle'});
+  return o;
+}
+function figLEAF(v){
+  const br=v.br||[], n=br.length; let o='';
+  const w=452/n, y0=54, y1=142, y2=246;
+  o+=panel(186,y0-17,128,32,9,'#5ee7f788'); o+=txt(250,y0+4,[v.root],{s:11,w:900,c:'#f4f7ff',a:'middle'});
+  br.forEach((b,i)=>{
+    const cx=24+w/2+i*w, c=col(b.c||'cyan');
+    o+=`<path d="M250 ${y0+15} C250 ${y0+50} ${cx} ${y1-34} ${cx} ${y1}" fill="none" stroke="#3b5170" stroke-width="1.5"/>`;
+    o+=panel(cx-24,y1,48,25,7,c+'88','#16253d');
+    o+=txt(cx,y1+17,[b.n],{s:10,w:800,c:'#f4f7ff',a:'middle'});
+    const L=b.lv||[], lw=Math.min(28,(w-6)/Math.max(L.length,1));
+    L.forEach((lv,j)=>{
+      const lx=cx-(L.length*lw)/2+lw/2+j*lw;
+      o+=`<path d="M${cx} ${y1+25} L${lx} ${y2-9}" stroke="#2f4460" stroke-width="1.2"/>`;
+      o+=`<circle cx="${lx}" cy="${y2}" r="8.5" fill="${c}" opacity=".18" stroke="${c}" stroke-opacity=".65"/>`;
+      o+=txt(lx,y2+3.6,[lv],{s:7.6,w:800,c:'#cfd9ec',a:'middle'});
+    });
+  });
+  if(v.leg)o+=txt(250,300,[v.leg],{s:8.6,c:'#8192b1',a:'middle'});
+  if(v.cap)o+=txt(250,386,[v.cap],{s:9,c:'#6f82a3',a:'middle'});
+  return o;
+}
+function figTRACE(v){
+  const rows=v.rows||[]; const cw=v.cw||33, ch=24; let o=''; let y=v.y0||44;
+  rows.forEach(r=>{
+    o+=txt(20,y+ch/2+4,[r.n],{s:8.6,w:800,c:'#6f82a3'});
+    let x=46;
+    (r.seq||[]).forEach((arr,k)=>{
+      arr.forEach((val,i)=>{
+        const hl=(r.hl||[]).some(q=>q[0]===k&&q[1]===i);
+        o+=`<rect x="${x}" y="${y}" width="${cw-3}" height="${ch}" rx="4" fill="${hl?'#1e3a34':'#16253d'}" stroke="${hl?'#b9f27c':'#2b3d5c'}"/>`;
+        o+=txt(x+(cw-3)/2,y+ch/2+4,[String(val)],{s:9.4,w:700,c:hl?'#b9f27c':'#dce5f7',a:'middle'});
+        x+=cw;
+      });
+      if(k<(r.seq||[]).length-1){o+=txt(x+3,y+ch/2+4,['\u2192'],{s:10,c:'#4a6285'});x+=20;}
+    });
+    y+=ch+(r.note?26:15);
+    if(r.note){o+=txt(46,y-8,[r.note],{s:8,c:'#7c8dab'});}
+  });
+  if(v.cap)o+=txt(250,386,[v.cap],{s:9,c:'#6f82a3',a:'middle'});
+  return o;
+}
+function figCODE(v){
+  const lines=v.lines||[], lh=v.lh||13.4, fs=v.fs||9.6;
+  const h=lines.length*lh+24, top=Math.max(16,200-h/2);
+  let o=panel(18,top,464,h,10,'#2f4460','#0d1727');
+  o+=`<text x="250" y="${top-9}" text-anchor="middle" font-size="8.4" font-weight="800" fill="#6f82a3">${esc(v.title||'PSEUDOCODE')}</text>`;
+  lines.forEach((ln,i)=>{
+    const y=top+17+i*lh;
+    const hl=(v.hl||[]).includes(i);
+    if(hl)o+=`<rect x="22" y="${y-lh+3}" width="456" height="${lh}" rx="4" fill="#5ee7f7" opacity=".10"/>`;
+    o+=`<text x="30" y="${y}" font-size="${fs}" fill="${hl?'#eaf6ff':'#c3d2e8'}" font-family="ui-monospace,Menlo,Consolas,monospace" xml:space="preserve">${esc(ln)}</text>`;
+  });
+  if(v.cap)o+=txt(250,388,[v.cap],{s:9,c:'#6f82a3',a:'middle'});
+  return o;
+}
+
+const EX={usecase:figUC,seq:figSEQ,act:figACT,cls:figCLS,cmp:figCMP,matrix:figMAT,arr:figARR,leaves:figLEAF,trace:figTRACE,code:figCODE};
+function extra(v,s){const f=v&&v.t&&EX[v.t];if(!f)return '';const out=f(v,s);return v.z?`<g transform="translate(250,200) scale(${v.z}) translate(-250,-200)">${out}</g>`:out}
+
+function visual(s){
+ if(s.kind==='code'&&s.vis&&s.vis.lines){
+   var tt=(s.vis.title||'PSEUDOCODE');
+   return '<div class="visual codepanel"><pre class="pcode">'+esc(s.vis.lines.join('\n'))+'</pre><div class="caption"><span>'+esc(tt)+'</span><span>'+String(current+1).padStart(2,'0')+' / '+slides.length+'</span></div></div>';
+ }
+ let inner='';
+ switch(s.kind){
+  case'hero':
+   inner=`<defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#5ee7f7"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>`+
+   `<circle cx="250" cy="196" r="134" fill="none" stroke="#263956"/><circle cx="250" cy="196" r="102" fill="none" stroke="#5ee7f7" stroke-dasharray="4 10" style="animation:orbit 18s linear infinite;transform-origin:250px 196px"/><circle cx="250" cy="196" r="82" fill="url(#g)" opacity=".16"/>`+
+   `<text x="250" y="192" text-anchor="middle" font-size="19" font-weight="900" fill="#f4f7ff">${esc((s.hb&&s.hb[0])||'REQUIREMENTS')}</text><text x="250" y="214" text-anchor="middle" font-size="14" font-weight="800" fill="#5ee7f7">${esc((s.hb&&s.hb[1])||'ANALYSIS')}</text>`+
+   (s.hn||['NEED','PEOPLE','SRS','BUILD']).map((t,i)=>node([104,396,104,396][i],[96,96,300,300][i],t,['violet','pink','lime','cyan'][i],25)).join('')+
+   `<line x1="122" y1="116" x2="196" y2="158" stroke="#5ee7f7" stroke-width="2" stroke-dasharray="7 8"/><line x1="378" y1="116" x2="304" y2="158" stroke="#5ee7f7" stroke-width="2" stroke-dasharray="7 8"/><line x1="122" y1="280" x2="196" y2="238" stroke="#5ee7f7" stroke-width="2" stroke-dasharray="7 8"/><line x1="378" y1="280" x2="304" y2="238" stroke="#5ee7f7" stroke-width="2" stroke-dasharray="7 8"/>`;
+   break;
+  case'roadmap':{
+   const bl=s.bullets||[];
+   const rows=bl.map(function(b){return wrap(b,38).slice(0,2)});
+   let lh=24,pad=8,gap=7,boxed=true;
+   const boxTot=rows.reduce(function(a,r){return a+r.length*lh+pad},0)+gap*(rows.length-1);
+   if(boxTot>340){boxed=false;lh=23;pad=0;gap=5}
+   let ry=boxed?36:26;const out=[];
+   rows.forEach(function(lines,j){const h=lines.length*lh+pad,c=col(PAL[j%5]);
+     if(boxed){
+       out.push('<rect x="44" y="'+Math.round(ry)+'" width="432" height="'+Math.round(h)+'" rx="9" fill="#17263f" stroke="#304361"/><circle cx="62" cy="'+Math.round(ry+h/2)+'" r="6" fill="'+c+'"/><text x="84" y="'+Math.round(ry+(lines.length>1?19:h/2+8))+'" font-size="21" fill="#e5edfa" font-weight="600">'+lines.map(function(l,ii){return '<tspan x="84" dy="'+(ii?lh:0)+'">'+esc(l)+'</tspan>'}).join('')+'</text>');
+     }else{
+       out.push('<circle cx="58" cy="'+Math.round(ry+11)+'" r="5.5" fill="'+c+'"/><text x="78" y="'+Math.round(ry+8)+'" font-size="21" fill="#e5edfa" font-weight="600">'+lines.map(function(l,ii){return '<tspan x="78" dy="'+(ii?lh:0)+'">'+esc(l)+'</tspan>'}).join('')+'</text>');
+     }
+     ry+=h+gap;});
+   inner=out.join('');
+   break;}
+  case'summary':
+   inner=`<path d="M40 366 H460" stroke="#334765" stroke-width="2" stroke-dasharray="5 8"/>`+s.chips.map((x,j)=>{const cw=140,gap=16,col_=j%3,row=Math.floor(j/3);
+     const cx=26+col_*(cw+gap),cy=30+row*112;
+     return `<rect x="${cx}" y="${cy}" width="${cw}" height="92" rx="14" fill="#17263f" stroke="${col(x.c)}" stroke-opacity=".6"/><text x="${cx+cw/2}" y="${cy+52}" text-anchor="middle" font-size="12.5" font-weight="900" fill="#f4f7ff">${esc(x.t)}</text>`}).join('');
+   break;
+  case'wrong':
+   inner=`<circle cx="250" cy="180" r="120" fill="none" stroke="#263956" stroke-width="2"/><circle cx="250" cy="180" r="78" fill="none" stroke="#334765"/><circle cx="250" cy="180" r="38" fill="#17263f" stroke="#b9f27c" stroke-width="2"/>`+
+   `<circle cx="250" cy="180" r="9" fill="#b9f27c" opacity=".8"/>`+
+   `<path d="M60 90 L196 152" stroke="#fb7185" stroke-width="3" stroke-linecap="round"/><path d="M196 152 l-11 -1 l4 -9 z" fill="#fb7185"/>`+
+   `<path d="M60 265 L190 224" stroke="#fb7185" stroke-width="3" stroke-linecap="round"/><path d="M190 224 l-10 3 l-1 -10 z" fill="#fb7185"/>`+
+   `<text x="250" y="330" text-anchor="middle" font-size="12" font-weight="800" fill="#fb7185">AN ELEGANT SOLUTION TO THE WRONG PROBLEM</text>`+
+   `<text x="250" y="352" text-anchor="middle" font-size="10" fill="#8090ad">the target was never hit</text>`;
+   break;
+  case'doc':
+   inner=`<rect x="150" y="34" width="204" height="300" rx="10" fill="#f4f7ff" opacity=".94"/><rect x="150" y="34" width="204" height="46" rx="10" fill="#5ee7f7" opacity=".55"/>`+
+   `<text x="252" y="64" text-anchor="middle" font-size="14" font-weight="900" fill="#081020">SRS</text>`+
+   [0,1,2,3,4,5,6,7,8].map(i=>`<rect x="172" y="${100+i*24}" width="${i%3===2?100:160}" height="6" rx="3" fill="#0d1b2e" opacity="${i%3===2?.25:.16}"/>`).join('')+
+   txt(250,296,['WHAT the system does'],{s:10,w:800,c:'#0d1b2e',a:'middle'})+
+   txt(250,312,['not HOW it does it'],{s:9,w:600,c:'#41536f',a:'middle'})+
+   `<circle cx="350" cy="112" r="34" fill="#a78bfa" opacity=".14"/><text x="350" y="109" text-anchor="middle" font-size="8.5" font-weight="800" fill="#a78bfa">FUNCTIONAL</text><text x="350" y="120" text-anchor="middle" font-size="7.5" fill="#8b9ab6">requirements</text>`+
+   `<circle cx="152" cy="212" r="34" fill="#b9f27c" opacity=".14"/><text x="152" y="209" text-anchor="middle" font-size="8.5" font-weight="800" fill="#b9f27c">NON-FUNC</text><text x="152" y="220" text-anchor="middle" font-size="7.5" fill="#8b9ab6">constraints</text>`;
+   break;
+  case'curve':
+   inner=`<path d="M58 330 H452" stroke="#334765" stroke-width="2"/><path d="M58 330 V52" stroke="#334765" stroke-width="2"/><path d="M58 52 l-4 9 h8 z" fill="#334765"/>`+
+   `<path d="M58 322 C150 316 250 300 320 246 C 380 199 418 118 444 62" fill="none" stroke="#fb7185" stroke-width="4" stroke-linecap="round"/>`+
+   `<path d="M58 322 C150 316 250 300 320 246 C 380 199 418 118 444 62 L444 322 Z" fill="#fb7185" opacity=".12"/>`+
+   `<circle cx="120" cy="318" r="5" fill="#5ee7f7"/><text x="120" y="342" text-anchor="middle" font-size="9" fill="#5ee7f7">requirements</text>`+
+   `<circle cx="400" cy="140" r="5" fill="#fb7185"/><text x="400" y="130" text-anchor="middle" font-size="9" fill="#fb7185">after release</text>`+
+   txt(64,44,['COST OF CHANGE'],{s:9.5,w:800,c:'#9daac3'})+
+   txt(250,368,['the later you find it, the more it costs'],{s:9.5,c:'#6f82a3',a:'middle'});
+   break;
+  case'end':
+   inner=`<circle cx="250" cy="185" r="124" fill="#5ee7f7" opacity=".05"/><circle cx="250" cy="185" r="96" fill="none" stroke="#5ee7f7" stroke-dasharray="4 9" style="animation:orbit 20s linear infinite;transform-origin:250px 185px"/>`+
+   `<text x="250" y="172" fill="#f4f7ff" text-anchor="middle" font-size="40" font-weight="900">DONE</text>`+
+   `<text x="250" y="202" fill="#5ee7f7" text-anchor="middle" font-size="13" font-weight="800">${esc(s.eb||'CS205 · SOFTWARE ENGINEERING')}</text>`+
+   `<path d="M218 232 L240 252 L284 208" fill="none" stroke="#b9f27c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`+
+   `<text x="250" y="318" text-anchor="middle" font-size="10.5" fill="#8090ad">now test yourself with the quick quiz</text>`;
+   break;
+  default:
+   inner=extra(s.vis,s)||draw(s.vis,s)||draw({t:'flow',items:[{t:'Concept',c:'cyan'},{t:'Example',c:'violet'},{t:'Practice',c:'lime'}]},s);
+ }
+ return `<div class="visual"><div class="vlabel">${esc(s.kicker||'SOFTWARE ENGINEERING')}</div><svg viewBox="0 0 500 400" role="img" aria-label="Illustration">${inner}</svg><div class="caption"><span>INTERACTIVE CONCEPT VISUAL</span><span>${String(current+1).padStart(2,'0')} / ${slides.length}</span></div></div>`;
+}
+
+function renderNav(){let nav=$('#nav');nav.innerHTML=slides.map((s,i)=>`<button class="navitem ${i===current?'active':''} ${i<current?'done':''}" data-i="${i}"><span class="num">${String(i+1).padStart(2,'0')}</span><span>${esc(s.title)}</span></button>`).join('');nav.querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.i))}
+function go(n){current=Math.max(0,Math.min(slides.length-1,n));render();$('#progressFill').style.width=((current+1)/slides.length*100)+'%';$('#counter').textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');$('#prev').disabled=current===0;$('#next').textContent=current===slides.length-1?'↻ Restart':'Next →';try{history.replaceState(null,'','#'+(current+1))}catch(e){}}
+function render(){let s=slides[current];let slide=$('#slide');slide.className='slide'+(s.full?' full':'');let title=esc(s.title);if(current===0&&slides[0].ht)title=slides[0].ht;slide.innerHTML=`<div class="copy"><div class="eyebrow">${esc(s.kicker||s.section)}</div><h1>${title}</h1>${s.subtitle?`<div class="subtitle">${mop(esc(s.subtitle))}</div>`:''}<ul class="points">${s.bullets.map(b=>`<li>${mop(esc(b))}</li>`).join('')}</ul>${s.note?`<div class="note"><b>In simple terms:</b> ${mop(esc(s.note))}</div>`:''}</div>${visual(s)}`;renderNav();slide.scrollTop=0;try{fixGlyphs(slide)}catch(e){}}
+$('#prev').onclick=()=>go(current-1);$('#next').onclick=()=>go(current===slides.length-1?0:current+1);$('#fullBtn').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};$('#outlineBtn').onclick=()=>document.querySelector('.sidebar').classList.toggle('mobile-open');
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){if(!$('#quizModal').classList.contains('open'))go(current+1)}if(e.key==='ArrowLeft'){if(!$('#quizModal').classList.contains('open'))go(current-1)}if(e.key==='Escape')$('#quizModal').classList.remove('open')});
+let touchX=0;document.querySelector('.main').addEventListener('touchstart',e=>touchX=e.changedTouches[0].screenX,{passive:true});document.querySelector('.main').addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>65)go(current+(dx<0?1:-1))},{passive:true});
+
+const questions=[{"q": "A procedure has 4 ways to do the first task and 5 ways for the second. How many ways total?", "a": ["9", "20", "16", "25"], "c": 1}, {"q": "How many bit strings of length seven are there?", "a": ["14", "49", "128", "2,048"], "c": 2}, {"q": "Mahmoud and Ali get different offices out of 12. How many assignments?", "a": ["144", "132", "24", "12"], "c": 1}, {"q": "Chairs labeled with a letter then an integer up to 100: how many labels?", "a": ["126", "260", "2,600", "26,000"], "c": 2}, {"q": "32 computers with 24 ports each: how many ports?", "a": ["56", "768", "512", "7680"], "c": 1}, {"q": "Three letters followed by three digits gives how many plates?", "a": ["17,576,000", "1,757,600", "26⁶", "17,576"], "c": 0}, {"q": "How many functions are there from a set with m elements to a set with n elements?", "a": ["nᵐ", "mⁿ", "n!", "n(n−1)"], "c": 0}, {"q": "How many one-to-one functions from m elements to n elements?", "a": ["nᵐ", "n(n−1)…(n−m+1)", "m!", "n!"], "c": 1}, {"q": "Under the new NANP plan, how many area codes of the form NXX are there?", "a": ["160", "800", "640", "1,000"], "c": 1}, {"q": "For finite sets, |A₁ × A₂ × … × Aₘ| equals…", "a": ["|A₁| + |A₂| + … + |Aₘ|", "|A₁| · |A₂| · … · |Aₘ|", "the largest |Aᵢ|", "m times the average |Aᵢ|"], "c": 1}, {"q": "The sum rule n₁ + n₂ applies when the two sets of ways…", "a": ["overlap completely", "share no way in common", "are both finite", "are both equally likely"], "c": 1}, {"q": "37 faculty and 83 majors, no one both: how many representatives can be chosen?", "a": ["3,071", "120", "46", "37"], "c": 1}, {"q": "Projects from lists of 23, 15 and 19 with no overlap: how many choices?", "a": ["57", "345", "47", "38"], "c": 0}, {"q": "Labels that are a letter, or a letter then a digit: how many?", "a": ["260", "286", "36", "2860"], "c": 1}, {"q": "A password of length 6 with at least one digit is counted as…", "a": ["36⁶ + 26⁶", "36⁶ − 26⁶", "26⁶ − 36⁶", "10 · 36⁵"], "c": 1}, {"q": "The total number of possible passwords of length 6 to 8 with at least one digit is…", "a": ["2,684,483,063,360", "2,176,782,336", "3,737,091,842", "17,576,000"], "c": 0}, {"q": "The total number of available IPv4 addresses is…", "a": ["3,737,091,842", "2,130,706,178", "4,294,967,296", "1,073,709,056"], "c": 0}, {"q": "The subtraction rule is also known as…", "a": ["the product rule", "the principle of inclusion-exclusion", "the division rule", "the sum rule"], "c": 1}, {"q": "Bit strings of length eight starting with 1 or ending with 00 number…", "a": ["192", "160", "128", "96"], "c": 1}, {"q": "A branch in a tree diagram represents…", "a": ["a possible choice", "a possible outcome", "the total count", "a repeated case"], "c": 0}, {"q": "How many T-shirts must the store stock, one of each size and color?", "a": ["20", "17", "15", "22"], "c": 1}];
+let qi=0,score=0,answered=false;
+function showQ(){answered=false;let q=questions[qi];$('#quizContent').innerHTML=`<div style="color:#8c9bb6;font-size:12px;margin-top:22px">QUESTION ${qi+1} / ${questions.length} · SCORE ${score}</div><div class="quizq">${esc(q.q)}</div><div class="answers">${q.a.map((a,i)=>`<button data-a="${i}">${String.fromCharCode(65+i)}. ${esc(a)}</button>`).join('')}</div><div class="quizresult" id="quizResult"></div>`;$('#quizContent').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;let n=+b.dataset.a;$('#quizContent').querySelectorAll('button').forEach(x=>{if(+x.dataset.a===q.c)x.classList.add('correct')});if(n!==q.c)b.classList.add('wrong');else score++;$('#quizResult').innerHTML=(n===q.c?'✓ Correct!':'Not quite — the correct answer is highlighted.')+` <button id="quizNext" class="primary" style="float:right">${qi===questions.length-1?'See result':'Next question'} →</button>`;$('#quizNext').onclick=()=>{qi++;if(qi>=questions.length){$('#quizContent').innerHTML=`<h2 style="font-size:30px">You scored ${score}/${questions.length}</h2><p style="color:#aab9d1">Review the slides you need and try again.</p><button class="primary" id="retry">Try again ↻</button>`;$('#retry').onclick=()=>{qi=0;score=0;showQ()}}else showQ()}})}
+$('#quizBtn').onclick=()=>{$('#quizModal').classList.add('open');qi=0;score=0;showQ()};$('#closeQuiz').onclick=()=>$('#quizModal').classList.remove('open');$('#quizModal').onclick=e=>{if(e.target.id==='quizModal')$('#quizModal').classList.remove('open')};
+$('#pillCount').textContent=slides.length+' concepts';
+const hop=parseInt((location.hash||'').replace('#',''),10);
+go(isNaN(hop)||hop<1?0:Math.min(hop,slides.length)-1);
+
+function fit(){
+  var m=document.querySelector('.main'), sl=document.querySelector('.slide');
+  if(!m||!sl)return 1;
+  var vv=sl.querySelector('.visual'), cp=sl.querySelector('.copy');
+  if(window.innerWidth>900){sl.style.removeProperty('--fit');if(vv)vv.style.removeProperty('height');return 1;}
+  var cs=getComputedStyle(m);
+  var avail=m.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  sl.style.setProperty('--fit','1');
+  if(vv){
+    if(sl.querySelector('.codepanel')){vv.style.height='auto';}
+    else{var gap=parseFloat(getComputedStyle(sl).rowGap)||6;
+      var wcap=Math.round(sl.clientWidth*0.82);
+      vv.style.height=Math.max(118, Math.min(Math.floor(avail-cp.offsetHeight-gap), wcap))+'px';}
+  }
+  var f=1, guard=0, last=-1;
+  while(m.scrollHeight>m.clientHeight+1 && f>0.55 && guard++<60){
+    if(m.scrollHeight===last)break; last=m.scrollHeight;
+    f-=0.02; sl.style.setProperty('--fit',f.toFixed(2));
+  }
+  return f;
+}
+var _go0=go; go=function(n){_go0(n);fit()};
+window.addEventListener('resize',function(){fit()});
+fit();
+if(location.search.indexOf('audit')>=0||location.search.indexOf('still')>=0){var st=document.createElement('style');st.textContent='.slide{animation:none!important}';document.head.appendChild(st);}
+if(location.search.indexOf('audit')>=0){
+  var out=[], m2=document.querySelector('.main'), ops=0, opsBad=0, badEx=[], small=0, smallEx=[], figBad=[];
+  for(var i=0;i<slides.length;i++){_go0(i);fit();
+    out.push({i:i+1,sh:m2.scrollHeight,ch:m2.clientHeight,fit:parseFloat(document.querySelector('.slide').style.getPropertyValue('--fit')||'1')});
+    document.querySelectorAll('.visual svg path[data-gly]').forEach(function(p){var r=p.getBoundingClientRect();ops++;if(r.width<1||r.height<1){opsBad++;if(badEx.length<6)badEx.push((i+1)+':'+Math.round(r.width)+'x'+Math.round(r.height));}});
+    document.querySelectorAll('.slide .copy *').forEach(function(el){if(el.children.length||!el.textContent.trim())return;var fs=parseFloat(getComputedStyle(el).fontSize)||0;if(fs<14){small++;if(smallEx.length<40)smallEx.push((i+1)+':css:'+fs.toFixed(1)+':'+el.textContent.trim().slice(0,14));}});
+    document.querySelectorAll('.visual svg text tspan').forEach(function(el){if(!el.textContent.trim())return;var h2=el.getBoundingClientRect().height;if(h2<12){small++;if(smallEx.length<40)smallEx.push((i+1)+':svg:'+h2.toFixed(1)+':'+el.textContent.trim().slice(0,14));}});
+    document.querySelectorAll('.visual svg text').forEach(function(el){if(el.querySelector('tspan')||!el.textContent.trim())return;var h3=el.getBoundingClientRect().height;if(h3<12){small++;if(smallEx.length<40)smallEx.push((i+1)+':svg:'+h3.toFixed(1)+':'+el.textContent.trim().slice(0,14));}});
+    (function(){var vs=document.querySelector('.visual'),sv=vs&&vs.querySelector('svg'),cp2=vs&&vs.querySelector('.caption');if(sv&&cp2&&sv.getBBox){var sc=sv.getBoundingClientRect().width/(sv.viewBox.baseVal.width||500),lim=(cp2.getBoundingClientRect().top-sv.getBoundingClientRect().top)/sc,bb=sv.getBBox(),bot=bb.y+bb.height;if(bot>lim+2&&figBad.length<20)figBad.push((i+1)+':'+Math.round(bot)+'>'+Math.round(lim));}})();
+  }
+  var br=document.querySelector('.brand'), bd=br.querySelector('div:last-child');
+  var res={w:window.innerWidth,h:window.innerHeight,brandBoxH:bd.offsetHeight,brandLineH:parseFloat(getComputedStyle(bd).lineHeight)||0,
+    brandSW:bd.scrollWidth,brandCW:bd.clientWidth,topCW:document.querySelector('.top').clientWidth,
+    overflow:out.filter(function(o){return o.sh>o.ch+1}).map(function(o){return o.i}),
+    minfit:Math.min.apply(null,out.map(function(o){return o.fit})),
+    rows:out.map(function(o){return o.i+':'+o.sh+'/'+o.ch+'@'+o.fit}).join(' ')};
+  var _sv=document.querySelector('.visual svg');res.ops=ops;res.opsBad=opsBad;res.opsBadEx=badEx;res.smallText=small;res.smallEx=smallEx;res.figClip=figBad;if(_sv){var _vb=_sv.viewBox&&_sv.viewBox.baseVal;res.svgW=Math.round(_sv.getBoundingClientRect().width);res.scale=_vb&&_vb.width?(_sv.getBoundingClientRect().width/_vb.width).toFixed(3):'?'}
+  var sl2=document.querySelector('.slide'),cp=sl2.querySelector('.copy'),vv=sl2.querySelector('.visual');
+  res.dbg={slH:sl2.offsetHeight,slSH:sl2.scrollHeight,copyH:cp.offsetHeight,visH:vv?vv.offsetHeight:0,mainPad:getComputedStyle(document.querySelector('.main')).padding,mainH:document.querySelector('.main').offsetHeight,mainCH:document.querySelector('.main').clientHeight,appH:document.querySelector('.app').offsetHeight,amb:JSON.stringify(document.querySelector('.ambient').getBoundingClientRect()),slR:JSON.stringify(sl2.getBoundingClientRect()),mR:JSON.stringify(document.querySelector('.main').getBoundingClientRect())};
+  document.title='AUDIT'+JSON.stringify(res);
+  var p=document.createElement('pre');p.id='auditout';p.textContent=JSON.stringify(res);document.body.appendChild(p);
+  try{parent.postMessage(JSON.stringify(res),'*')}catch(e){}
+}
+
+</script></body></html>
