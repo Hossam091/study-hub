@@ -125,3 +125,15 @@ footer b{color:#9daac3;font-weight:700}
 .course.static:hover{transform:none;border-color:var(--line);box-shadow:none}
 .course.static:hover .glow{opacity:.10}
 .course .chip{margin-left:auto}
+
+/* lecture list: a section that is coming, not a link */
+.lec.soon{cursor:default;opacity:.82;border-style:dashed}
+.lec.soon:hover{transform:none;border-color:var(--line);background:linear-gradient(150deg,#131f35,#0e1729)}
+.lec.soon .num{background:#1a2438;color:#8fa0bd}
+.lec .soonchip{font-size:10px;font-weight:900;letter-spacing:.08em;color:#c8b6ff;border:1px solid #3a3060;
+  background:#191333;border-radius:999px;padding:6px 11px;white-space:nowrap}
+@media (max-width:640px){
+  .lec.soon{grid-template-columns:auto 1fr auto}
+  .lec.soon .t{min-width:0}
+  .lec .soonchip{font-size:9.5px;padding:5px 8px}
+}
