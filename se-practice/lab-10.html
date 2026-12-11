@@ -29,102 +29,100 @@
     <div class="stats"><span class="pill"><i class="dot"></i>Lab 10</span><span class="pill"><i class="dot"></i>Full sheet</span><span class="pill"><i class="dot"></i>6 sections</span></div>
   </section>
   <article class="lesson">
-<h2>Table of Contents</h2>
+<h3>Table of Contents</h3>
 <ol><li>Sequence Diagrams</li><li>Combined Fragments</li><li>From Scenario to Diagram</li><li>Case Studies 1 and 2</li><li>Case Studies 3 to 5</li><li>Lab 10 Assignment</li></ol>
-<ol><li>Sequence Diagrams</li></ol>
-<h2>What is a sequence diagram?</h2>
-<h2>A UML diagram that shows who sends which message to whom, and in what order, while</h2>
-<h2>one scenario runs. Time goes down; the participants stand across.</h2>
+<h2>1. Sequence Diagrams</h2>
+<h3>What is a sequence diagram?</h3>
+<p>A UML diagram that shows who sends which message to whom, and in what order, while</p>
+<p>one scenario runs. Time goes down; the participants stand across.</p>
 <table class="tbl"><thead><tr><th>Diagram</th><th>It answers</th><th>Phase</th><th></th></tr></thead><tbody><tr><td>Use case diagram</td><td>Who uses the system, and what can each user do?</td><td></td><td>5</td></tr><tr><td>Data flow diagram</td><td>Where does the data come from, and where is it stored?</td><td></td><td>6</td></tr><tr><td>Sequence diagram</td><td>Who sends which message to whom, and when?</td><td></td><td>7</td></tr></tbody></table>
-<ol><li>Sequence Diagrams The parts of a sequence diagram</li></ol>
+<p>The parts of a sequence diagram</p>
 <div class="figure"><img src="assets/labs/lab10/doc-4_1.jpg" alt="" loading="lazy"></div>
-<ol><li>Sequence Diagrams The elements</li></ol>
+<p>The elements</p>
 <table class="tbl"><thead><tr><th>Element</th><th>How it looks</th><th>Meaning</th></tr></thead><tbody><tr><td>Actor</td><td>Stick figure</td><td>A person outside the system: Student, TA</td></tr><tr><td>Object</td><td>Box named :Name</td><td>A part of the system or another system: :Database</td></tr><tr><td>Lifeline</td><td>Dashed vertical line</td><td>The participant exists during the scenario</td></tr><tr><td>Activation bar</td><td>Thin box on the lifeline</td><td>The participant is busy</td></tr><tr><td>Message</td><td>Solid line, filled arrow</td><td>A request: verb(arguments)</td></tr><tr><td>Reply</td><td>Dashed line, open arrow</td><td>The data that comes back</td></tr><tr><td>Self message</td><td>Arrow that loops back</td><td>Work the participant does alone</td></tr></tbody></table>
-<ol><li>Combined Fragments alt, opt and loop</li></ol>
+<h2>2. Combined Fragments</h2>
+<p>alt, opt and loop</p>
 <div class="figure"><img src="assets/labs/lab10/doc-6_1.jpg" alt="" loading="lazy"></div>
-<h2>A combined fragment is a frame with an operator (top left) and a guard: a condition in [square</h2>
-<h2>brackets].</h2>
-<ol><li>Combined Fragments Which fragment?</li></ol>
+<h3>A combined fragment is a frame with an operator (top left) and a guard: a condition in [square</h3>
+<h3>brackets].</h3>
+<p>Which fragment?</p>
 <table class="tbl"><thead><tr><th>Fragment</th><th>Meaning</th><th>Clue in the case</th><th>Guard</th></tr></thead><tbody><tr><td>alt</td><td>Choose one of two or more parts</td><td>"if ... otherwise"</td><td>[seat is free] / [else]</td></tr><tr><td>opt</td><td>Run the part only if the guard is true</td><td>"if", "may", "only when"</td><td>[form is correct]</td></tr><tr><td>loop</td><td>Repeat the part</td><td>"for each", "every"</td><td>[for each student]</td></tr></tbody></table>
-<p>Mistake: an alt or opt frame with no guard. Every part needs a condition in [ ].</p>
+<h3>Mistake: an alt or opt frame with no guard. Every part needs a condition in [ ].</h3>
 <p>Fragments can be nested: a loop inside an alt part is allowed.</p>
-<ol><li>From Scenario to Diagram Six steps</li></ol>
-<p>Choose the participants: actor,</p>
-<p>1 Take one scenario from Phase 5 2</p>
-<p>system parts, external systems</p>
-<p>Turn each step into a message:</p>
-<p>3 4 Add a reply where data comes back</p>
-<p>verb(arguments), numbered</p>
-<p>Put alternatives in alt / opt, repeats</p>
-<p>5 Add activation bars 6</p>
-<p>in loop</p>
-<ol><li>From Scenario to Diagram UC2 Book Seat: from steps to messages</li></ol>
-<table class="tbl"><thead><tr><th>Phase 5 step</th><th>Messages</th></tr></thead><tbody><tr><td>1, 2. Open the list; show open sessions</td><td>1: viewSessions(), 2: getOpenSessions()</td></tr><tr><td>3. Choose a session and press "Book"</td><td>3: bookSeat(sessionId), 4: book(studentId, sessionId)</td></tr><tr><td>4. Check: no seat in this session</td><td>5: hasBooking(studentId, sessionId)</td></tr><tr><td>5. Check: a seat is free</td><td>6: getFreeSeats(sessionId)</td></tr></tbody></table>
-<p>alt [not booked and a seat is free]: 7: saveBooking, 8:</p>
+<table class="tbl"><tbody><tr><td>1</td><td>Take one scenario from Phase 5</td><td>2</td><td></td></tr><tr><td>3</td><td></td><td>4</td><td>Add a reply where data comes back</td></tr><tr><td>5</td><td>Add activation bars</td><td>6</td><td></td></tr></tbody></table>
+<h2>3. From Scenario to Diagram</h2>
+<p>Six steps</p>
+<p>Turn each step into a message: verb(arguments), numbered</p>
+<p>Choose the participants: actor, system parts, external systems</p>
+<p>Put alternatives in alt / opt, repeats in loop</p>
+<table class="tbl"><thead><tr><th>Phase 5 step</th><th>Messages</th></tr></thead><tbody><tr><td>1, 2. Open the list; show open sessions</td><td>1: viewSessions(), 2: getOpenSessions()</td></tr><tr><td>3. Choose a session and press "Book"</td><td>3: bookSeat(sessionId), 4: book(studentId, sessionId)</td></tr><tr><td>4. Check: no seat in this session</td><td>5: hasBooking(studentId, sessionId)</td></tr><tr><td>5. Check: a seat is free</td><td>6: getFreeSeats(sessionId)</td></tr><tr><td>Alternative courses</td><td>alt parts [already booked] and [no free seat]</td></tr></tbody></table>
+<p>UC2 Book Seat: from steps to messages</p>
 <p>6, 7. Save, confirm, email</p>
-<p>sendConfirmation</p>
-<p>Alternative courses alt parts [already booked] and [no free seat]</p>
-<ol><li>From Scenario to Diagram UC2 Book Seat (part 1 of 3)</li></ol>
+<p>alt [not booked and a seat is free]: 7: saveBooking, 8: sendConfirmation</p>
+<p>UC2 Book Seat (part 1 of 3)</p>
 <div class="figure"><img src="assets/labs/lab10/doc-10_1.jpg" alt="" loading="lazy"></div>
-<ol><li>From Scenario to Diagram UC2 Book Seat (part 2 of 3)</li></ol>
+<p>UC2 Book Seat (part 2 of 3)</p>
 <div class="figure"><img src="assets/labs/lab10/doc-11_1.png" alt="" loading="lazy"></div>
-<ol><li>From Scenario to Diagram UC2 Book Seat (part 3 of 3)</li></ol>
+<p>UC2 Book Seat (part 3 of 3)</p>
 <div class="figure"><img src="assets/labs/lab10/doc-12_1.jpg" alt="" loading="lazy"></div>
-<p>The two alternative courses are two more parts of the same alt.</p>
-<ol><li>Case Studies 1 and 2 Case 1: giving an exam</li></ol>
+<h3>The two alternative courses are two more parts of the same alt.</h3>
+<h2>4. Case Studies 1 and 2</h2>
+<p>Case 1: giving an exam</p>
 <p>An instructor notifies the students of the exam date and material, prepares the exam with sample solutions, gets it copied and hands it out. The students write their answers and hand in their papers. The TAs mark them with the sample solutions; the instructor records the marks and returns the papers.</p>
 <p>Show when each actor takes part, and the operation and arguments of each message.</p>
-<ol><li>Case Studies 1 and 2 Case 1: model answer (part 1 of 2)</li></ol>
+<p>Case 1: model answer (part 1 of 2)</p>
 <div class="figure"><img src="assets/labs/lab10/doc-14_1.jpg" alt="" loading="lazy"></div>
-<ol><li>Case Studies 1 and 2 Case 1: model answer (part 2 of 2)</li></ol>
+<p>Case 1: model answer (part 2 of 2)</p>
 <div class="figure"><img src="assets/labs/lab10/doc-15_1.jpg" alt="" loading="lazy"></div>
 <p>prepareExam, writeAnswers, markAnswers and recordMarks are self messages.</p>
-<ol><li>Case Studies 1 and 2 Case 1: common mistakes</li></ol>
+<p>Case 1: common mistakes</p>
 <table class="tbl"><thead><tr><th>Missing steps</th><th>No arguments</th><th>Not in the case</th></tr></thead><tbody><tr><td>Copying, handing out,</td><td>"Notify Exam" should be</td><td>"Send grades": the instructor</td></tr><tr><td>writing answers and handing</td><td>notifyExam(date, material).</td><td>returns the papers.</td></tr></tbody></table>
 <p>in are all messages.</p>
 <p>Activation bars answer "when is each actor participating".</p>
-<ol><li>Case Studies 1 and 2 Case 2: registering a new voter</li></ol>
+<p>Case 2: registering a new voter</p>
 <p>A voter checks the online registration database and finds she is not listed. She asks the registrar for a form and asks the police for her record, then sends both to the registrar. The registrar checks the form, enters her details in the database and sends an acknowledgement. The voter checks the database again.</p>
 <p>Which participants are people (actors) and which are systems (boxes)?</p>
-<ol><li>Case Studies 1 and 2 Case 2: model answer (part 1 of 2)</li></ol>
+<p>Case 2: model answer (part 1 of 2)</p>
 <div class="figure"><img src="assets/labs/lab10/doc-18_1.png" alt="" loading="lazy"></div>
-<ol><li>Case Studies 1 and 2 Case 2: model answer (part 2 of 2)</li></ol>
+<p>Case 2: model answer (part 2 of 2)</p>
 <div class="figure"><img src="assets/labs/lab10/doc-19_1.jpg" alt="" loading="lazy"></div>
 <p>checkForm is the registrar's own work: a self message. Steps 6 and 7 are in opt [form is correct].</p>
-<ol><li>Case Studies 3 to 5 Case 3: online banking transfer</li></ol>
+<h2>5. Case Studies 3 to 5</h2>
+<p>Case 3: online banking transfer</p>
 <p>A customer logs in, selects transfer and enters the account and amount. The banking system validates the request and asks the authentication service to authorize it. The authentication service verifies the credentials and balance with the bank database. If approved, the system confirms, updates both accounts, and the transaction service logs it and sends a receipt.</p>
 <p>"If the verification is successful" means a choice: which fragment?</p>
-<ol><li>Case Studies 3 to 5 Case 3: model answer (part 1 of 3)</li></ol>
+<p>Case 3: model answer (part 1 of 3)</p>
 <div class="figure"><img src="assets/labs/lab10/doc-21_1.jpg" alt="" loading="lazy"></div>
-<ol><li>Case Studies 3 to 5 Case 3: model answer (part 2 of 3)</li></ol>
+<p>Case 3: model answer (part 2 of 3)</p>
 <div class="figure"><img src="assets/labs/lab10/doc-22_1.jpg" alt="" loading="lazy"></div>
-<ol><li>Case Studies 3 to 5 Case 3: model answer (part 3 of 3)</li></ol>
+<p>Case 3: model answer (part 3 of 3)</p>
 <div class="figure"><img src="assets/labs/lab10/doc-23_1.jpg" alt="" loading="lazy"></div>
 <p>alt [approved] / [not approved]; the database answers its caller; debit and credit are two messages.</p>
-<ol><li>Case Studies 3 to 5 Case 3: common mistakes</li></ol>
+<p>Case 3: common mistakes</p>
 <table class="tbl"><thead><tr><th>Reply to the wrong one</th><th>Frame with no guard</th><th>X on every lifeline</th></tr></thead><tbody><tr><td>A reply goes back to the</td><td>Every alt or opt part needs</td><td>X means the object is</td></tr><tr><td>participant that sent the call.</td><td>[a condition].</td><td>destroyed. Do not draw it at</td></tr></tbody></table>
 <p>the end of every lifeline.</p>
-<ol><li>Case Studies 3 to 5 Case 4: online food delivery</li></ol>
+<p>Case 4: online food delivery</p>
 <p>A customer browses the menu and orders. The app forwards the order to the restaurant, which confirms and prepares the food. The system assigns a driver, who picks up and delivers the food. The system updates the status, processes the payment and sends a receipt.</p>
 <p>Restaurant and driver are people; the app and the payment service are systems.</p>
-<ol><li>Case Studies 3 to 5 Case 4: model answer (part 1 of 3)</li></ol>
+<p>Case 4: model answer (part 1 of 3)</p>
 <div class="figure"><img src="assets/labs/lab10/doc-26_1.jpg" alt="" loading="lazy"></div>
-<ol><li>Case Studies 3 to 5 Case 4: model answer (part 2 of 3)</li></ol>
+<p>Case 4: model answer (part 2 of 3)</p>
 <div class="figure"><img src="assets/labs/lab10/doc-27_1.png" alt="" loading="lazy"></div>
-<ol><li>Case Studies 3 to 5 Case 4: model answer (part 3 of 3)</li></ol>
+<p>Case 4: model answer (part 3 of 3)</p>
 <div class="figure"><img src="assets/labs/lab10/doc-28_1.png" alt="" loading="lazy"></div>
 <p>The driver is active from 6: assignDriver to 9: confirmDelivery.</p>
-<ol><li>Case Studies 3 to 5 Case 5: try it first (10 minutes)</li></ol>
+<p>Case 5: try it first (10 minutes)</p>
 <p>A student checks the registration system: she is not enrolled. She asks the advisor for the form, checks her schedule in the timetable system and gets a conflict report, then submits both. The advisor validates the form, enrolls her in the system, which updates the status. The advisor sends a confirmation; the student checks again.</p>
 <p>Hint: it has the same shape as Case 2.</p>
-<ol><li>Case Studies 3 to 5 Case 5: model answer (part 1 of 2)</li></ol>
+<p>Case 5: model answer (part 1 of 2)</p>
 <div class="figure"><img src="assets/labs/lab10/doc-30_1.png" alt="" loading="lazy"></div>
-<ol><li>Case Studies 3 to 5 Case 5: model answer (part 2 of 2)</li></ol>
+<p>Case 5: model answer (part 2 of 2)</p>
 <div class="figure"><img src="assets/labs/lab10/doc-31_1.jpg" alt="" loading="lazy"></div>
 <p>Validation and updating the status are self messages; enrollment is in an opt.</p>
-<ol><li>Lab 10 Assignment Drawing sequence diagrams in draw.io</li></ol>
+<h2>6. Lab 10 Assignment</h2>
+<p>Drawing sequence diagrams in draw.io</p>
 <table class="tbl"><tbody><tr><td>1</td><td>Open Sequence_Shapes.drawio in app.diagrams.net</td></tr><tr><td>2</td><td>Copy the lifelines; rename; left to right</td></tr><tr><td>3</td><td>Messages solid, replies dashed: verb(arguments), numbered</td></tr><tr><td>4</td><td>Add activation bars and alt / opt / loop frames with guards</td></tr><tr><td>5</td><td>File > Export as > PNG; insert in Word</td></tr></tbody></table>
-<ol><li>Lab 10 Assignment Phase 8: the interaction model of your project</li></ol>
+<p>Phase 8: the interaction model of your project</p>
 <table class="tbl"><thead><tr><th>Participants</th><th>Three diagrams</th><th>Consistency check</th></tr></thead><tbody><tr><td>Actors, system parts and</td><td>One sequence diagram for</td><td>Every step is a message; data</td></tr><tr><td>external systems, with their</td><td>each Phase 5 scenario</td><td>matches Phase 6</td></tr></tbody></table>
 <p>roles</p>
 <p>Section 1 Section 2 Section 3</p>
