@@ -39,7 +39,7 @@
 <h2><span class="n">3.1</span>What a determinant is</h2>
 <p>The determinant is a single number attached to a <b>square</b> matrix, written <span class="m">det(A)</span> or <span class="m">|A|</span>. Determinants are defined only for square matrices.</p>
 <p><b>Order 1.</b> If <span class="m">A = [a]</span> then <span class="m">det(A) = a</span>. For example <span class="m">det([7]) = 7</span>.</p>
-<p><b>Order 2.</b> If <span class="m">A = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(3,auto)"><span>a</span><span>b;c</span><span>d</span></span><span class="br r"></span></span></span> then</p>
+<p><b>Order 2.</b> If <span class="m">A = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>a</span><span>b</span><span>c</span><span>d</span></span><span class="br r"></span></span></span> then</p>
 <div class="eq">det(A) = ad &minus; bc</div>
 <p>the product of the main diagonal minus the product of the other diagonal. For <span class="m"><span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>3</span><span>2</span><span>5</span><span>4</span></span><span class="br r"></span></span></span>: <span class="m">det(A) = 3(4) &minus; 2(5) = 12 &minus; 10 = 2</span>.</p>
 <div class="box def"><p class="bt">Minors and cofactors</p>
@@ -52,7 +52,7 @@
 <div class="eq">C<sub>12</sub> = (&minus;1)<sup>1+2</sup>(&minus;5) = &minus;1 &times; &minus;5 = 5</div></div>
 <p><b>Cofactor expansion.</b> A determinant equals the sum of each entry of any row (or column) times its cofactor. Along the first row of a 3&times;3:</p>
 <div class="eq">det(A) = a<sub>11</sub>C<sub>11</sub> + a<sub>12</sub>C<sub>12</sub> + a<sub>13</sub>C<sub>13</sub></div>
-<div class="eq">det<span class="mat"><span class="br bar"></span><span class="g" style="grid-template-columns:repeat(7,auto)"><span>a</span><span>b</span><span>c;d</span><span>e</span><span>f;g</span><span>h</span><span>i</span></span><span class="br bar2"></span></span> = a(ei &minus; fh) &minus; b(di &minus; fg) + c(dh &minus; eg)</div>
+<div class="eq">det<span class="mat"><span class="br bar"></span><span class="g" style="grid-template-columns:repeat(3,auto)"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span><span>i</span></span><span class="br bar2"></span></span> = a(ei &minus; fh) &minus; b(di &minus; fg) + c(dh &minus; eg)</div>
 <div class="ex"><div class="exh"><span class="tag2">EX 2</span><b>Expanding a 3&times;3 along row 1</b></div>
 <p>For <span class="m">A = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(3,auto)"><span>1</span><span>2</span><span>3</span><span>0</span><span>4</span><span>5</span><span>1</span><span>0</span><span>6</span></span><span class="br r"></span></span></span>:</p>
 <div class="eq">det(A) = 1(24 &minus; 0) &minus; 2(0 &minus; 5) + 3(0 &minus; 4)</div>
@@ -78,7 +78,7 @@
 <p><span class="m">B = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(3,auto)"><span>0</span><span>2</span><span>1</span><span>1</span><span>3</span><span>2</span><span>2</span><span>1</span><span>1</span></span><span class="br r"></span></span></span>. Swap <span class="m">R<sub>1</sub> &harr; R<sub>2</sub></span>, which flips the sign:</p>
 <div class="eq"><span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(3,auto)"><span>1</span><span>3</span><span>2</span><span>0</span><span>2</span><span>1</span><span>2</span><span>1</span><span>1</span></span><span class="br r"></span></span></div>
 <p>Then <span class="m">R<sub>3</sub> &rarr; R<sub>3</sub> &minus; 2R<sub>1</sub></span> gives <span class="m">[0, &minus;5, &minus;3]</span>, and <span class="m">R<sub>3</sub> &rarr; R<sub>3</sub> + <span class="frac"><span class="n">5</span><span class="d">2</span></span>R<sub>2</sub></span> gives</p>
-<div class="eq">U = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(6,auto)"><span>1</span><span>3</span><span>2</span><span>0</span><span>2</span><span>1</span><span>0</span><span>0</span><span>&minus;<span</span><span>class="frac"><span</span><span>class="n">1</span><span</span><span>class="d">2</span></span></span></span><span class="br r"></span></span></div>
+<div class="eq">U = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(3,auto)"><span>1</span><span>3</span><span>2</span><span>0</span><span>2</span><span>1</span><span>0</span><span>0</span><span>&minus;<span class="frac"><span class="n">1</span><span class="d">2</span></span></span></span><span class="br r"></span></span></div>
 <p>The determinant of the swapped matrix is <span class="m">1 &times; 2 &times; (&minus;1/2) = &minus;1</span>. Undo the interchange by reversing the sign:</p>
 <p class="res">det(B) = 1</p>
 <p class="note">Track every swap and every scaling. Row replacement is the only operation you can use freely.</p></div>

@@ -42,7 +42,9 @@ HEAD = '''<!doctype html>
 
 def rowsplit(s):
     import re as _re
-    return _re.split(r'(?<![a-zA-Z]);', s)
+    s = _re.sub(r'&([a-zA-Z]+);', lambda m: '\x01' + m.group(1) + '\x02', s)
+    parts = s.split(';')
+    return [_re.sub(r'\x01([a-zA-Z]+)\x02', lambda m: '&' + m.group(1) + ';', p) for p in parts]
 
 def cells(rows):
     return [r.split() for r in rowsplit(rows)]
@@ -78,10 +80,20 @@ def F(num, den):
     return '<span class="frac"><span class="n">%s</span><span class="d">%s</span></span>' % (num, den)
 
 def expand(s):
-    s = re.sub(r'\[\[F:([^|\]]+)\|([^\]]+)\]\]', lambda m: F(m.group(1), m.group(2)), s)
+    tokens = {}
+
+    def stash(m):
+        key = "\x00F%d\x00" % len(tokens)
+        tokens[key] = F(m.group(1), m.group(2))
+        return key
+
+    s = re.sub(r'\{\{F:([^|}]+)\|([^}]+)\}\}', stash, s)
+    s = re.sub(r'\[\[F:([^|\]]+)\|([^\]]+)\]\]', stash, s)
     s = re.sub(r'\[\[M:([^\]]+)\]\]', lambda m: M(m.group(1)), s)
     s = re.sub(r'\[\[D:([^\]]+)\]\]', lambda m: DET(m.group(1)), s)
     s = re.sub(r'\[\[A:([^\]]+)\]\]', lambda m: AUG(m.group(1)), s)
+    for k, v in tokens.items():
+        s = s.replace(k, v)
     return s
 
 if __name__ == "__main__":

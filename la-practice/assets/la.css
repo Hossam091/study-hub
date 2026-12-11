@@ -93,7 +93,7 @@
 .mat .g .sep{width:1px;background:#4b5f80;align-self:stretch;justify-self:center}
 .mvec{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 .15em}
 .mblock{overflow-x:auto;overflow-y:hidden;padding:2px 0 6px;margin:8px 0}
-.eq{display:block;text-align:left;font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-size:15px;line-height:2.05;color:#e7eefc}
+.eq{display:block;text-align:left;overflow-x:auto;overflow-y:hidden;max-width:100%;font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-size:15px;line-height:2.05;color:#e7eefc}
 .eq .lbl{display:inline-block;min-width:2.6em;color:#7d8ca8;font-size:12px;font-family:Inter,system-ui,sans-serif}
 .eq .op{color:#9fb0cc;padding:0 .35em}
 
