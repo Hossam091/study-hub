@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e1c">
+<meta name="description" content="Software Engineering Lab 9: UI and UX Design.">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>UI and UX Design &middot; Software Engineering &middot; Study Hub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235ee7f7'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23081020'%3E%CE%B1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="assets/se.css">
+</head>
+<body>
+<div class="amb a"></div><div class="amb b"></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="logo">&alpha;</span><span>Study <span class="sl">Hub</span> <span class="cc">&middot; ALPHA</span></span><span class="cc">FCI LUXOR</span></a>
+  <div class="topmeta">CS &middot; LEVEL 2<br>LUXOR UNIVERSITY</div>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <a class="backlink" href="sections.html">&#8592; Sections</a>
+    <div class="eyebrow" style="margin-top:18px">سكاشن <span class="sep">&middot;</span> <span class="arx">هندسة البرمجيات</span> <span class="sep">&middot;</span> Lab 9</div>
+    <h1>UI and UX <span class="accent">design</span></h1>
+    <p class="subtitle">Lab 9 of the Software Engineering course, prepared by Eng. Abdelrahim M. Alsadiq: the whole sheet, section by section, in the same page as the rest of the hub.</p>
+    <div class="stats"><span class="pill"><i class="dot"></i>Lab 9</span><span class="pill"><i class="dot"></i>Full sheet</span><span class="pill"><i class="dot"></i>16 sections</span></div>
+  </section>
+  <article class="lesson">
+<h2>Lab Overview</h2>
+<table class="tbl"><thead><tr><th>LAB</th><th>TOOLS</th><th>PROJECT PHASE</th><th>YOU NEED</th></tr></thead><tbody><tr><td>Lab 9</td><td>Figma (figma.com)</td><td>Phase 7: User Interface</td><td>Your Phase 5 use cases</td></tr></tbody></table>
+<p>Design</p>
+<h2>What You Will Do</h2>
+<ol><li>Tell UI from UX, and follow the UX design process: research, wireframe, mockup, prototype, test.</li><li>Check a screen against the usability heuristics and the basic visual design rules.</li><li>Turn your use cases into a screen list and a navigation map.</li><li>Build wireframes, mockups and a clickable prototype in Figma.</li><li>Design the main screens of your own project: the Phase 7 document.</li></ol>
+<h2>In This Lab</h2>
+<table class="tbl"><tbody><tr><td>01</td><td>UI and UX</td><td>04</td><td>Figma Basics</td></tr><tr><td></td><td>the process and the fidelity levels</td><td></td><td>the editor and its main ideas</td></tr><tr><td>02</td><td>Design Principles</td><td>05</td><td>Case Study: CLBS</td></tr><tr><td></td><td>heuristics and visual rules</td><td></td><td>from wireframe to prototype</td></tr><tr><td>03</td><td>From Use Cases to Screens</td><td>06</td><td>Lab 9 Assignment</td></tr><tr><td></td><td>screen list and navigation map</td><td></td><td>the Phase 7 document</td></tr></tbody></table>
+<h2>What You Deliver in Phase 7</h2>
+<p>Phases 4 to 6 described what the system does. Phase 7 shows how it looks and how users move through it. Your team designs the screens of the main use cases in Figma: a navigation map, wireframes, high fidelity mockups and a clickable prototype, then checks them with real users. The example is still the Campus Lab Booking System (CLBS); its full Phase 7 document is in the lab files.</p>
+<h2><span class="n">01</span>UI and UX</h2>
+<p>UI (user interface) is everything the user sees and touches: screens, buttons, text, colors and icons. UX (user experience) is how the user feels while using the system: is it easy, fast and clear, and does it help him reach his goal? A good UI is part of a good UX, but not all of it.</p>
+<table class="tbl"><thead><tr><th></th><th>UI design</th><th>UX design</th></tr></thead><tbody><tr><td>Question</td><td>How does it look?</td><td>How does it work, and how does it feel?</td></tr><tr><td>Focus</td><td>Layout, colors, fonts, buttons, icons</td><td>User needs, steps, navigation, errors, speed</td></tr><tr><td>CLBS example</td><td>A blue "Book seat" button and a green "12 of</td><td>Booking a seat takes two clicks, and the</td></tr><tr><td></td><td>30 free" badge</td><td>student always knows if it worked</td></tr><tr><td>Result</td><td>Mockups and a style guide</td><td>Navigation map, prototype and test results</td></tr></tbody></table>
+<h3>1.1  The UX Design Process</h3>
+<div class="figure"><img src="assets/labs/lab9/doc-3_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 1  The UX design process. Testing usually sends you back to improve the design.</p>
+<table class="tbl"><thead><tr><th>Fidelity</th><th>What it looks like</th><th>Why we make it</th></tr></thead><tbody><tr><td>Wireframe (low)</td><td>Gray boxes, labels and lines; no colors or</td><td>Agree on the layout and the content</td></tr><tr><td></td><td>images</td><td>quickly; cheap to change</td></tr><tr><td>Mockup (high)</td><td>The real screen: colors, fonts, icons and real</td><td>Decide how the final product looks</td></tr></tbody></table>
+<p>text</p>
+<table class="tbl"><tbody><tr><td>Prototype</td><td>Mockups linked together so the user can</td><td>Test the flow with users before writing</td></tr><tr><td></td><td>click through them</td><td>any code</td></tr></tbody></table>
+<div class="box def"><p class="bt">KEY IDEA</p>
+<p>Design is cheap to change and code is expensive. A problem found in a Figma prototype takes minutes to fix; the same problem found after the system is built takes days.</p>
+</div>
+<h2><span class="n">02</span>Design Principles</h2>
+<h3>2.1  Usability Heuristics</h3>
+<p>Jakob Nielsen's 10 usability heuristics are general rules for checking any interface. Use them as a checklist for every screen.</p>
+<table class="tbl"><thead><tr><th>#</th><th>Heuristic</th><th>In simple words</th><th>CLBS example</th></tr></thead><tbody><tr><td>1</td><td>Visibility of system status</td><td>Always tell the user what is</td><td>"Seat booked" message after booking</td></tr></tbody></table>
+<p>happening</p>
+<p>2 Match the real world Use the user's words, not "12 of 30 free", not "occ = 18"</p>
+<p>technical words</p>
+<p>3 User control and freedom Let the user undo or leave "Cancel" in the confirm dialog; cancel a</p>
+<p>booking</p>
+<p>4 Consistency and standards Same action, same look, Every main action is a blue button</p>
+<p>everywhere</p>
+<table class="tbl"><tbody><tr><td>5</td><td>Error prevention</td><td>Stop errors before they happen</td><td>No "Book seat" button on a full session</td></tr><tr><td>6</td><td>Recognition, not recall</td><td>Show options; do not make users</td><td>Filters show the lab names</td></tr></tbody></table>
+<p>remember</p>
+<table class="tbl"><tbody><tr><td>7</td><td>Flexibility and efficiency</td><td>Shortcuts for frequent users</td><td>Search by course or TA</td></tr><tr><td>8</td><td>Simple, minimal design</td><td>Show only what is needed</td><td>Five columns, no extra details</td></tr><tr><td>9</td><td>Help users with errors</td><td>Plain message plus a way out</td><td>"You already booked this session. See</td></tr></tbody></table>
+<p>My bookings."</p>
+<p>10 Help and documentation Short help where users need it "Help" page in the top menu</p>
+<h3>2.2  Visual Design Rules</h3>
+<table class="tbl"><thead><tr><th>Rule</th><th>What to do</th></tr></thead><tbody><tr><td>Visual hierarchy</td><td>The most important thing is the biggest or strongest: one page title, one main button</td></tr></tbody></table>
+<p>per area.</p>
+<p>Consistency Use the same colors, fonts, spacing and buttons on every screen. Build them once as</p>
+<p>components.</p>
+<p>Alignment and spacing Align everything to a grid and use spacing in steps of 8 (8, 16, 24, 32 px).</p>
+<p>Contrast Dark text on a light background. Body text needs a contrast ratio of at least 4.5 : 1.</p>
+<p>Color Few colors, each with one meaning (green = free, red = full or danger). Never use color</p>
+<p>alone: add text.</p>
+<p>Typography One font family, three or four sizes. Body text at least 14 px on the web.</p>
+<div class="figure"><img src="assets/labs/lab9/doc-5_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 2  The same screen before and after applying the principles.</p>
+<p>▲  COMMON MISTAKE   What is wrong in the "before" screen?</p>
+<ul><li>Four fonts and shouting capital letters; light gray text on gray (low contrast).</li><li>Technical words: "DS-L3-BA", "occ 18", "ERR_SEAT_409" (heuristics 2 and 9).</li><li>Three buttons in three colors and sizes with unclear names: "OK", "SUBMIT", "del" (heuristic 4).</li></ul>
+<h2><span class="n">03</span>From Use Cases to Screens</h2>
+<p>Do not start by drawing. Start from your use cases (Phase 5): each one needs one or more screens, and its scenario tells you what each screen must show and which button leads where.</p>
+<ol><li>List the screens each use case needs (pages and dialogs).</li><li>Draw a navigation map: boxes for screens, arrows for the actions that move between them.</li><li>Choose the platform and the frame size: desktop web (1280 or 1440 px wide) or phone (about 390 px wide).</li><li>Sketch wireframes on paper or in Figma, then move to mockups.</li></ol>
+<table class="tbl"><thead><tr><th>Screen</th><th>Type</th><th>Use case (Phase 5)</th><th>User</th></tr></thead><tbody><tr><td>Log in</td><td>Page</td><td>Precondition of all use cases</td><td>All</td></tr><tr><td>Open sessions</td><td>Page</td><td>UC1 View Open Sessions, UC2 Book Seat</td><td>Student</td></tr><tr><td>Confirm booking</td><td>Dialog</td><td>UC2 Book Seat</td><td>Student</td></tr><tr><td>Join waiting list</td><td>Dialog</td><td>UC3 Join Waiting List</td><td>Student</td></tr><tr><td>My bookings</td><td>Page</td><td>UC4 Cancel Booking, UC5 View Booking</td><td>Student</td></tr></tbody></table>
+<p>History</p>
+<table class="tbl"><tbody><tr><td>My sessions, Create session</td><td>Pages</td><td>UC6 Create Session, UC7 Cancel Session</td><td>TA</td></tr><tr><td>Attendance</td><td>Page</td><td>UC9 Record Attendance</td><td>TA</td></tr></tbody></table>
+<div class="figure"><img src="assets/labs/lab9/doc-6_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 3  Navigation map of CLBS (student and TA).</p>
+<ul><li>NOTE A dialog (overlay) is a small window over the page, used for a short task such as a confirmation. A page is a full screen with its own place in the menu.</li></ul>
+<h2><span class="n">04</span>Figma Basics</h2>
+<p>Figma is a free, browser based design tool used by most design teams. The whole team can work on the same file at the same time, like Google Docs. Students and teachers can get the free Education plan with their university email (figma.com/education). If Figma is not available, Penpot (penpot.app) is a free, open source tool with the same ideas.</p>
+<div class="figure"><img src="assets/labs/lab9/doc-7_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 4  The parts of the Figma editor (schematic).</p>
+<table class="tbl"><thead><tr><th>#</th><th>Part</th><th>What you do there</th></tr></thead><tbody><tr><td>1</td><td>Toolbar</td><td>Move (V), Frame (F), Rectangle (R), Pen (P), Text (T), Comment (C).</td></tr><tr><td>2</td><td>Layers panel</td><td>Every frame and element of the page, in a tree. Name your layers.</td></tr><tr><td>3</td><td>Canvas</td><td>The working area. Each screen is a frame (Desktop 1280 x 720, or a phone</td></tr></tbody></table>
+<p>size).</p>
+<p>4 Design / Prototype panel Properties of the selected layer (size, auto layout, fill, text); the Prototype tab</p>
+<p>links screens.</p>
+<p>5 Share and Present Share a view link with your team or TA; Present (the play button) runs the</p>
+<p>prototype.</p>
+<table class="tbl"><thead><tr><th>Figma idea</th><th>Meaning</th><th>Why it helps</th></tr></thead><tbody><tr><td>Frame</td><td>A container: a screen, a card or a button</td><td>Each screen of your map is one</td></tr></tbody></table>
+<p>frame</p>
+<table class="tbl"><tbody><tr><td>Auto layout (Shift + A)</td><td>The frame arranges its children in a row or a</td><td>Buttons grow with their text; lists</td></tr><tr><td></td><td>column, with fixed gap and padding</td><td>stay aligned</td></tr><tr><td>Component (Ctrl + Alt + K)</td><td>A reusable element; its copies are instances;</td><td>Change the main button once:</td></tr><tr><td></td><td>its variants are versions such as Primary and</td><td>every copy changes</td></tr></tbody></table>
+<p>Disabled</p>
+<p>Styles / variables Saved colors and text styles The whole design uses the same</p>
+<p>palette and fonts</p>
+<table class="tbl"><tbody><tr><td>Prototype connection</td><td>An arrow from a button to a frame: On click,</td><td>Makes the mockups clickable for</td></tr><tr><td></td><td>Navigate to or Open overlay</td><td>testing</td></tr></tbody></table>
+<h2><span class="n">05</span>Case Study: CLBS in Figma</h2>
+<p>We design the Book Seat flow (UC2) for students and the Attendance page (UC9) for TAs, from wireframe to clickable prototype.</p>
+<h3>5.1  Wireframe</h3>
+<div class="figure"><img src="assets/labs/lab9/doc-8_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 5  Wireframe of the Open sessions page: layout and content only.</p>
+<p>The wireframe fixes what is on the page and where: the top menu, the title, the filters and a table with one row per session and one action per row. Colors come later.</p>
+<h3>5.2  Style Guide</h3>
+<div class="figure"><img src="assets/labs/lab9/doc-8_2.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 6  The CLBS style guide: colors, typography, components and spacing.</p>
+<p>Save the colors as color styles (or variables) and the four text sizes as text styles. Build the buttons and badges as components with variants, so every screen uses the same parts.</p>
+<h3>5.3  Mockups</h3>
+<div class="figure"><img src="assets/labs/lab9/doc-9_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 7  Mockup of the Open sessions page.</p>
+<ol><li>Press F and choose a Desktop frame; set it to 1280 x 720 and name it "Open sessions".</li><li>Build the top bar as a horizontal auto layout: logo, menu, user. Make it a component and reuse it on every page.</li><li>Add the title, the helper text and the filter fields with the text styles of the style guide.</li><li>Build one session row (auto layout) with a badge instance and a button instance, make it a component, then add five instances.</li><li>Change each instance: the badge variant (free, few, full, booked) and the button variant (Book seat, Join waiting list, Cancel booking).</li><li>Duplicate the frame to make the "Confirm booking" overlay and the "Booked" state with its success message.</li></ol>
+<div class="figure"><img src="assets/labs/lab9/doc-9_2.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 8  Mockup of the Attendance page (TA).</p>
+<h3>5.4  Prototype</h3>
+<div class="figure"><img src="assets/labs/lab9/doc-10_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 9  The clickable prototype of Book Seat.</p>
+<ol><li>Open the Prototype tab. Select the "Book seat" button and drag its blue handle to the "Confirm booking" frame.</li><li>Set the interaction to On click, Open overlay, position Center, and close when clicking outside.</li><li>Connect "Confirm booking" to the "Booked" frame with On click, Navigate to; connect "Cancel" with Close overlay.</li><li>Press Present and click through the flow. Share the link (can view) with your TA.</li></ol>
+<h3>5.5  Test It</h3>
+<p>Ask three students from another team to book a seat in your prototype while they think aloud. Do not help them; write down where they stop or make a mistake, then fix the design.</p>
+<table class="tbl"><thead><tr><th>What we saw</th><th>Heuristic</th><th>Fix in the design</th></tr></thead><tbody><tr><td>A student pressed "Book seat" twice</td><td>1 Visibility of status</td><td>Confirm dialog and a "Seat booked"</td></tr><tr><td>because nothing changed</td><td></td><td>message</td></tr><tr><td>A student did not know what "Full" lets</td><td>6 Recognition</td><td>"Join waiting list" button on full</td></tr><tr><td>him do</td><td></td><td>sessions</td></tr><tr><td>A TA did not know how many students</td><td>1 Visibility of status</td><td>"Not marked yet" counter on the</td></tr><tr><td>were left to mark</td><td></td><td>Attendance page</td></tr></tbody></table>
+<h2><span class="n">06</span>Lab 9 Assignment: Phase 7 Document</h2>
+<ul><li>SUBMISSION Your team designs the screens of its own project in Figma, for the three use cases of your Phase 5 scenarios. Submit one Word file per team, named CSE251_Group<N>_Phase7.docx, with the link of your Figma prototype (can view) inside it. Use Phase7_User_Interface_Template.docx from the lab files; Phase7_Example_CLBS.docx shows a complete example.</li></ul>
+<h2>Screens and Navigation</h2>
+<p>TASK 1.  List the screens of your three use cases (pages and dialogs) and draw the navigation map.</p>
+<h2>1</h2>
+<ol><li>Make the style guide: colors, text styles, buttons and badges as components. DELIVERABLE Sections 1 and 2: screen list, navigation map, style guide</li></ol>
+<h2>Wireframes and Mockups</h2>
+<p>TASK 1.  Draw a wireframe of at least three main screens.</p>
+<h2>2</h2>
+<ol><li>Build the mockups of every screen of your three use cases, using only your style guide. DELIVERABLE Sections 3 and 4: wireframes and mockups (exported as PNG)</li></ol>
+<h2>Prototype and Usability Check</h2>
+<ol><li>Link the mockups into a clickable prototype and test it with three students from another</li></ol>
+<p>TASK</p>
+<p>team.</p>
+<h2>3</h2>
+<ol><li>Fill the usability check table: what you saw, the heuristic, and your fix. DELIVERABLE Sections 4 and 5: prototype link and usability check</li></ol>
+<div class="box def"><p class="bt">REVIEW CHECKLIST</p>
+<p>Check your document before you submit: ☐  Every screen comes from a use case, and the navigation map shows how to reach it ☐  Wireframes have no colors; mockups use only the colors and text styles of the style guide ☐  One main button per area; the same action looks the same on every screen ☐  Every action gives feedback (a message, a new state) and every error says how to fix it ☐  Text is readable: dark on light, at least 14 px ☐  The prototype link opens for anyone with the link (can view)</p>
+</div>  </article>
+</main>
+<footer><div class="wrap"><span>Study Hub &middot; ALPHA &middot; <b>FCI Luxor University</b></span><span>Software Engineering &middot; Lab 9</span></div></footer>
+</body>
+</html>

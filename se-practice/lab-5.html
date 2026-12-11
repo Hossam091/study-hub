@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e1c">
+<meta name="description" content="Software Engineering Lab 5: Software Process Models and Case Studies.">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Software Process Models and Case Studies &middot; Software Engineering &middot; Study Hub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235ee7f7'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23081020'%3E%CE%B1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="assets/se.css">
+</head>
+<body>
+<div class="amb a"></div><div class="amb b"></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="logo">&alpha;</span><span>Study <span class="sl">Hub</span> <span class="cc">&middot; ALPHA</span></span><span class="cc">FCI LUXOR</span></a>
+  <div class="topmeta">CS &middot; LEVEL 2<br>LUXOR UNIVERSITY</div>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <a class="backlink" href="sections.html">&#8592; Sections</a>
+    <div class="eyebrow" style="margin-top:18px">سكاشن <span class="sep">&middot;</span> <span class="arx">هندسة البرمجيات</span> <span class="sep">&middot;</span> Lab 5</div>
+    <h1>Process models and <span class="accent">case studies</span></h1>
+    <p class="subtitle">Lab 5 of the Software Engineering course, prepared by Eng. Abdelrahim M. Alsadiq: the whole sheet, section by section, in the same page as the rest of the hub.</p>
+    <div class="stats"><span class="pill"><i class="dot"></i>Lab 5</span><span class="pill"><i class="dot"></i>Full sheet</span><span class="pill"><i class="dot"></i>10 sections</span></div>
+  </section>
+  <article class="lesson">
+<h2>Lab Overview</h2>
+<table class="tbl"><thead><tr><th>LAB</th><th>TOOLS</th><th>PROJECT PHASE</th><th>YOU NEED</th></tr></thead><tbody><tr><td>Lab 5</td><td>Pen and paper</td><td>No submission this</td><td>Your lecture notes</td></tr></tbody></table>
+<p>week</p>
+<h2>What You Will Do</h2>
+<ol><li>Revise the main software process models: waterfall, V-model, incremental, prototyping, spiral, reuse- based and agile.</li><li>Know when to use each model and when to avoid it.</li><li>Read a case study and find the clues that point to a model.</li><li>Choose a model for a system and justify the choice in a clear answer.</li></ol>
+<h2>In This Lab</h2>
+<table class="tbl"><tbody><tr><td>01</td><td>What Is a Process Model?</td><td>04</td><td>Reuse-Based and Agile</td></tr><tr><td></td><td>the four activities</td><td></td><td>two more choices</td></tr><tr><td>02</td><td>Plan-Driven Models</td><td>05</td><td>How to Choose a Model</td></tr><tr><td></td><td>waterfall, V-model</td><td></td><td>four questions</td></tr><tr><td>03</td><td>Iterative Models</td><td>06</td><td>Case Studies</td></tr><tr><td></td><td>incremental, prototyping, spiral</td><td></td><td>questions and answers</td></tr></tbody></table>
+<h2>Where This Lab Fits</h2>
+<p>The lecture explained the process models in detail. This lab is a short revision of them, followed by case studies: for each case you find the clues, choose a model and justify it. These are the kind of questions you will meet in the exam.</p>
+<h2><span class="n">01</span>What Is a Process Model?</h2>
+<p>A software process model is a simplified description of how a team organizes the work of building software: which activities it does and in what order. Every model contains the same four basic activities (Lab 1); the models differ in how they arrange them.</p>
+<table class="tbl"><thead><tr><th>Activity</th><th>Question it answers</th></tr></thead><tbody><tr><td>Specification</td><td>What must the system do?</td></tr><tr><td>Design and implementation</td><td>How is the system organized and built?</td></tr><tr><td>Validation</td><td>Does the system do what the customer wants?</td></tr><tr><td>Evolution</td><td>How does the system change when needs change?</td></tr></tbody></table>
+<p>Models fall into two big families:</p>
+<table class="tbl"><thead><tr><th>Plan-driven</th><th>Iterative and agile</th></tr></thead><tbody><tr><td>All activities are planned in advance</td><td>Planning is done a little at a time</td></tr><tr><td>Progress is measured against the plan</td><td>Progress is measured by working software</td></tr><tr><td>Good for stable, well-known requirements</td><td>Good for requirements that change</td></tr></tbody></table>
+<div class="box def"><p class="bt">KEY IDEA</p>
+<p>There is no "best" model. The right model depends on the system: how clear the requirements are, how risky or critical it is, and how much the users need to try it during development.</p>
+</div>
+<h2><span class="n">02</span>Plan-Driven Models</h2>
+<h3>2.1  The Waterfall Model</h3>
+<p>The phases run one after the other. Each phase produces approved documents, and the next phase starts only when the previous one is finished.</p>
+<div class="figure"><img src="assets/labs/lab5/doc-4_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 1  The waterfall model.</p>
+<table class="tbl"><thead><tr><th>Use it when</th><th>Avoid it when</th></tr></thead><tbody><tr><td>Requirements are clear, complete and stable</td><td>Requirements are unclear or will change</td></tr><tr><td>Documentation and formal approvals are required</td><td>Users must see working software early</td></tr><tr><td>The system is large and developed at several sites</td><td>The project is small and fast moving</td></tr></tbody></table>
+<h3>2.2  The V-Model</h3>
+<p>A form of waterfall where every development phase has a matching test phase. Tests are planned early, while each phase is written.</p>
+<div class="figure"><img src="assets/labs/lab5/doc-4_2.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 2  The V-model: each design level is checked by a test level.</p>
+<p>Use it for safety-critical systems that need strong verification and validation (medical, cars, aircraft), when the requirements are stable.</p>
+<h2><span class="n">03</span>Iterative Models</h2>
+<h3>3.1  The Incremental Model</h3>
+<p>The system is built in increments. Each increment adds features to a working system that the users can try.</p>
+<div class="figure"><img src="assets/labs/lab5/doc-5_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 3  The incremental model.</p>
+<p>Use it when requirements may change and users need useful features early. Watch out: without care, the structure of the system can degrade as increments are added.</p>
+<h3>3.2  Prototyping</h3>
+<p>A quick prototype is built so users can see and try the idea, then it is refined until the users agree. The real system is built after that.</p>
+<div class="figure"><img src="assets/labs/lab5/doc-5_2.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 4  Prototyping.</p>
+<p>Use it when the users are not sure what they want, especially for the user interface.</p>
+<h3>3.3  The Spiral Model (Boehm)</h3>
+<p>The project moves in loops. Every loop sets objectives, analyzes the risks, develops and tests a part, and plans the next loop.</p>
+<div class="figure"><img src="assets/labs/lab5/doc-5_3.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 5  The spiral model: risk analysis in every loop.</p>
+<p>Use it for large, expensive or high-risk projects where risks must be studied before each step.</p>
+<h2><span class="n">04</span>Reuse-Based and Agile</h2>
+<h3>4.1  Reuse-Based (Integration and Configuration)</h3>
+<p>Instead of writing everything, the team reuses existing systems, packages and services, configures them and integrates them.</p>
+<div class="figure"><img src="assets/labs/lab5/doc-6_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 6  Reuse-based development.</p>
+<p>Use it when suitable components exist, for example a system that must work with other existing systems. It is faster and cheaper, but the requirements may have to change to fit what the components can do.</p>
+<h3>4.2  Agile Methods (Labs 3 and 4)</h3>
+<p>Short iterations, working software every few weeks, the customer involved all the time, and change expected. Scrum organizes the sprints; XP gives the engineering practices. Use it for small to medium products with changing requirements and an available customer.</p>
+<table class="tbl"><thead><tr><th>Model</th><th>Key idea</th><th>Best for</th></tr></thead><tbody><tr><td>Waterfall</td><td>Phases in order, documents and approvals</td><td>Stable requirements, formal projects</td></tr><tr><td>V-Model</td><td>Each phase has a matching test</td><td>Safety-critical systems</td></tr><tr><td>Incremental</td><td>Working parts added over time</td><td>Changing requirements, early features</td></tr><tr><td>Prototyping</td><td>Try a quick model first</td><td>Unclear requirements, user interfaces</td></tr><tr><td>Spiral</td><td>Risk analysis in every loop</td><td>Large, high-risk projects</td></tr><tr><td>Reuse-based</td><td>Configure and integrate existing parts</td><td>Systems built from existing components</td></tr><tr><td>Agile</td><td>Short iterations, customer involved</td><td>Small teams, frequent change</td></tr></tbody></table>
+<h2><span class="n">05</span>How to Choose a Model</h2>
+<p>Read the case and look for clues. Four questions find most of them:</p>
+<table class="tbl"><tbody><tr><td>Ask</td><td>If the answer is yes, think of</td></tr><tr><td>1. Are the requirements clear, stable and fully documented?</td><td>Waterfall (or V-model)</td></tr><tr><td>2. Is the system safety-critical, or are the risks high?</td><td>Plan-driven with strong testing: V-model or</td></tr></tbody></table>
+<p>spiral</p>
+<ol><li>Will the requirements change, or must users try it early? Incremental, agile, or prototyping for the</li></ol>
+<p>interface</p>
+<ol><li>Do existing systems or components already do much of the Reuse-based job?</li></ol>
+<h3>5.1  How to Write the Answer</h3>
+<ol><li>Name the model in the first line.</li><li>Give two or three reasons, each based on a clue from the case ("the requirements will change, so ...").</li><li>End with one sentence that links the model to the type of system.</li></ol>
+<p>▲  COMMON MISTAKE   Answers with no clues Naming a model with no reasons, or reasons that are true for any system ("it is a good model"). Every reason must come from the case.</p>
+<h2><span class="n">06</span>Case Studies</h2>
+<h3>6.1  Case 1: A Food Delivery App</h3>
+<ul><li>NOTE   The case A startup company wants to develop a mobile food delivery application. The client is not sure about all the requirements yet and expects many changes during development. The company wants to release working features quickly and improve them based on user feedback.</li></ul>
+<table class="tbl"><thead><tr><th>Clue in the case</th><th>What it tells us</th></tr></thead><tbody><tr><td>"Not sure about all the requirements"</td><td>Requirements are unclear</td></tr><tr><td>"Expects many changes"</td><td>The model must accept change</td></tr><tr><td>"Release working features quickly", "user</td><td>Small, frequent releases that users can try</td></tr></tbody></table>
+<p>feedback"</p>
+<div class="box def"><p class="bt">KEY IDEA   Answer: Agile (iterative and incremental)</p>
+</div>
+<ul><li>The requirements are unclear and will change a lot.</li><li>Working features must be released quickly.</li><li>The product is improved from user feedback. Agile develops in small steps and adapts continuously.</li></ul>
+<h3>6.2  Case 2: A National ID Management System</h3>
+<ul><li>NOTE   The case A government organization plans to build a national ID management system. The requirements are clearly defined, documentation is very important, and the system must go through strict approval stages before moving to the next phase.</li></ul>
+<table class="tbl"><thead><tr><th>Clue in the case</th><th>What it tells us</th></tr></thead><tbody><tr><td>"Requirements are clearly defined"</td><td>Stable requirements: they can be planned in advance</td></tr><tr><td>"Documentation is very important"</td><td>Each phase must produce documents</td></tr><tr><td>"Strict approval stages before the next phase"</td><td>Phases in order, each approved before the next</td></tr></tbody></table>
+<div class="box def"><p class="bt">KEY IDEA   Answer: Waterfall</p>
+</div>
+<ul><li>The requirements are clear and stable.</li><li>There are formal phases that must finish before the next one starts.</li><li>Documentation is very important. Waterfall fits government projects with strict procedures.</li></ul>
+<h3>6.3  Case 3: A Medical Device System</h3>
+<ul><li>NOTE   The case A software company is developing a safety-critical system for a medical device. The system must be highly reliable, thoroughly tested, and risks must be carefully analyzed before implementation.</li></ul>
+<table class="tbl"><thead><tr><th>Clue in the case</th><th>What it tells us</th></tr></thead><tbody><tr><td>"Safety-critical", "medical device"</td><td>Errors can harm people</td></tr><tr><td>"Risks must be analyzed before implementation"</td><td>Risk analysis is a main activity</td></tr><tr><td>"Highly reliable", "thoroughly tested"</td><td>Strong testing and verification are needed</td></tr></tbody></table>
+<div class="box def"><p class="bt">KEY IDEA   Answer: Spiral</p>
+</div>
+<ul><li>The system is safety-critical (medical).</li><li>It needs continuous risk analysis before each step.</li><li>There is a strong focus on testing and reliability. The spiral model combines step by step development with risk management.</li><li>Also accepted: the V-model, for its strong verification and validation.</li></ul>
+<h3>6.4  Case 4: Four Systems</h3>
+<p>Suggest the most appropriate generic process model as a basis for managing the development of each system. Explain your answer according to the type of system.</p>
+<table class="tbl"><thead><tr><th>System</th><th>Answer</th><th>Why</th></tr></thead><tbody><tr><td>1. A system to control antilock</td><td>Plan-driven: waterfall or V-</td><td>Safety-critical: any error can cause accidents. It</td></tr><tr><td>braking in a car</td><td>model (spiral also accepted)</td><td>needs a lot of analysis before implementation,</td></tr></tbody></table>
+<p>strict testing, and careful verification and validation at every stage.</p>
+<ol><li>A virtual reality system to support Incremental or agile, with UI New technology; the requirements will change software maintenance prototyping as users try it. Large user interface parts</li></ol>
+<p>benefit from prototyping and step by step improvement.</p>
+<ol><li>A university accounting system Waterfall, or reuse-based The requirements are well known because an that replaces an existing system old system exists, and accuracy and</li></ol>
+<p>documents matter. It works with other existing systems, so reusing components is also a good choice.</p>
+<ol><li>An interactive travel planning Incremental, with A complex, interactive user interface that must system with the lowest prototyping of the interface be stable and reliable. Requirements will environmental impact change as real users gain experience with the</li></ol>
+<p>system.</p>
+<ul><li>NOTE In case studies more than one model can be correct. The marks go to the reasons: a justified answer that uses the clues of the case is accepted even when it names a different model.</li></ul>  </article>
+</main>
+<footer><div class="wrap"><span>Study Hub &middot; ALPHA &middot; <b>FCI Luxor University</b></span><span>Software Engineering &middot; Lab 5</span></div></footer>
+</body>
+</html>

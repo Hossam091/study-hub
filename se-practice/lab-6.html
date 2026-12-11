@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e1c">
+<meta name="description" content="Software Engineering Lab 6: Functional and Non-Functional Requirements.">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Functional and Non-Functional Requirements &middot; Software Engineering &middot; Study Hub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235ee7f7'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23081020'%3E%CE%B1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="assets/se.css">
+</head>
+<body>
+<div class="amb a"></div><div class="amb b"></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="logo">&alpha;</span><span>Study <span class="sl">Hub</span> <span class="cc">&middot; ALPHA</span></span><span class="cc">FCI LUXOR</span></a>
+  <div class="topmeta">CS &middot; LEVEL 2<br>LUXOR UNIVERSITY</div>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <a class="backlink" href="sections.html">&#8592; Sections</a>
+    <div class="eyebrow" style="margin-top:18px">سكاشن <span class="sep">&middot;</span> <span class="arx">هندسة البرمجيات</span> <span class="sep">&middot;</span> Lab 6</div>
+    <h1>Functional and non-functional <span class="accent">requirements</span></h1>
+    <p class="subtitle">Lab 6 of the Software Engineering course, prepared by Eng. Abdelrahim M. Alsadiq: the whole sheet, section by section, in the same page as the rest of the hub.</p>
+    <div class="stats"><span class="pill"><i class="dot"></i>Lab 6</span><span class="pill"><i class="dot"></i>Full sheet</span><span class="pill"><i class="dot"></i>13 sections</span></div>
+  </section>
+  <article class="lesson">
+<h2>Lab Overview</h2>
+<table class="tbl"><thead><tr><th>LAB</th><th>TOOLS</th><th>PROJECT PHASE</th><th>YOU NEED</th></tr></thead><tbody><tr><td>Lab 6</td><td>Word</td><td>Phase 4: Requirements</td><td>Your Phase 3 backlog</td></tr></tbody></table>
+<h2>What You Will Do</h2>
+<ol><li>Explain what a requirement is, and the difference between user and system requirements.</li><li>Tell functional requirements from non-functional requirements.</li><li>Find the actors of a system and their units of functionality.</li><li>Write clear functional requirements and measurable non-functional requirements.</li><li>Write the requirements of your own project: the Phase 4 document.</li></ol>
+<h2>In This Lab</h2>
+<table class="tbl"><tbody><tr><td>01</td><td>Requirements</td><td>04</td><td>Case Study 1</td></tr><tr><td></td><td>user, system, FR, NFR</td><td></td><td>Orjwa restaurant</td></tr><tr><td>02</td><td>Functional Requirements</td><td>05</td><td>More Case Studies</td></tr><tr><td></td><td>actors and how to write</td><td></td><td>shop, hospital, library</td></tr><tr><td>03</td><td>Non-Functional Requirements</td><td>06</td><td>Lab 6 Assignment</td></tr><tr><td></td><td>types and measures</td><td></td><td>the Phase 4 document</td></tr></tbody></table>
+<h2>What You Deliver in Phase 4</h2>
+<p>In Phases 1 to 3 your team planned the project. Now you describe what the system must do and how well it must do it. This is the heart of the Software Requirements Specification (SRS). In this lab you study three case studies and an assignment with their model answers, then you write the requirements of your own project: the Phase 4 document. The example is still the Campus Lab Booking System (CLBS); its full Phase 4 document is in the lab files.</p>
+<h2><span class="n">01</span>Requirements</h2>
+<p>A requirement is a description of a service the system must provide, or a constraint it must respect. Requirements come from the stakeholders (Lab 1). Design, coding and testing are all built on them.</p>
+<div class="box def"><p class="bt">DEFINITION</p>
+<p>Requirements engineering is the process of finding, analyzing, writing and checking the requirements of a system. The result is a document called the Software Requirements Specification (SRS).</p>
+</div>
+<h3>1.1  User and System Requirements</h3>
+<div class="figure"><img src="assets/labs/lab6/doc-3_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 1  From a need to a user requirement to a system requirement (CLBS).</p>
+<table class="tbl"><thead><tr><th>Level</th><th>Written for</th><th>Style</th><th>CLBS example</th></tr></thead><tbody><tr><td>User requirements</td><td>Customers and end</td><td>Simple language: what the</td><td>"A student can book a seat in a lab</td></tr><tr><td></td><td>users</td><td>user can do</td><td>session."</td></tr><tr><td>System</td><td>Developers and</td><td>Detailed and exact: "The</td><td>"The system shall stop booking</td></tr><tr><td>requirements</td><td>testers</td><td>system shall ..."</td><td>when the session has no free seats."</td></tr></tbody></table>
+<p>One user requirement usually becomes one or more system requirements. In the SRS they are sections</p>
+<h3>6.1 and 6.2.</h3>
+<h3>1.2  Functional and Non-Functional</h3>
+<div class="figure"><img src="assets/labs/lab6/doc-3_2.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 2  The two kinds of requirements.</p>
+<table class="tbl"><tbody><tr><td>Functional requirements (FR)</td><td>Non-functional requirements (NFR)</td></tr><tr><td>What the system does: its services, inputs and outputs</td><td>How well the system does it, and its constraints</td></tr><tr><td>Usually belong to one actor</td><td>Usually apply to the whole system</td></tr><tr><td>"The student can cancel a booking."</td><td>"The booking page shall load in under 2 seconds."</td></tr></tbody></table>
+<div class="box def"><p class="bt">KEY IDEA</p>
+<p>A quick test: remove the requirement. If the system loses a service, it is functional. If the system still works, but slower, less safe or harder to use, it is non-functional.</p>
+</div>
+<h2><span class="n">02</span>Functional Requirements</h2>
+<p>A functional requirement describes one service: what the system does for an actor, how it reacts to an input, and what it shows or saves.</p>
+<h3>2.1  Find the Actors First</h3>
+<p>An actor is a person (or an external system) that uses the system directly. For every actor, list its units of functionality: the things it does with the system. Each unit becomes one or more functional requirements.</p>
+<table class="tbl"><tbody><tr><td>Actor</td><td>Units of functionality (CLBS)</td></tr><tr><td>Student</td><td>Log in; view open sessions; book a seat; cancel a booking; view booking</td></tr></tbody></table>
+<p>history; join a waiting list</p>
+<table class="tbl"><tbody><tr><td>TA</td><td>Create and cancel sessions; record attendance</td></tr><tr><td>Lab admin</td><td>Manage labs and their PCs; view weekly usage reports</td></tr><tr><td>Email service (external system)</td><td>Receives the emails the system sends (confirmations, cancellations)</td></tr></tbody></table>
+<p>▲  COMMON MISTAKE   Everyone in the story is an actor A person who is mentioned in the case but never touches the system is not an actor. In a restaurant, the diner talks to the waiter; only the waiter uses the system.</p>
+<h3>2.2  How to Write a Functional Requirement</h3>
+<div class="box def"><p class="bt">● ●    Functional requirement template Template</p>
+<p>User requirement:    The <actor> can <verb> <object>. System requirement:  The system shall <verb> <object> [condition].</p>
+</div>
+<ol><li>Start with the actor (user requirement) or with "The system shall" (system requirement).</li><li>Write one function per requirement. A sentence with "and ... and ..." is usually two or three requirements.</li><li>Use clear verbs: register, log in, search, book, cancel, print, send, generate.</li><li>Number every requirement (FR1, FR2 ...) so tests and diagrams can refer to it.</li></ol>
+<table class="tbl"><thead><tr><th>Weak requirement</th><th>Problem</th><th>Better</th></tr></thead><tbody><tr><td>"The system manages bookings."</td><td>Too vague: manages</td><td>"The student can book one seat in an open</td></tr><tr><td></td><td>how?</td><td>session."</td></tr><tr><td>"The student can book, cancel and</td><td>Three functions in one</td><td>Split it into three requirements.</td></tr></tbody></table>
+<p>view bookings."</p>
+<table class="tbl"><tbody><tr><td>"The system should maybe send</td><td>Not clear if it is needed</td><td>"The system shall email a confirmation after</td></tr><tr><td>emails."</td><td></td><td>each booking."</td></tr><tr><td>"The system shall use MySQL."</td><td>A constraint, not a service</td><td>Move it to the non-functional requirements.</td></tr></tbody></table>
+<h2><span class="n">03</span>Non-Functional Requirements</h2>
+<p>Non-functional requirements describe the qualities and constraints of the system: how fast, how secure, how easy, how reliable. Most of them apply to the whole system, not to one function.</p>
+<h3>3.1  Types of Non-Functional Requirements</h3>
+<table class="tbl"><thead><tr><th>Type</th><th>Question it answers</th><th>CLBS example</th></tr></thead><tbody><tr><td>Performance</td><td>How fast? How many users?</td><td>Sessions load in under 2 seconds for 300 users at once.</td></tr><tr><td>Security</td><td>Who can do what?</td><td>Only TAs can create sessions; all pages use HTTPS.</td></tr><tr><td>Usability</td><td>How easy is it to use?</td><td>A new student books a seat in under 1 minute.</td></tr><tr><td>Reliability</td><td>Does it work without errors?</td><td>No seat is booked twice, even if two students book</td></tr></tbody></table>
+<p>together.</p>
+<table class="tbl"><tbody><tr><td>Availability</td><td>When is it working?</td><td>Available 99% of the time during the semester.</td></tr><tr><td>Scalability</td><td>Can it grow?</td><td>Up to 3,000 students and 20 labs with no code changes.</td></tr><tr><td>Maintainability</td><td>How easy is it to change?</td><td>The cancel deadline is a setting the admin can change.</td></tr><tr><td>Compatibility</td><td>Where does it run?</td><td>Works on the main browsers, on phones and computers.</td></tr></tbody></table>
+<h3>3.2  Why We Must Be Careful with Them</h3>
+<p>This is a common exam question. Non-functional requirements are often more critical than any single function:</p>
+<ul><li>If one is not met, the whole system can be useless. Users can live without one function, but not with a system that is too slow, unsafe or always down.</li><li>They affect the whole design, not one feature. Changing them late (for example, adding security) is very expensive.</li><li>They are easy to write vaguely ("fast", "user-friendly"), and then nobody can test them.</li><li>They can conflict. More security can mean less speed, so the team must agree on priorities.</li><li>If the requirements are wrong, the team builds a very good solution to the wrong problem: wasted time and money, and an unhappy customer.</li></ul>
+<h3>3.3  Make Them Measurable</h3>
+<p>A non-functional requirement must be testable: give it a number and a unit. Typical measures are the response time, the training time, the errors per day, the percentage of time available (for example 99.5%), the time to restart after a failure, and the number of devices or browsers supported.</p>
+<table class="tbl"><thead><tr><th>Vague</th><th>Measurable</th></tr></thead><tbody><tr><td>"The system shall be fast."</td><td>"The system shall answer 95% of requests in under 2 seconds."</td></tr><tr><td>"The system shall be easy to use."</td><td>"After 2 hours of training, a user shall make no more than 2 errors</td></tr></tbody></table>
+<p>per day."</p>
+<p>"The system shall be secure." "Passwords shall be stored encrypted; an account is locked after 5</p>
+<p>failed logins."</p>
+<h2><span class="n">04</span>Case Study 1: Orjwa Restaurant</h2>
+<ul><li>NOTE   The case Each waiter is assigned a group of tables. After taking the orders of a table, the waiter enters the orders (a list of dishes and drinks) into the system. Occasionally a special sells out, so the system must confirm the availability of dishes; if an item is not available, the waiter can change or delete the order. Dishes are sent to the kitchen, drinks to the drink section. Kitchen staff see the dish orders on their screen, prepare them and confirm preparation when complete; the drink section does the same. When the waiter sees the completion on his terminal, he takes the items to the table. The waiter can also check the status of orders. At the end of the meal the waiter has the system print the bill and enters the payment details. The management can give discounts. The system keeps track of the customers served and the money taken by each waiter, and the management can view these statistics.</li></ul>
+<p>Questions: (1) Write the functional and non-functional requirements. (2) Why must we be careful when we specify non-functional requirements? (3) Identify the actors and their units of functionality.</p>
+<h3>4.1  Step 1: Find the Actors</h3>
+<div class="figure"><img src="assets/labs/lab6/doc-6_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 3  The actors of the Orjwa restaurant system.</p>
+<table class="tbl"><thead><tr><th>Actor</th><th>Units of functionality</th></tr></thead><tbody><tr><td>Waiter</td><td>•  Enter the orders of a table (dishes and drinks)</td></tr></tbody></table>
+<ul><li>Change or delete an order when a dish is not available</li><li>Check the status of orders; see when an order is ready</li><li>Print the bill and enter the payment details</li></ul>
+<p>Kitchen staff •  See the dish orders</p>
+<ul><li>Confirm preparation when complete</li></ul>
+<p>Bar staff (drink section) •  See the drink orders</p>
+<ul><li>Confirm preparation when complete</li></ul>
+<p>Management •  Give a discount on a bill</p>
+<ul><li>View the statistics of each waiter</li></ul>
+<h3>4.2  Step 2: Functional Requirements</h3>
+<table class="tbl"><thead><tr><th>ID</th><th>Functional requirement</th></tr></thead><tbody><tr><td>FR1</td><td>The waiter shall enter the order of a table (dishes and drinks) into the system.</td></tr><tr><td>FR2</td><td>The system shall check the availability of every ordered dish.</td></tr><tr><td>FR3</td><td>If a dish is out of stock, the system shall alert the waiter, and the waiter shall change or delete the order.</td></tr><tr><td>FR4</td><td>The system shall send dish orders to the kitchen screen and drink orders to the bar screen.</td></tr><tr><td>FR5</td><td>Kitchen and bar staff shall confirm to the system when an order is prepared.</td></tr><tr><td>FR6</td><td>The system shall alert the waiter when a dish or drink order is ready.</td></tr><tr><td>FR7</td><td>The waiter shall check the status of dish and drink orders.</td></tr><tr><td>FR8</td><td>The waiter shall use the system to print the bill.</td></tr><tr><td>FR9</td><td>The waiter shall enter the payment details of the bill.</td></tr><tr><td>FR10</td><td>The management shall give a discount on a bill.</td></tr><tr><td>FR11</td><td>The system shall keep the number of customers served and the money taken by each waiter.</td></tr><tr><td>FR12</td><td>The management shall view these statistics for each waiter.</td></tr></tbody></table>
+<h3>4.3  Step 3: Non-Functional Requirements</h3>
+<table class="tbl"><thead><tr><th>Type</th><th>Non-functional requirement</th></tr></thead><tbody><tr><td>Usability</td><td>Experienced users shall be able to use all the functions after a total of two hours of training.</td></tr></tbody></table>
+<p>After this training, the average number of errors made by experienced users shall not exceed two per day.</p>
+<p>Reliability If the connection between a terminal and the system breaks before an order is confirmed or</p>
+<p>cancelled, the system shall let the waiter recover the incomplete order.</p>
+<p>Performance A new order shall appear on the kitchen or bar screen within 3 seconds.</p>
+<p>Security Only the management shall be able to give discounts and view the statistics.</p>
+<div class="box def"><p class="bt">MODEL ANSWER   Question 2: Why be careful with NFRs?</p>
+<p>Because a system that fails one non-functional requirement can be useless as a whole, they affect the whole design and are expensive to change later, vague ones cannot be tested, and they can conflict with each other (section 3.2).</p>
+</div>
+<h2><span class="n">05</span>More Case Studies</h2>
+<h3>5.1  Case 2: Online Shopping Portal</h3>
+<ul><li>NOTE   The case An online shopping portal allows its customers to browse or buy items. A customer may buy items or just view them and log out. To buy, the customer selects an item and adds it to the shopping cart. When finished, the customer can view and edit the cart, then submit it for payment, or log out without buying. The administrator can add or update items, manage the registration of new customers, and ensure the authorization of registered customers.</li></ul>
+<p>Actors: Customer, Administrator. Each user requirement below is followed by the system requirement that supports it:</p>
+<table class="tbl"><thead><tr><th>User requirement</th><th>System requirement</th></tr></thead><tbody><tr><td>The customer can register a new account.</td><td>The system shall store the registration data in the</td></tr></tbody></table>
+<p>database.</p>
+<p>The customer can log in. The system shall authenticate the customer before giving</p>
+<p>access.</p>
+<p>The customer can browse the items. The system shall display the name, price and description</p>
+<p>of each item.</p>
+<p>The customer can add an item to the cart. The system shall keep a shopping cart for each logged-in</p>
+<p>customer.</p>
+<p>The customer can view and edit the cart. The system shall update the cart and its total after every</p>
+<p>change.</p>
+<p>The customer can submit the cart for payment. The system shall process the payment of the submitted</p>
+<p>order.</p>
+<table class="tbl"><tbody><tr><td>The customer can log out without buying.</td><td>The system shall end the session of the customer.</td></tr><tr><td>The administrator can add and update items.</td><td>The system shall save the changes and show them to</td></tr></tbody></table>
+<p>customers.</p>
+<p>The administrator can manage customer accounts. The system shall allow only authorized customers to use</p>
+<p>the portal.</p>
+<table class="tbl"><thead><tr><th>Type</th><th>Non-functional requirement</th></tr></thead><tbody><tr><td>Performance</td><td>Respond to user requests within 3 seconds; support many users at the same time.</td></tr><tr><td>Security</td><td>Authentication before any account access; passwords stored encrypted; payment data sent</td></tr></tbody></table>
+<p>over HTTPS.</p>
+<p>Usability A simple interface; a customer can find and buy an item in a few steps.</p>
+<table class="tbl"><tbody><tr><td>Reliability</td><td>No data is lost during a payment transaction.</td></tr><tr><td>Availability</td><td>Available 24/7, except during scheduled maintenance.</td></tr><tr><td>Scalability</td><td>Handle a growing number of customers and products.</td></tr><tr><td>Compatibility</td><td>Works on different browsers and devices (desktop, tablet, mobile).</td></tr></tbody></table>
+<h3>5.2  Case 3: Hospital Management System</h3>
+<ul><li>NOTE   The case A hospital wants a system to manage patients, appointments and services. Patients register, log in, update their information, search for doctors by specialization, book an appointment from the available times, and cancel or reschedule it. Doctors log in, view their schedule and their patients, update medical records, add diagnoses and prescribe treatments. The administrator adds, updates or removes doctors, manages patient registrations and generates reports. Medical history can be accessed only by authorized doctors. Hospital staff record billing information. The system must be secure and user-friendly.</li></ul>
+<table class="tbl"><thead><tr><th>Actor</th><th>Functional requirements</th></tr></thead><tbody><tr><td>Patient</td><td>•  Register and log in; update personal information</td></tr></tbody></table>
+<ul><li>Search for doctors by specialization (the system shows the available doctors)</li><li>See available dates and times; book, cancel or reschedule an appointment</li></ul>
+<p>Doctor •  Log in; view the appointment schedule and the list of booked patients</p>
+<ul><li>Update medical records; add diagnoses; prescribe treatments</li></ul>
+<p>Administrator •  Add, update or remove doctors; manage patient registrations</p>
+<ul><li>Generate reports on patients, appointments and schedules</li></ul>
+<table class="tbl"><tbody><tr><td>Billing staff</td><td>•  Record the billing information of patient services</td></tr><tr><td>System</td><td>•  Keep the medical history of every patient</td></tr><tr><td>Type</td><td>Non-functional requirement</td></tr><tr><td>Security</td><td>Authentication for every user; medical records visible only to authorized doctors; passwords</td></tr></tbody></table>
+<p>encrypted.</p>
+<p>Performance Respond within a few seconds; support many users at the same time.</p>
+<p>Usability A user-friendly interface for patients, doctors and administrators; easy navigation.</p>
+<table class="tbl"><tbody><tr><td>Reliability</td><td>Patient data is stored and protected without loss.</td></tr><tr><td>Availability</td><td>Available 24 hours a day for booking and managing appointments.</td></tr><tr><td>Maintainability</td><td>Administrators can update system information easily.</td></tr></tbody></table>
+<div class="box def"><p class="bt">KEY IDEA</p>
+<p>In a hospital the most critical non-functional requirement is security: medical data is private. The case says it twice ("only authorized doctors", "protected and accessible only to authorized users").</p>
+</div>
+<h3>5.3  Assignment: University Library Management System</h3>
+<ul><li>NOTE   The case Students and faculty members search for books and view their details (title, author, category, availability). They can borrow an available book, or reserve a borrowed one so it is assigned to them when it becomes available. Every user must register before borrowing, then log in with a username and password. The system tracks borrowed books and the borrowing period. A late return is recorded and may get a penalty. The librarian (system administrator) adds, updates or removes books, approves registrations, manages reservations and monitors borrowed books. Users can return books through the system, and the availability status is updated automatically.</li></ul>
+<p>Tasks: (1) Write the functional requirements. (2) Write the non-functional requirements. (3) Identify the actors.</p>
+<div class="box def"><p class="bt">MODEL ANSWER   Actors</p>
+</div>
+<ul><li>Library user (student or faculty member): searches, borrows, reserves and returns books.</li><li>Librarian: the system administrator.</li></ul>
+<table class="tbl"><thead><tr><th>Actor</th><th>Functional requirements</th></tr></thead><tbody><tr><td>Library user</td><td>•  FR1 Register in the system; FR2 log in with a username and password</td></tr></tbody></table>
+<ul><li>FR3 Search for books; FR4 view the details of a book</li><li>FR5 Borrow an available book; FR6 reserve a borrowed book; FR7 return a book</li></ul>
+<p>Librarian •  FR8 Add, update or remove books; FR9 approve user registrations</p>
+<ul><li>FR10 Manage reservations; FR11 monitor borrowed books</li></ul>
+<p>System •  FR12 Record every loan with its due date</p>
+<ul><li>FR13 Record late returns and apply the penalty</li><li>FR14 Assign a returned book to the first user who reserved it</li><li>FR15 Update the availability of a book after every loan or return</li></ul>
+<table class="tbl"><thead><tr><th>Type</th><th>Non-functional requirement</th></tr></thead><tbody><tr><td>Performance</td><td>Search results shall appear within 2 seconds.</td></tr><tr><td>Security</td><td>Only registered, approved users can borrow; only the librarian can change books; passwords</td></tr></tbody></table>
+<p>encrypted.</p>
+<table class="tbl"><tbody><tr><td>Usability</td><td>A new user can find and reserve a book without training.</td></tr><tr><td>Reliability</td><td>No loan or reservation is lost; a book is never lent to two users at the same time.</td></tr><tr><td>Availability</td><td>Searching and reserving work 24/7 online.</td></tr><tr><td>Scalability</td><td>Supports all students and staff of the university and a growing number of books.</td></tr></tbody></table>
+<h2><span class="n">06</span>Lab 6 Assignment: Phase 4 Document</h2>
+<p>Your team writes the requirements of your own project, together, outside the lab. Build them from the features of your Project Plan (section 4) and the user stories of your Phase 3 backlog.</p>
+<ul><li>SUBMISSION Submit one Word file per team, named CSE251_Group<N>_Phase4.docx. Use Phase4_Requirements_Template.docx from the lab files; Phase4_Example_CLBS.docx shows a complete example. These sections become sections 3 and 6 of your final SRS.</li></ul>
+<p>TASK Actors and Users</p>
+<h2>1</h2>
+<ol><li>List every actor of your system (people and external systems).</li><li>For each one, write a short description and its technical level (low, medium, high). DELIVERABLE Section 1: User characteristics</li></ol>
+<p>TASK Functional Requirements</p>
+<h2>2</h2>
+<ol><li>Write the user requirements of each actor: "The <actor> can ...". Number them UR1, UR2 ...</li><li>Write at least 15 system requirements: "The system shall ...". Number them FR1, FR2 ... and show the user requirement each one comes from. DELIVERABLE Section 2: Functional requirements (2.1 user, 2.2 system)</li></ol>
+<p>TASK Non-Functional Requirements</p>
+<h2>3</h2>
+<ol><li>Write at least one requirement for six types: performance, security, usability, reliability, availability and one more of your choice.</li><li>Make each one measurable and say how you will check it. DELIVERABLE Section 3: Non-functional requirements</li></ol>
+<div class="box def"><p class="bt">REVIEW CHECKLIST</p>
+<p>Check your document before you submit: ☐  Every actor is a real user of the system (no "customer" who never touches it) ☐  Every functional requirement has one function, one ID and a clear verb ☐  Every user requirement is supported by at least one system requirement ☐  Every non-functional requirement has a number and a unit, so it can be tested ☐  No design decision (screens, tables, code) is written as a requirement</p>
+</div>  </article>
+</main>
+<footer><div class="wrap"><span>Study Hub &middot; ALPHA &middot; <b>FCI Luxor University</b></span><span>Software Engineering &middot; Lab 6</span></div></footer>
+</body>
+</html>

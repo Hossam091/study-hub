@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e1c">
+<meta name="description" content="Software Engineering Lab 7: Use Case Diagrams and Scenarios.">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Use Case Diagrams and Scenarios &middot; Software Engineering &middot; Study Hub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235ee7f7'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23081020'%3E%CE%B1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="assets/se.css">
+</head>
+<body>
+<div class="amb a"></div><div class="amb b"></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="logo">&alpha;</span><span>Study <span class="sl">Hub</span> <span class="cc">&middot; ALPHA</span></span><span class="cc">FCI LUXOR</span></a>
+  <div class="topmeta">CS &middot; LEVEL 2<br>LUXOR UNIVERSITY</div>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <a class="backlink" href="sections.html">&#8592; Sections</a>
+    <div class="eyebrow" style="margin-top:18px">سكاشن <span class="sep">&middot;</span> <span class="arx">هندسة البرمجيات</span> <span class="sep">&middot;</span> Lab 7</div>
+    <h1>Use case diagrams and <span class="accent">scenarios</span></h1>
+    <p class="subtitle">Lab 7 of the Software Engineering course, prepared by Eng. Abdelrahim M. Alsadiq: the whole sheet, section by section, in the same page as the rest of the hub.</p>
+    <div class="stats"><span class="pill"><i class="dot"></i>Lab 7</span><span class="pill"><i class="dot"></i>Full sheet</span><span class="pill"><i class="dot"></i>13 sections</span></div>
+  </section>
+  <article class="lesson">
+<h2>Lab Overview</h2>
+<table class="tbl"><thead><tr><th>LAB</th><th>TOOLS</th><th>PROJECT PHASE</th><th>YOU NEED</th></tr></thead><tbody><tr><td>Lab 7</td><td>draw.io (diagrams.net)</td><td>Phase 5: Use Case</td><td>Your Phase 4</td></tr><tr><td></td><td></td><td>Model</td><td>requirements</td></tr></tbody></table>
+<h2>What You Will Do</h2>
+<ol><li>Read and draw a use case diagram: actors, use cases, the system boundary and associations.</li><li>Use the three relationships: include, extend and generalization.</li><li>Write a high-level description and an expanded description (scenario) of a use case.</li><li>Solve the case studies of the section, from the actors to the scenarios.</li><li>Draw the use case model of your project in draw.io: the Phase 5 document.</li></ol>
+<h2>In This Lab</h2>
+<table class="tbl"><tbody><tr><td>01</td><td>Use Case Diagrams</td><td>04</td><td>Case Study: Orjwa</td></tr><tr><td></td><td>actors, use cases, boundary</td><td></td><td>diagram and scenarios</td></tr><tr><td>02</td><td>Relationships</td><td>05</td><td>More Case Studies</td></tr><tr><td></td><td>include, extend, generalization</td><td></td><td>shop, library, hospital, orders</td></tr><tr><td>03</td><td>Use Case Descriptions</td><td>06</td><td>Lab 7 Assignment</td></tr><tr><td></td><td>high-level and expanded</td><td></td><td>the Phase 5 document</td></tr></tbody></table>
+<h2>What You Deliver in Phase 5</h2>
+<p>In Phase 4 your team wrote the requirements as sentences. Now you show them as a picture: who uses the system and what each user can do. This is the use case model: a use case diagram and use case scenarios (sections 7.1 and 7.2 of the SRS). The example is still the Campus Lab Booking System (CLBS); its full Phase 5 document is in the lab files.</p>
+<h2><span class="n">01</span>Use Case Diagrams</h2>
+<p>A use case diagram shows the system from the users' point of view: who uses the system, and what each one can do with it. It does not show how the system works: no screens, no database and no order of steps.</p>
+<div class="figure"><img src="assets/labs/lab7/doc-3_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 1  The four elements of a use case diagram.</p>
+<table class="tbl"><thead><tr><th>Element</th><th>Symbol</th><th>Rules</th></tr></thead><tbody><tr><td>Actor</td><td>Stick figure</td><td>A role, not a person: "Student", not "Ahmed". A person or an</td></tr></tbody></table>
+<p>external system. Always outside the boundary.</p>
+<p>Use case Ellipse A goal of an actor, named verb + noun: "Book Seat". Not a screen</p>
+<p>and not a single click.</p>
+<p>System boundary Rectangle Holds all the use cases. Its title is the name of the system.</p>
+<p>Association Solid line Connects an actor to a use case it uses. No arrow head is needed.</p>
+<h3>1.1  From Requirements to a Diagram</h3>
+<ol><li>Take the actors from Phase 4 (section 1).</li><li>Turn each user requirement (unit of functionality) of an actor into a use case: verb + noun.</li><li>Put the use cases inside the boundary and connect each one to its actors.</li><li>Check: every actor has at least one use case, and every use case is connected to an actor or to another use case.</li></ol>
+<h3>1.2  CLBS Example</h3>
+<div class="figure"><img src="assets/labs/lab7/doc-4_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 2  The use case diagram of CLBS.</p>
+<p>All CLBS users log in first. Log In can be drawn as its own use case (as in the hospital case, section 5.3), or written as a precondition of every use case, as here: this keeps a big diagram readable.</p>
+<p>▲  COMMON MISTAKE   Drawing the order of steps A use case diagram is not a flowchart. Do not draw arrows between use cases to say "first this, then that". The order of the steps belongs in the scenario (section 3).</p>
+<h2><span class="n">02</span>Relationships</h2>
+<p>Use cases can be related to each other. UML has three relationships; each has its own line and arrow:</p>
+<div class="figure"><img src="assets/labs/lab7/doc-5_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 3  Include, extend and generalization.</p>
+<table class="tbl"><thead><tr><th>Relationship</th><th>How it is drawn</th><th>Meaning</th><th>Clue in the case</th></tr></thead><tbody><tr><td>Include</td><td>Dashed arrow from the base to</td><td>The base use case always</td><td>"must", "always", "the</td></tr><tr><td></td><td>the included use case, labeled</td><td>uses the other one</td><td>system checks"</td></tr></tbody></table>
+<p>«include»</p>
+<table class="tbl"><tbody><tr><td>Extend</td><td>Dashed arrow from the extending</td><td>Extra behavior that happens</td><td>"may", "if", "optionally",</td></tr><tr><td></td><td>use case back to the base, labeled</td><td>only sometimes, under a</td><td>"when ... is not available"</td></tr><tr><td></td><td>«extend»</td><td>condition</td><td></td></tr><tr><td>Generalization</td><td>Solid line with a hollow triangle at</td><td>The child is a kind of the</td><td>"two kinds of", "either ...</td></tr><tr><td></td><td>the parent</td><td>parent</td><td>or"</td></tr></tbody></table>
+<div class="box def"><p class="bt">KEY IDEA</p>
+<p>Watch the arrow directions. Include points to the part that is reused. Extend points back to the use case it extends. Write the condition of an extend in square brackets: [book not available].</p>
+</div>
+<h3>2.1  Actor Generalization</h3>
+<p>An actor can also be a kind of another actor. A New patient is a Patient: he can do everything a patient does, plus Open File. An Internet Customer is a Customer. The arrow is the same hollow triangle, pointing to the parent actor.</p>
+<h3>2.2  Abstract Use Cases</h3>
+<p>An abstract use case never runs by itself: it only runs as part of another use case (an included or extending use case), or as the parent of a generalization that no actor starts directly. Its name is written in italics. Example: Place Order in section 5.5.</p>
+<h3>2.3  Is Every Use Case Connected to an Actor?</h3>
+<p>Normally yes: a use case starts when an actor asks the system to do something. A use case that nobody asks for means something is wrong in the model or in the requirements. The exceptions are:</p>
+<ul><li>An abstract use case; a child in a generalization, or a base use case in an include, when the parent or the included use case already describes the communication with the actor.</li><li>A use case started by a schedule (every day, every week): the system clock starts it. For clarity, draw an actor called Time.</li></ul>
+<h2><span class="n">03</span>Use Case Descriptions</h2>
+<p>The diagram shows only the names of the use cases. Each use case is also described in words, at two levels:</p>
+<table class="tbl"><thead><tr><th>Level</th><th>It contains</th><th>Write it for</th></tr></thead><tbody><tr><td>High-level (brief)</td><td>Use case, actors, goal, and a description of 2 or 3 sentences</td><td>Every use case</td></tr><tr><td>Expanded (scenario)</td><td>The brief parts, plus precondition, trigger, main scenario</td><td>The most important</td></tr><tr><td></td><td>(numbered actor actions and system responses), alternative</td><td>use cases</td></tr></tbody></table>
+<p>courses and postcondition</p>
+<h3>3.1  High-Level Description</h3>
+<p>Use case:  Book Seat</p>
+<table class="tbl"><thead><tr><th>Actors</th><th>Student</th></tr></thead><tbody><tr><td>Goal</td><td>To book one seat in an open lab session.</td></tr><tr><td>Description</td><td>The student chooses an open session from the list. The system checks that the student has</td></tr></tbody></table>
+<p>no seat in this session and that a seat is free, then saves the booking and emails a confirmation.</p>
+<h3>3.2  Expanded Description (Scenario)</h3>
+<p>Precondition: what is true before it starts. Trigger: the event that starts it. Main scenario: the normal, successful path as numbered steps, actor actions on the left and system responses on the right. Alternative courses: what happens when a step does not succeed. Postcondition: what is true at the end.</p>
+<p>Use case:  Book Seat</p>
+<table class="tbl"><thead><tr><th>Actors</th><th>Student</th><th></th></tr></thead><tbody><tr><td>Goal</td><td>To book one seat in an open lab session</td><td></td></tr><tr><td>Precondition</td><td>The student is logged in.</td><td></td></tr><tr><td>Trigger</td><td>The student opens the list of sessions.</td><td></td></tr><tr><td>Main scenario</td><td>Actor action</td><td>System response</td></tr><tr><td></td><td>1. The student opens the list of sessions.</td><td>2. The system shows the open sessions with</td></tr></tbody></table>
+<p>their free seats.</p>
+<ol><li>The student chooses a session and presses 4. The system checks that the student has no "Book". seat in this session.</li></ol>
+<ol><li>The system checks that a seat is free.</li><li>The system saves the booking and shows a confirmation.</li><li>The system emails the confirmation.</li></ol>
+<p>Alternative courses Step 4. The student already has a seat in this session: the system shows "You already booked this</p>
+<p>session". Step 5. No seat is free: the system marks the session "Full" and offers the waiting list (see Join Waiting List).</p>
+<p>Postcondition One seat is booked for the student, and the free seats of the session decrease by one.</p>
+<h2><span class="n">04</span>Case Study: Orjwa Restaurant</h2>
+<p>The case is the Orjwa restaurant of Lab 6 (section 4). Questions: (1) Identify the actors and their units of functionality (solved in Lab 6). (2) Draw the use case diagram. (3) Write the high-level description of all use cases. (4) Write the expanded description of the two most important use cases.</p>
+<h3>4.1  Use Case Diagram</h3>
+<div class="figure"><img src="assets/labs/lab7/doc-8_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 4  The use case diagram of the Orjwa restaurant.</p>
+<div class="box def"><p class="bt">KEY IDEA</p>
+<p>Name a use case by the goal of the actor (Prepare Order), not by an event (Alerted to Prepare Food).</p>
+</div>
+<h3>4.2  High-Level Descriptions</h3>
+<table class="tbl"><thead><tr><th>Use case</th><th>Actors</th><th>Goal and description</th></tr></thead><tbody><tr><td>Take Order</td><td>Waiter</td><td>Input the order of a table. The system checks the availability and</td></tr></tbody></table>
+<p>sends the dishes to the kitchen and the drinks to the bar.</p>
+<table class="tbl"><tbody><tr><td>Check Order Status</td><td>Waiter</td><td>See whether the dish and drink orders of a table are ready.</td></tr><tr><td>Prepare Order</td><td>Kitchen staff, Bar staff</td><td>The system shows the dish orders to the kitchen and the drink</td></tr></tbody></table>
+<p>orders to the bar, to prepare them.</p>
+<p>Announce Readiness Kitchen staff, Bar staff Tell the waiter's terminal that an order is ready to be served.</p>
+<table class="tbl"><tbody><tr><td>Print Bill</td><td>Waiter</td><td>Print the bill of a table when the diner finishes the meal.</td></tr><tr><td>Take Payment</td><td>Waiter</td><td>Take the payment from the diner and enter its details into the</td></tr></tbody></table>
+<p>system.</p>
+<p>Grant Discount Management Change the bill that is presented to the diner to give a discount.</p>
+<p>View Statistics Management View the customers served and the money taken by each waiter.</p>
+<h3>4.3  Expanded Description: Take Order</h3>
+<p>Use case:  Take Order</p>
+<table class="tbl"><thead><tr><th>Actors</th><th>Waiter</th></tr></thead><tbody><tr><td>Goal</td><td>To input an order from the diner</td></tr><tr><td>Precondition</td><td>The waiter is logged in and opens the order page.</td></tr></tbody></table>
+<p>Use case:  Take Order</p>
+<table class="tbl"><tbody><tr><td>Trigger</td><td>The waiter clicks "Make order".</td><td></td></tr><tr><td>Main scenario</td><td>Actor action</td><td>System response</td></tr><tr><td></td><td>1. The waiter begins the order process.</td><td>2. The system requests the table number.</td></tr><tr><td></td><td>3. The waiter inputs the table number.</td><td>4. The system requests the drinks ordered.</td></tr><tr><td></td><td>5. The waiter inputs the drinks order.</td><td>6. The system confirms the drinks availability.</td></tr></tbody></table>
+<ol><li>The system adds the drinks to the order.</li><li>The system requests the dishes ordered.</li></ol>
+<ol><li>The waiter inputs the dishes. 10. The system confirms the dishes availability.</li></ol>
+<ol><li>The system adds the dishes to the order.</li><li>The system displays the order.</li><li>The system requests confirmation.</li></ol>
+<ol><li>The waiter confirms the order. 15. The system sends the drinks order to the</li></ol>
+<p>bar.</p>
+<ol><li>The system sends the dishes order to the kitchen.</li><li>The system updates the waiter statistics.</li></ol>
+<p>Alternative courses Step 6. A drink is not available: the system asks the waiter to change the order.</p>
+<p>Step 10. A dish is not available: the system asks the waiter to change or delete the order.</p>
+<p>Postcondition The order is saved and sent to the kitchen and the bar.</p>
+<h3>4.4  Expanded Description: Take Payment</h3>
+<p>Use case:  Take Payment</p>
+<table class="tbl"><thead><tr><th>Actors</th><th>Waiter</th><th></th></tr></thead><tbody><tr><td>Goal</td><td>To take payment from the diner</td><td></td></tr><tr><td>Precondition</td><td>The diner has finished the meal and the order is in the system.</td><td></td></tr><tr><td>Trigger</td><td>The waiter clicks the "Payment" button.</td><td></td></tr><tr><td>Main scenario</td><td>Actor action</td><td>System response</td></tr><tr><td></td><td>1. The waiter requests a bill printout.</td><td>2. The system requests the table number.</td></tr><tr><td></td><td>3. The waiter inputs the table number.</td><td>4. The system prints the bill.</td></tr><tr><td></td><td>5. The waiter enters the payment details.</td><td>6. The system requests the payment type (cash</td></tr></tbody></table>
+<p>or card).</p>
+<ol><li>The waiter selects the payment type. 9. The system checks the card details and</li><li>The waiter swipes the card. authorization.</li></ol>
+<ol><li>The system requests the authorizing identifier.</li></ol>
+<ol><li>The waiter confirms the identifier. 12. The system verifies and accepts the</li></ol>
+<p>payment.</p>
+<ol><li>The system prints the receipt.</li><li>The system updates the waiter statistics.</li></ol>
+<p>Alternative courses Step 9. The payment is refused: the diner is asked for another means of payment.</p>
+<p>Step 10. No authorizing identifier: the diner is asked for another means of payment.</p>
+<p>Postcondition The bill is paid, the receipt is printed and the waiter statistics are updated.</p>
+<h2><span class="n">05</span>More Case Studies</h2>
+<h3>5.1  Online Shopping Portal (no include or extend)</h3>
+<p>The customer browses items, adds them to a cart, views and edits the cart, and pays, or logs out without buying. The administrator adds and updates items, manages the registration of new customers and their authorization. Task: draw the diagram without include or extend.</p>
+<div class="figure"><img src="assets/labs/lab7/doc-10_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 5  The online shopping portal.</p>
+<h3>5.2  Library Management System (with include and extend)</h3>
+<p>A member searches, browses and borrows books. To borrow, the system checks the availability; if the book is not available, the member can reserve it. On return, the system checks the due date and calculates the fine; the member pays the fine if there is one. The librarian manages the books and the members.</p>
+<div class="figure"><img src="assets/labs/lab7/doc-10_2.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 6  The library management system.</p>
+<table class="tbl"><thead><tr><th>Relationship</th><th>Why</th><th>Clue</th></tr></thead><tbody><tr><td>Borrow Book «include» Check</td><td>Availability is checked every</td><td>"he selects the book and checks its</td></tr><tr><td>Availability</td><td>time</td><td>availability"</td></tr></tbody></table>
+<table class="tbl"><thead><tr><th>Relationship</th><th>Why</th><th>Clue</th></tr></thead><tbody><tr><td>Reserve Book «extend» Borrow Book</td><td>Only when the book is not</td><td>"can also reserve a book if it is currently</td></tr><tr><td></td><td>available</td><td>not available"</td></tr><tr><td>Return Book «include» Calculate Fine</td><td>The due date is checked at</td><td>"the system checks the due date and</td></tr><tr><td></td><td>every return</td><td>calculates any fine"</td></tr><tr><td>Pay Fine «extend» Return Book</td><td>Only when there is a fine</td><td>"may pay the fine if it exists"</td></tr></tbody></table>
+<h3>5.3  Hospital Management System (with include and extend)</h3>
+<p>Patients log in, book appointments or request emergency visits, pay and view their medical records. Doctors review the record, then diagnose, and may request lab tests or prescribe medication. The administrator manages doctors and patients.</p>
+<div class="figure"><img src="assets/labs/lab7/doc-11_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 7  The hospital management system.</p>
+<table class="tbl"><thead><tr><th>Relationship</th><th>Clue in the case</th></tr></thead><tbody><tr><td>Book Appointment «include» Check Doctor Availability</td><td>"the system must check the doctor's availability"</td></tr><tr><td>Make Payment «include» Generate Bill</td><td>"the system generates a bill and the patient proceeds to</td></tr></tbody></table>
+<p>payment"</p>
+<p>Apply Insurance «extend» Make Payment "the patient may apply insurance coverage ... if it is</p>
+<p>available"</p>
+<table class="tbl"><tbody><tr><td>Provide Diagnosis «include» Review Medical Record</td><td>"the doctor must review the patient's medical record"</td></tr><tr><td>Request Lab Test, Prescribe Medication «extend» Provide</td><td>"the doctor may request lab tests or prescribe</td></tr><tr><td>Diagnosis</td><td>medication"</td></tr><tr><td>Add, update, remove doctor → Manage Doctors</td><td>"manage doctors by adding ..., updating ..., or removing</td></tr><tr><td>(generalization)</td><td>them"</td></tr></tbody></table>
+<p>▲  COMMON MISTAKE   Include for something optional Insurance is applied only if it is available, so it is an extend, not an include. Ask: does it happen every time? Yes: include. Only sometimes: extend.</p>
+<h3>5.4  Updating a Diagram: Appointment System</h3>
+<p>Task: update the diagram so that a new patient can open a file, nurses help in making appointments and can view a schedule, and management and doctors can view the schedule too. Then write the expanded description of Make Appointment.</p>
+<div class="figure"><img src="assets/labs/lab7/doc-12_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 8  The appointment system after the update.</p>
+<ul><li>New patient is a kind of Patient (actor generalization), and starts Open File.</li><li>Open File extends Make Appointment: it happens only for a new patient.</li><li>A new use case View Schedule is shared by the nurse, the management and the doctor.</li></ul>
+<p>Use case:  Make Appointment</p>
+<table class="tbl"><thead><tr><th>Actors</th><th>Patient (initiator), Nurse</th><th></th></tr></thead><tbody><tr><td>Goal</td><td>To record a new appointment</td><td></td></tr><tr><td>Precondition</td><td>The nurse is logged in to the system.</td><td></td></tr><tr><td>Trigger</td><td>The patient asks the nurse for an appointment.</td><td></td></tr><tr><td>Main scenario</td><td>Actor action</td><td>System response</td></tr></tbody></table>
+<ol><li>The patient comes to the nurse, or calls her, to ask for an appointment.</li><li>The nurse requests the patient ID and enters 3. The system shows the patient information. it.</li><li>The nurse asks for the doctor name and 5. The system shows all possible dates and times department and enters them. for this doctor.</li><li>The nurse tells the patient the possibilities 7. The system reserves the appointment. and reserves the one he wants.</li><li>The nurse requests the appointment slip. 9. The system generates the appointment slip.</li><li>The nurse gives the printed slip to the patient, who leaves with it.</li></ol>
+<p>Alternative courses Step 2. The patient is new: a new file is created (see Open File).</p>
+<p>Step 2. The patient forgot the ID: the phone number is used. Step 3. The ID is wrong: the system shows a message.</p>
+<p>Postcondition The appointment is recorded on a specific day and time, and the patient has a slip.</p>
+<h3>5.5  Order Management System (generalization)</h3>
+<p>Phone Order (started by the Customer) and Internet Order (started by the Internet Customer) are both kinds of the general Place Order. To simplify Place Order, the Request Catalog and Supply Customer Data use cases are used.</p>
+<div class="figure"><img src="assets/labs/lab7/doc-13_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 9  The order management system. Abstract use cases are in italics.</p>
+<table class="tbl"><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody><tr><td>Which use cases are abstract?</td><td>Place Order, Request Catalog and Supply Customer Data: none of them is</td></tr></tbody></table>
+<p>started directly by an actor.</p>
+<p>What changes if an Order Registry The clerk is associated with Place Order, so Place Order is now started by an</p>
+<p>Clerk enters orders for all kinds of actor and is no longer abstract. Phone Order and Internet Order stay as its</p>
+<table class="tbl"><thead><tr><th>customers?</th><th>children.</th></tr></thead><tbody><tr><td>Are use cases always related to</td><td>Normally yes, with the exceptions of section 2.4.</td></tr></tbody></table>
+<p>actors?</p>
+<h2><span class="n">06</span>Lab 7 Assignment: Phase 5 Document</h2>
+<p>Your team draws the use case model of your own project, together, outside the lab. Build it from the actors and the user requirements of your Phase 4 document.</p>
+<ul><li>SUBMISSION Submit one Word file per team, named CSE251_Group<N>_Phase5.docx. Use Phase5_Use_Case_Model_Template.docx from the lab files; Phase5_Example_CLBS.docx shows a complete example. Insert the diagram as a picture and keep the .drawio file to edit it later.</li></ul>
+<h3>6.1  Drawing in draw.io</h3>
+<ol><li>Open app.diagrams.net, create a blank diagram, and find the shapes by typing actor or ellipse in the shape search box (or open More Shapes and turn on UML).</li><li>Draw the system boundary first: a rectangle with the system name. Put the use cases inside it and the actors outside.</li><li>Connect actors to use cases with plain lines. For include and extend, use a dashed arrow and write «include» or «extend» on it. For generalization, use a line with a hollow triangle at the parent.</li><li>Choose File > Export as > PNG and insert the picture in your Word file.</li></ol>
+<p>TASK Use Case Diagram</p>
+<h2>1</h2>
+<ol><li>Draw all the actors of Phase 4 and one use case for each user requirement.</li><li>Use at least one include or extend where the requirements show it. DELIVERABLE Section 1: Use case diagram</li></ol>
+<p>TASK Use Case List</p>
+<h2>2</h2>
+<ol><li>Give every use case an ID (UC1, UC2 ...) and write its high-level description: actors and a short description. DELIVERABLE Section 2: Use case list</li></ol>
+<p>TASK Use Case Scenarios</p>
+<h2>3</h2>
+<ol><li>Write the expanded description of the three most important use cases, with precondition, trigger, main scenario, alternative courses and postcondition. DELIVERABLE Section 3: Use case scenarios</li></ol>
+<div class="box def"><p class="bt">REVIEW CHECKLIST</p>
+<p>Check your document before you submit: ☐  Every actor is a role outside the boundary, and every use case is a goal named verb + noun ☐  Include arrows point to the reused use case; extend arrows point back to the base use case ☐  No arrows between use cases show an order of steps ☐  Every use case of the diagram is in the use case list, with the same name ☐  Every scenario has numbered actor actions and system responses, and at least one alternative course</p>
+</div>  </article>
+</main>
+<footer><div class="wrap"><span>Study Hub &middot; ALPHA &middot; <b>FCI Luxor University</b></span><span>Software Engineering &middot; Lab 7</span></div></footer>
+</body>
+</html>

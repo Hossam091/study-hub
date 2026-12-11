@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e1c">
+<meta name="description" content="Software Engineering Lab 3: Agile Development and Scrum.">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Agile Development and Scrum &middot; Software Engineering &middot; Study Hub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235ee7f7'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23081020'%3E%CE%B1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="assets/se.css">
+</head>
+<body>
+<div class="amb a"></div><div class="amb b"></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="logo">&alpha;</span><span>Study <span class="sl">Hub</span> <span class="cc">&middot; ALPHA</span></span><span class="cc">FCI LUXOR</span></a>
+  <div class="topmeta">CS &middot; LEVEL 2<br>LUXOR UNIVERSITY</div>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <a class="backlink" href="sections.html">&#8592; Sections</a>
+    <div class="eyebrow" style="margin-top:18px">سكاشن <span class="sep">&middot;</span> <span class="arx">هندسة البرمجيات</span> <span class="sep">&middot;</span> Lab 3</div>
+    <h1>Agile development and <span class="accent">Scrum</span></h1>
+    <p class="subtitle">Lab 3 of the Software Engineering course, prepared by Eng. Abdelrahim M. Alsadiq: the whole sheet, section by section, in the same page as the rest of the hub.</p>
+    <div class="stats"><span class="pill"><i class="dot"></i>Lab 3</span><span class="pill"><i class="dot"></i>Full sheet</span><span class="pill"><i class="dot"></i>13 sections</span></div>
+  </section>
+  <article class="lesson">
+<h2>Lab Overview</h2>
+<table class="tbl"><thead><tr><th>LAB</th><th>TOOLS</th><th>PROJECT PHASE</th><th>YOU NEED</th></tr></thead><tbody><tr><td>Lab 3</td><td>Word (Trello optional)</td><td>Phase 3: Agile Plan</td><td>Your Phase 2 document</td></tr></tbody></table>
+<h2>What You Will Do</h2>
+<ol><li>Explain what agile development is and how it differs from plan-driven models.</li><li>Know the agile manifesto, the agile principles and the agile life cycle.</li><li>Understand Scrum: its roles, the sprint, and its meetings.</li><li>Write user stories with acceptance criteria and build a product backlog.</li><li>Plan the first sprint of your project.</li></ol>
+<h2>In This Lab</h2>
+<table class="tbl"><tbody><tr><td>01</td><td>Why Agile?</td><td>04</td><td>Scrum</td></tr><tr><td></td><td>plan-driven vs agile, manifesto</td><td></td><td>roles, sprint, meetings</td></tr><tr><td>02</td><td>Agile Principles</td><td>05</td><td>User Stories and the Backlog</td></tr><tr><td></td><td>five principles</td><td></td><td>stories, backlog, sprint plan</td></tr><tr><td>03</td><td>The Agile Life Cycle</td><td>06</td><td>Lab 3 Assignment</td></tr><tr><td></td><td>six phases</td><td></td><td>the Phase 3 document</td></tr></tbody></table>
+<h2>What You Deliver in Phase 3</h2>
+<p>The lecture covers the traditional (plan-driven) models. This lab covers agile development and its most used method, Scrum. Your team turns the features of your project into user stories, puts them in a product backlog, and plans Sprint 1. The example is still the Campus Lab Booking System (CLBS); its full Phase 3 document is in the lab files. XP (Extreme Programming) comes in Lab 4.</p>
+<h2><span class="n">01</span>Why Agile?</h2>
+<p>Plan-driven models (like waterfall) plan everything first and deliver the system once, at the end. This works when the requirements are clear and stable. But users often change their minds, and a mistake found at the end is expensive. Agile methods build the system in small parts, in short cycles, and change the plan as they learn.</p>
+<table class="tbl"><thead><tr><th></th><th>Plan-driven</th><th>Agile</th></tr></thead><tbody><tr><td>Planning</td><td>All at the start</td><td>A little before each cycle</td></tr><tr><td>Requirements</td><td>Fixed early</td><td>Expected to change</td></tr><tr><td>Delivery</td><td>Once, at the end</td><td>A working part every few weeks</td></tr><tr><td>Documents</td><td>Detailed</td><td>Just enough</td></tr><tr><td>Users</td><td>At the start and the end</td><td>Involved all the time</td></tr></tbody></table>
+<h3>1.1  The Agile Manifesto</h3>
+<p>In 2001, a group of developers wrote the Agile Manifesto. It has four values: the left side is valued more than the right side. The right side still has value; it is just not the first priority.</p>
+<table class="tbl"><thead><tr><th>We value more...</th><th>...than</th><th>Example</th></tr></thead><tbody><tr><td>Individuals and interactions</td><td>Processes and tools</td><td>Talk to a teammate instead of opening a</td></tr></tbody></table>
+<p>ticket</p>
+<p>Working software Comprehensive documentation Show a working booking page, not a 50</p>
+<p>page design</p>
+<table class="tbl"><tbody><tr><td>Customer collaboration</td><td>Contract negotiation</td><td>The lab supervisor reviews every sprint</td></tr><tr><td>Responding to change</td><td>Following a plan</td><td>Add the waiting list when users ask for it</td></tr></tbody></table>
+<div class="box def"><p class="bt">KEY IDEA</p>
+<p>Agile does not mean "no planning" or "no documents". It means planning and documenting a little at a time, and keeping them up to date.</p>
+</div>
+<h2><span class="n">02</span>Agile Principles</h2>
+<p>Agile methods share five principles. Each one is a rule the team follows every day:</p>
+<table class="tbl"><thead><tr><th>Principle</th><th>Meaning</th><th>CLBS example</th></tr></thead><tbody><tr><td>Customer involvement</td><td>The customer gives and prioritizes</td><td>The lab supervisor attends every</td></tr><tr><td></td><td>requirements and checks each part</td><td>sprint review</td></tr><tr><td>Incremental delivery</td><td>The software is built and delivered in</td><td>Booking first, then attendance, then</td></tr><tr><td></td><td>small parts</td><td>reports</td></tr><tr><td>People not process</td><td>The team chooses its own way of working</td><td>The team decides how to split the</td></tr></tbody></table>
+<p>tasks</p>
+<table class="tbl"><tbody><tr><td>Embrace change</td><td>Expect requirements to change and plan</td><td>The waiting list is added in a later</td></tr><tr><td></td><td>for it</td><td>sprint</td></tr><tr><td>Maintain simplicity</td><td>Keep the software and the process simple</td><td>One booking rule, not ten special</td></tr></tbody></table>
+<p>cases</p>
+<h3>2.1  When Does Agile Fit?</h3>
+<table class="tbl"><thead><tr><th>Agile fits well</th><th>Agile is harder</th></tr></thead><tbody><tr><td>Small or medium products</td><td>Very large systems with many teams</td></tr><tr><td>A customer who can take part all the time</td><td>A customer who is not available</td></tr><tr><td>Requirements that change</td><td>Many external rules and regulations</td></tr></tbody></table>
+<h2><span class="n">03</span>The Agile Life Cycle</h2>
+<p>An agile project has six phases. The first two happen once; the other four repeat in every sprint until the system is complete.</p>
+<div class="figure"><img src="assets/labs/lab3/doc-5_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 1  The agile life cycle. Phases 3 to 6 repeat every sprint.</p>
+<table class="tbl"><thead><tr><th>Phase</th><th>What happens</th><th>In your project</th></tr></thead><tbody><tr><td>1. Concept</td><td>Define the scope, priorities, cost and time</td><td>Done: Phase 1 and Phase 2 documents</td></tr><tr><td>2. Inception</td><td>Form the team, assign roles, choose tools, plan</td><td>Done: roles (section 7) and tools</td></tr><tr><td></td><td>the design</td><td>(section 6)</td></tr><tr><td>3. Iteration</td><td>Build the stories of the sprint</td><td>Planned in this lab: Sprint 1</td></tr><tr><td>4. Testing</td><td>Check quality and the requirements</td><td>Lab 4 (XP testing)</td></tr><tr><td>5. Release</td><td>Deliver the working part to the users</td><td>At the end of each sprint</td></tr><tr><td>6. Review</td><td>Collect feedback and improve</td><td>Sprint review and retrospective</td></tr></tbody></table>
+<ul><li>NOTE These phases are not the same as the SDLC phases of Lab 1. In agile, requirements, design, coding and testing all happen inside every sprint, for a few features at a time.</li></ul>
+<h2><span class="n">04</span>Scrum</h2>
+<div class="box def"><p class="bt">DEFINITION</p>
+<p>Scrum is the most used agile method. It manages the work in sprints: fixed, short periods (usually 2 to 4 weeks) in which the team builds a set of planned stories and produces a working part of the system (an increment).</p>
+</div>
+<div class="figure"><img src="assets/labs/lab3/doc-6_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 2  The Scrum process.</p>
+<h3>4.1  The Three Roles</h3>
+<table class="tbl"><thead><tr><th>Role</th><th>Responsibility</th><th>CLBS team</th></tr></thead><tbody><tr><td>Product Owner</td><td>Owns the product backlog: writes and orders the stories</td><td>Mona (System Analyst)</td></tr></tbody></table>
+<p>by priority. Speaks for the users.</p>
+<p>Scrum Master Runs the meetings, removes problems that block the Sara (Project Leader)</p>
+<p>team, protects it from distractions. Not the "boss".</p>
+<p>Development Team Designs, builds and tests the stories. Organizes its own Omar, Karim, Youssef</p>
+<p>work.</p>
+<h3>4.2  The Four Meetings</h3>
+<table class="tbl"><thead><tr><th>Meeting</th><th>When</th><th>Length</th><th>Purpose</th></tr></thead><tbody><tr><td>Sprint planning</td><td>Start of the sprint</td><td>1 to 2 hours</td><td>Choose the stories for the sprint and split</td></tr></tbody></table>
+<p>them into tasks</p>
+<p>Daily scrum Every day 15 minutes Each member answers: What did I do?</p>
+<p>What will I do? What blocks me?</p>
+<p>Sprint review End of the sprint 1 hour Show the increment to the Product</p>
+<p>Owner and the users</p>
+<p>Retrospective After the review 30 minutes Agree what to keep, what to stop and</p>
+<p>what to try next sprint</p>
+<div class="box def"><p class="bt">KEY IDEA</p>
+<p>Two backlogs: the product backlog is the list of everything the product needs, ordered by priority. The sprint backlog is the part the team commits to finish in this sprint, split into tasks.</p>
+</div>
+<h2><span class="n">05</span>User Stories and the Backlog</h2>
+<p>In agile, requirements are written as user stories: short descriptions of what a user wants, from the user's point of view.</p>
+<div class="box def"><p class="bt">● ●    User story template Template</p>
+<p>As a <type of user>, I want <to do something>, so that <the benefit>. Each story also has acceptance criteria: short checks that tell the team when the story is done.</p>
+</div>
+<div class="figure"><img src="assets/labs/lab3/doc-7_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 3  A story card: the story, its priority, its size in points, and its acceptance criteria.</p>
+<table class="tbl"><thead><tr><th>Weak story</th><th>Problem</th><th>Better</th></tr></thead><tbody><tr><td>"Login system."</td><td>No user, no benefit</td><td>"As a student, I want to log in with my university</td></tr></tbody></table>
+<p>email, so that only faculty students can book."</p>
+<table class="tbl"><tbody><tr><td>"As a user, I want a good</td><td>Not specific, cannot be</td><td>"As a student, I want to see the free seats in each</td></tr><tr><td>system."</td><td>tested</td><td>session, so that I know where to go."</td></tr></tbody></table>
+<h3>5.1  Building the Product Backlog</h3>
+<ol><li>Turn each feature of section 4 into one or more stories. Give each an ID (US1, US2 ...).</li><li>Give each story a priority: High, Medium or Low. High stories are the core of the system.</li><li>Give each story a size in story points (1, 2, 3, 5 or 8): 1 is very small, 8 is too big and should be split.</li><li>Order the backlog: High priority first.</li></ol>
+<p>CLBS example (part of the product backlog, 34 points in total):</p>
+<table class="tbl"><thead><tr><th>ID</th><th>User story</th><th>Priority</th><th>Points</th><th></th></tr></thead><tbody><tr><td>US1</td><td>As a student, I want to log in with my university email, so that only faculty</td><td>High</td><td></td><td>2</td></tr></tbody></table>
+<p>students can book.</p>
+<p>US2 As a student, I want to see the open sessions and their free seats, so that I High 3</p>
+<p>know where to go.</p>
+<p>US3 As a student, I want to book one seat in a session, so that I am sure to have High 5</p>
+<p>a PC.</p>
+<table class="tbl"><thead><tr><th>ID</th><th>User story</th><th>Priority</th><th>Points</th><th></th></tr></thead><tbody><tr><td>US5</td><td>As a TA, I want to create and cancel sessions, so that students can book</td><td>High</td><td></td><td>3</td></tr></tbody></table>
+<p>them.</p>
+<p>US6 As a TA, I want to record attendance, so that no shows are flagged. Medium 3</p>
+<p>US8 As a student, I want to join a waiting list when a session is full, so that I get Low 5</p>
+<p>a freed seat.</p>
+<h3>5.2  Planning Sprint 1</h3>
+<ol><li>Write the sprint goal: one sentence about what will work at the end of the sprint.</li><li>Take stories from the top of the product backlog until the points reach what the team can do in one sprint.</li><li>Split each story into tasks and give each task an owner.</li></ol>
+<p>CLBS Sprint 1 (2 weeks, 13 points). Goal: a student can log in, see the open sessions and book a seat; a TA can create sessions.</p>
+<table class="tbl"><thead><tr><th>Story</th><th>Tasks</th><th>Owner</th></tr></thead><tbody><tr><td>US1 Log in</td><td>Design the login page; connect to the university email login;</td><td>Omar, Karim,</td></tr><tr><td></td><td>test valid and wrong emails</td><td>Youssef</td></tr><tr><td>US2 Open sessions</td><td>Design the sessions page; get sessions and free seats from the</td><td>Omar, Karim</td></tr></tbody></table>
+<p>database</p>
+<p>US3 Book a seat Booking rule (one seat per student); confirmation message; test Karim, Omar,</p>
+<table class="tbl"><thead><tr><th></th><th>double booking</th><th>Youssef</th></tr></thead><tbody><tr><td>US5 Create sessions</td><td>Session form for TAs; test create and cancel</td><td>Karim, Youssef</td></tr></tbody></table>
+<h2><span class="n">06</span>Lab 3 Assignment: Phase 3 Document</h2>
+<p>Your team writes the Agile Plan for your own project, together, outside the lab. It is planned as if the system will be built.</p>
+<ul><li>SUBMISSION Submit one Word file per team, named CSE251_Group<N>_Phase3.docx. Use Phase3_Agile_Plan_Template.docx; the full CLBS example is Phase3_Example_CLBS.docx.</li></ul>
+<p>TASK Scrum Team</p>
+<h2>1</h2>
+<ol><li>Choose the Product Owner, the Scrum Master and the Development Team from your members, with their responsibilities. DELIVERABLE Section 1: Scrum team</li></ol>
+<p>TASK Product Backlog</p>
+<h2>2</h2>
+<ol><li>Write 10 to 15 user stories from your features (section 4), each with priority and points, High priority first.</li><li>Write acceptance criteria (2 to 4 checks) for every High priority story. DELIVERABLE Sections 2 and 3: product backlog, acceptance criteria</li></ol>
+<p>TASK Sprint 1 Plan</p>
+<h2>3</h2>
+<ol><li>Write the sprint goal, length and dates, choose the stories, split them into tasks, and give each task an owner. DELIVERABLE Section 4: Sprint 1 plan CSE251_Group<N>_Phase3.docx</li></ol>
+<div class="box def"><p class="bt">REVIEW CHECKLIST</p>
+<p>Check your document before you submit: ☐  Every member has a Scrum role; the Product Owner and the Scrum Master are different people ☐  Every story follows "As a ..., I want ..., so that ..." and comes from a feature in section 4 ☐  Every story has a priority and points; no story is bigger than 8 points ☐  Every High story has 2 to 4 acceptance criteria that can be checked ☐  Sprint 1 has a goal, the top stories, and tasks with owners</p>
+</div>  </article>
+</main>
+<footer><div class="wrap"><span>Study Hub &middot; ALPHA &middot; <b>FCI Luxor University</b></span><span>Software Engineering &middot; Lab 3</span></div></footer>
+</body>
+</html>

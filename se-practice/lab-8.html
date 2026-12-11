@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e1c">
+<meta name="description" content="Software Engineering Lab 8: Data Flow Diagrams.">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Data Flow Diagrams &middot; Software Engineering &middot; Study Hub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235ee7f7'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23081020'%3E%CE%B1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="assets/se.css">
+</head>
+<body>
+<div class="amb a"></div><div class="amb b"></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="logo">&alpha;</span><span>Study <span class="sl">Hub</span> <span class="cc">&middot; ALPHA</span></span><span class="cc">FCI LUXOR</span></a>
+  <div class="topmeta">CS &middot; LEVEL 2<br>LUXOR UNIVERSITY</div>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <a class="backlink" href="sections.html">&#8592; Sections</a>
+    <div class="eyebrow" style="margin-top:18px">سكاشن <span class="sep">&middot;</span> <span class="arx">هندسة البرمجيات</span> <span class="sep">&middot;</span> Lab 8</div>
+    <h1>Data flow <span class="accent">diagrams</span></h1>
+    <p class="subtitle">Lab 8 of the Software Engineering course, prepared by Eng. Abdelrahim M. Alsadiq: the whole sheet, section by section, in the same page as the rest of the hub.</p>
+    <div class="stats"><span class="pill"><i class="dot"></i>Lab 8</span><span class="pill"><i class="dot"></i>Full sheet</span><span class="pill"><i class="dot"></i>13 sections</span></div>
+  </section>
+  <article class="lesson">
+<h2>Lab Overview</h2>
+<table class="tbl"><thead><tr><th>LAB</th><th>TOOLS</th><th>PROJECT PHASE</th><th>YOU NEED</th></tr></thead><tbody><tr><td>Lab 8</td><td>draw.io (diagrams.net)</td><td>Phase 6: Process Model</td><td>Your Phase 5 use cases</td></tr></tbody></table>
+<h2>What You Will Do</h2>
+<ol><li>Read and draw the four DFD symbols (Gane and Sarson).</li><li>Apply the drawing rules and avoid the common errors.</li><li>Draw a context diagram, a level-0 DFD and a level-1 DFD, and check that they are balanced.</li><li>Tell physical DFDs from logical DFDs.</li><li>Draw the DFDs of your own project: the Phase 6 document.</li></ol>
+<h2>In This Lab</h2>
+<table class="tbl"><tbody><tr><td>01</td><td>Data Flow Diagrams</td><td>04</td><td>Physical and Logical</td></tr><tr><td></td><td>the four symbols</td><td></td><td>four types of DFD</td></tr><tr><td>02</td><td>Drawing Rules</td><td>05</td><td>Case Study: Library</td></tr><tr><td></td><td>what is not allowed</td><td></td><td>from context to level 1</td></tr><tr><td>03</td><td>DFD Levels</td><td>06</td><td>Lab 8 Assignment</td></tr><tr><td></td><td>context, level 0, level 1</td><td></td><td>the Phase 6 document</td></tr></tbody></table>
+<h2>What You Deliver in Phase 6</h2>
+<p>Use cases (Phase 5) show who uses the system and what each user can do. A data flow diagram (DFD) shows the other side: how data moves through the system: where it comes from, which process changes it, where it is stored, and where it goes. The example is still the Campus Lab Booking System (CLBS); its full Phase 6 document is in the lab files.</p>
+<h2><span class="n">01</span>Data Flow Diagrams</h2>
+<p>A data flow diagram is a picture of the movement of data between the external entities and the processes and data stores of a system. It shows what happens to the data, not when or in what order: a DFD has no decisions and no loops.</p>
+<div class="figure"><img src="assets/labs/lab8/doc-3_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 1  The four DFD symbols (Gane and Sarson).</p>
+<table class="tbl"><thead><tr><th>Symbol</th><th>Meaning</th><th>Naming</th><th>CLBS example</th></tr></thead><tbody><tr><td>Process</td><td>Work that changes data. Inside the</td><td>Verb phrase; numbered</td><td>2.0 Book Seat</td></tr><tr><td></td><td>system.</td><td>1.0, 2.0 ...</td><td></td></tr><tr><td>Data store</td><td>Data at rest. Inside the system.</td><td>Noun; numbered D1,</td><td>D3 Bookings</td></tr></tbody></table>
+<p>D2 ...</p>
+<table class="tbl"><tbody><tr><td>External entity</td><td>A person, organization or other</td><td>Noun</td><td>Student, Email</td></tr><tr><td></td><td>system that gives or receives data.</td><td></td><td>service</td></tr></tbody></table>
+<p>Outside the system.</p>
+<p>Data flow Data moving between two symbols. Noun phrase on the Booking request</p>
+<p>arrow</p>
+<div class="box def"><p class="bt">KEY IDEA</p>
+<p>A use case diagram shows who does what. A DFD shows where the data goes. A flowchart shows the order of steps and the decisions. Do not put decisions ("if full ...") or steps ("then ...") in a DFD.</p>
+</div>
+<ul><li>NOTE There are two symbol sets with the same meaning: Gane and Sarson (rounded rectangle for a process, used in the lecture and in this lab) and DeMarco and Yourdon (circle for a process). Use one set in the whole document.</li></ul>
+<h2><span class="n">02</span>Drawing Rules</h2>
+<div class="figure"><img src="assets/labs/lab8/doc-4_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 2  Five errors and one correct diagram.</p>
+<table class="tbl"><thead><tr><th>Rule</th><th>Why</th></tr></thead><tbody><tr><td>Every data flow starts or ends at a process.</td><td>Data moves only when a process moves it: no store to</td></tr></tbody></table>
+<p>store, no entity to entity, no entity to store.</p>
+<p>Every process has at least one input and one output. Inputs only is a black hole; outputs only is a miracle.</p>
+<p>A flow into a store means update (add, change, Label it with the data that is written or read. delete); a flow out of a store means read.</p>
+<p>A two-way exchange with a store is drawn as two One arrow for reading, one for writing. arrows.</p>
+<p>A flow never goes from a process back to the same It must pass through another process. process.</p>
+<p>Processes are verb phrases; flows, stores and "Book Seat", "Booking request", "Bookings", "Student". entities are noun phrases.</p>
+<p>▲  COMMON MISTAKE   Drawing control instead of data Arrows such as "click Book" or "go to step 3" are control, not data. Every arrow in a DFD carries data, and its label is a noun.</p>
+<h2><span class="n">03</span>DFD Levels</h2>
+<p>A big system cannot be drawn in one picture. We start with the whole system as one process, then break it down into finer detail, one level at a time. This is called functional decomposition.</p>
+<table class="tbl"><thead><tr><th>Level</th><th>It shows</th><th>Numbering</th></tr></thead><tbody><tr><td>Context diagram</td><td>The whole system as one process, its external entities and the main</td><td>Process 0</td></tr></tbody></table>
+<p>flows. No data stores.</p>
+<p>Level-0 DFD The major processes of the system, the data stores and the flows 1.0, 2.0, 3.0 ...</p>
+<p>between them.</p>
+<table class="tbl"><tbody><tr><td>Level-1 DFD</td><td>The sub-processes of one level-0 process.</td><td>2.1, 2.2, 2.3 ...</td></tr><tr><td>Level-n DFD</td><td>Further breakdown, until each process does one thing (a primitive</td><td>2.2.1, 2.2.2 ...</td></tr></tbody></table>
+<p>DFD).</p>
+<ul><li>NOTE Some books (for example Pressman) call the context diagram the level-0 DFD, so every name after it moves down one level: the major processes become level 1, and so on. The diagrams are the same; only the names differ. In this course we follow the lecture: context diagram, then level 0, then level 1.</li></ul>
+<h3>3.1  Context Diagram</h3>
+<div class="figure"><img src="assets/labs/lab8/doc-5_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 3  The context diagram of CLBS.</p>
+<p>The context diagram shows the scope of CLBS: four external entities and the data they exchange with the system. Everything inside the process is the system; everything outside is not.</p>
+<h3>3.2  Level-0 DFD</h3>
+<div class="figure"><img src="assets/labs/lab8/doc-6_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 4  The level-0 DFD of CLBS.</p>
+<p>Process 0 is broken into five processes and three data stores. Every flow of the context diagram appears again here: the booking request still comes from the student, but now we can see that 2.0 Book Seat receives it, reads D2 Sessions and writes D3 Bookings.</p>
+<h3>3.3  Level-1 DFD</h3>
+<div class="figure"><img src="assets/labs/lab8/doc-6_2.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 5  The level-1 DFD of process 2.0 Book Seat.</p>
+<h3>3.4  Balancing</h3>
+<p>Two levels are balanced when every flow into or out of the parent process appears in the child diagram, with the same data. A flow may be split into its parts at the lower level (Booking becomes Booking and Cancelled booking).</p>
+<table class="tbl"><tbody><tr><td>Flow of 2.0 in the level-0 DFD</td><td>In the level-1 DFD</td><td>Balanced?</td></tr><tr><td>Booking request (from Student)</td><td>Into 2.2 Check Booking Rules</td><td>Yes</td></tr><tr><td>Cancel request (from Student)</td><td>Into 2.4 Cancel Booking</td><td>Yes</td></tr><tr><td>Open sessions, Booking confirmation (to</td><td>Out of 2.1 and 2.3</td><td>Yes</td></tr></tbody></table>
+<p>Student)</p>
+<p>Session data (from D2), Student bookings Session data and Free seats; Student bookings Yes (split) (from D3)</p>
+<p>Booking (to D3) Booking from 2.3; Cancelled booking from 2.4 Yes (split)</p>
+<h2><span class="n">04</span>Physical and Logical DFDs</h2>
+<p>The same system can be drawn in two ways. A physical DFD shows how the work is done: who does it, on paper or on which technology. A logical DFD shows only what is done to the data, whatever the technology.</p>
+<table class="tbl"><thead><tr><th>Type</th><th>What it shows</th></tr></thead><tbody><tr><td>Current physical</td><td>The system as it works today, with its people, paper and tools (WhatsApp, notebooks,</td></tr></tbody></table>
+<p>Excel).</p>
+<p>Current logical The same system with the physical details removed: only the data and the processes</p>
+<p>that change it.</p>
+<p>New logical The new system: new functions added, old functions removed, flows reorganized.</p>
+<p>Independent of technology.</p>
+<p>New physical How the new system will be implemented: programs, databases, devices.</p>
+<div class="figure"><img src="assets/labs/lab8/doc-8_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 6  CLBS before the system: the same work as a physical and as a logical DFD.</p>
+<table class="tbl"><thead><tr><th>Physical DFD</th><th>Logical DFD</th></tr></thead><tbody><tr><td>Process names say who or what does the work: "TA</td><td>Process names say what is done: "Register Booking"</td></tr></tbody></table>
+<p>writes name in a notebook"</p>
+<p>Stores are real media: paper list, Excel file, database Stores are collections of data: "Bookings" table</p>
+<p>Flows name the medium: WhatsApp message, paper Flows name the data: Booking request list</p>
+<div class="box def"><p class="bt">KEY IDEA</p>
+<p>In your project you draw new logical DFDs: what the new system does with the data, independent of the technology you will use.</p>
+</div>
+<h2><span class="n">05</span>Case Study: University Library</h2>
+<ul><li>NOTE   The case Before someone can borrow a book, he must show a valid ID card that is checked against the student files (for students), the faculty/staff files (for faculty and staff), or the library's own guest file (for guests). The system also checks that the borrower has no overdue books or unpaid fines. If none are found, the book is checked out. The system records who borrowed the book and when it is due back, and the borrower is told the due date. Books are lent for two weeks. When a book is overdue, the book and the borrower are added to an overdue file. If a book is overdue by more than one month, a fine is imposed and a librarian telephones the borrower. The librarian also maintains the books of the library.</li></ul>
+<p>Task: draw the context diagram, the level-0 DFD and a level-1 DFD where it is needed.</p>
+<h3>5.1  Step 1: Find the Parts</h3>
+<table class="tbl"><thead><tr><th>Part</th><th>From the case</th></tr></thead><tbody><tr><td>External entities</td><td>Borrower (student, faculty, staff or guest); Librarian; Student Records and Staff</td></tr></tbody></table>
+<p>Records (files kept by other university systems)</p>
+<p>Data stores D1 Books, D2 Loans (who borrowed and the due date), D3 Overdue, D4 Fines, D5</p>
+<p>Guests (the library's own guest file)</p>
+<p>Processes 1.0 Maintain Books, 2.0 Process Borrowed Book, 3.0 Process Overdue Book</p>
+<p>Main flows Borrower ID card, Book to check out, Book to return, Due date, Overdue notice, Fine</p>
+<p>call list, Book details</p>
+<div class="box def"><p class="bt">KEY IDEA</p>
+<p>Student and staff files belong to other university systems, so they are external entities. The guest file belongs to the library, so it is a data store inside the system and does not appear in the context diagram.</p>
+</div>
+<h3>5.2  Context Diagram</h3>
+<div class="figure"><img src="assets/labs/lab8/doc-9_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 7  Context diagram of the university library system.</p>
+<h3>5.3  Level-0 DFD</h3>
+<div class="figure"><img src="assets/labs/lab8/doc-10_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 8  Level-0 DFD of the university library system.</p>
+<p>2.0 checks the borrower against the records and D5, reads D3 and D4, then records the loan in D2 and tells the due date. 3.0 reads the due dates in D2, writes the overdue and fine records, sends the overdue notice and gives the librarian the list of borrowers to telephone.</p>
+<h3>5.4  Level-1 DFD of Process 2.0</h3>
+<div class="figure"><img src="assets/labs/lab8/doc-10_2.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 9  Level-1 DFD of process 2.0 Process Borrowed Book.</p>
+<p>▲  COMMON MISTAKE   Two common mistakes Forgetting the due date flow to the borrower (the case says he is told the due date), and drawing the guest file as an external entity. Read every sentence of the case and ask: is this data, a process, a store or someone outside?</p>
+<h2><span class="n">06</span>Lab 8 Assignment: Phase 6 Document</h2>
+<p>Your team draws the new logical DFDs of your own project, together, outside the lab. Use your Phase 4 requirements and your Phase 5 use cases: each main use case usually becomes a process.</p>
+<ul><li>SUBMISSION Submit one Word file per team, named CSE251_Group<N>_Phase6.docx. Use Phase6_Process_Model_Template.docx from the lab files; Phase6_Example_CLBS.docx shows a complete example.</li></ul>
+<h3>6.1  Drawing DFDs in draw.io</h3>
+<ol><li>Open DFD_Shapes.drawio from the lab files in app.diagrams.net (File > Open from > Device). It has the four symbols ready to copy.</li><li>Draw the context diagram first: one process numbered 0, the external entities around it, and the flows.</li><li>Copy it to a new page, break process 0 into 3 to 7 processes and add the data stores. Double click an arrow to name the flow.</li><li>Choose File > Export as > PNG and insert each diagram in your Word file.</li></ol>
+<p>TASK Context Diagram</p>
+<h2>1</h2>
+<ol><li>Draw process 0 with all the external entities of your system and the data they give and receive. DELIVERABLE Section 1: Context diagram</li></ol>
+<p>TASK Level-0 DFD</p>
+<h2>2</h2>
+<ol><li>Break process 0 into 3 to 7 processes (verb phrases) and add the data stores (D1, D2 ...).</li><li>List the processes and the data stores in the two tables of the template. DELIVERABLE Section 2: Level-0 DFD</li></ol>
+<p>TASK Level-1 DFD and Balancing</p>
+<h2>3</h2>
+<ol><li>Draw the level-1 DFD of your most important process.</li><li>Fill the balancing table: every flow of the parent and where it appears in the child. DELIVERABLE Sections 3 and 4: Level-1 DFD and balancing</li></ol>
+<div class="box def"><p class="bt">REVIEW CHECKLIST</p>
+<p>Check your document before you submit: ☐  Every flow starts or ends at a process; no entity to entity, store to store or entity to store ☐  Every process has an input and an output, and a verb phrase name with its number ☐  The context diagram has one process and no data stores ☐  Every flow of the context diagram appears in the level-0 DFD, and the level-1 DFD is balanced ☐  Every arrow carries data and has a noun phrase label</p>
+</div>  </article>
+</main>
+<footer><div class="wrap"><span>Study Hub &middot; ALPHA &middot; <b>FCI Luxor University</b></span><span>Software Engineering &middot; Lab 8</span></div></footer>
+</body>
+</html>

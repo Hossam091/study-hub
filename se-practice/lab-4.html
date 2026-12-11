@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e1c">
+<meta name="description" content="Software Engineering Lab 4: Extreme Programming (XP).">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Extreme Programming (XP) &middot; Software Engineering &middot; Study Hub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235ee7f7'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23081020'%3E%CE%B1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="assets/se.css">
+</head>
+<body>
+<div class="amb a"></div><div class="amb b"></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="logo">&alpha;</span><span>Study <span class="sl">Hub</span> <span class="cc">&middot; ALPHA</span></span><span class="cc">FCI LUXOR</span></a>
+  <div class="topmeta">CS &middot; LEVEL 2<br>LUXOR UNIVERSITY</div>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <a class="backlink" href="sections.html">&#8592; Sections</a>
+    <div class="eyebrow" style="margin-top:18px">سكاشن <span class="sep">&middot;</span> <span class="arx">هندسة البرمجيات</span> <span class="sep">&middot;</span> Lab 4</div>
+    <h1>Extreme programming <span class="accent">(XP)</span></h1>
+    <p class="subtitle">Lab 4 of the Software Engineering course, prepared by Eng. Abdelrahim M. Alsadiq: the whole sheet, section by section, in the same page as the rest of the hub.</p>
+    <div class="stats"><span class="pill"><i class="dot"></i>Lab 4</span><span class="pill"><i class="dot"></i>Full sheet</span><span class="pill"><i class="dot"></i>12 sections</span></div>
+  </section>
+  <article class="lesson">
+<h2>Lab Overview</h2>
+<table class="tbl"><thead><tr><th>LAB</th><th>TOOLS</th><th>PROJECT PHASE</th><th>YOU NEED</th></tr></thead><tbody><tr><td>Lab 4</td><td>Pen and paper</td><td>No submission this</td><td>Your Lab 3 backlog</td></tr></tbody></table>
+<p>week</p>
+<h2>What You Will Do</h2>
+<ol><li>Explain what Extreme Programming (XP) is, where it came from, and its values.</li><li>Describe the XP roles and the XP life cycle, and compare them with Scrum.</li><li>Use the planning game and break a user story into task cards.</li><li>Know the main XP engineering practices, and what Scrum says (or does not say) about each one.</li><li>Understand testing in XP and pair programming, and explain how XP and Scrum work together.</li></ol>
+<h2>In This Lab</h2>
+<table class="tbl"><tbody><tr><td>01</td><td>What Is XP?</td><td>05</td><td>Engineering Practices</td></tr><tr><td></td><td>origin, idea, values</td><td></td><td>design, refactoring, integration</td></tr><tr><td>02</td><td>Roles in XP</td><td>06</td><td>Testing in XP</td></tr><tr><td></td><td>six roles vs three</td><td></td><td>test first, acceptance tests</td></tr><tr><td>03</td><td>The XP Life Cycle</td><td>07</td><td>Pair Programming</td></tr><tr><td></td><td>phases and releases</td><td></td><td>driver and navigator</td></tr><tr><td>04</td><td>Planning and the Iteration</td><td>08</td><td>XP and Scrum</td></tr><tr><td></td><td>planning game, inside the iteration</td><td></td><td>full comparison, using both</td></tr></tbody></table>
+<h2>Where This Lab Fits</h2>
+<p>Lab 3 showed Scrum: how an agile team organizes its work in sprints. This lab shows XP: how an agile team writes the code. XP is about implementation, so there is no phase document this week. The examples use the Campus Lab Booking System (CLBS) stories from Lab 3, so you can see how an XP team would build them. In every section, a Compared with Scrum box or an In Scrum line shows what is the same in Scrum and what is different, so you can see why many teams use the two methods together.</p>
+<h2><span class="n">01</span>What Is XP?</h2>
+<p>Extreme Programming (XP) is an agile method created by Kent Beck. He developed it while leading a payroll project at Chrysler (the C3 project) in 1996, and described it in the book Extreme Programming Explained (1999). A second edition (2004) changed how the practices are organized. The main idea is simple: take the good practices of software development and push them to the "extreme". If reviewing code is good, review every line while it is written (pair programming). If testing is good, write the test before the code (test-first development).</p>
+<table class="tbl"><thead><tr><th>In XP...</th><th>How often</th></tr></thead><tbody><tr><td>New versions of the software are built</td><td>Several times a day</td></tr><tr><td>Increments are delivered to the customer</td><td>About every 2 weeks</td></tr><tr><td>All the tests are run</td><td>On every build; a build is accepted only if all tests pass</td></tr></tbody></table>
+<p>↔  COMPARED WITH SCRUM Scrum (Lab 3) is a management framework: it defines roles, events and artifacts, but it does not say how to write the code. XP is mainly an engineering method: it says how the code is written, tested and integrated, and it has a light planning part. This one difference explains most of the comparisons in this lab.</p>
+<h3>1.1  XP Values</h3>
+<p>The values are the rules the whole team agrees on. XP started with four values; respect was added in the second edition.</p>
+<table class="tbl"><thead><tr><th>Value</th><th>What it means in XP</th></tr></thead><tbody><tr><td>Communication</td><td>Team members talk face to face every day. Nobody works alone in silence, and</td></tr></tbody></table>
+<p>problems are raised at once.</p>
+<p>Simplicity Do the simplest thing that works today. Do not build for a future that may never</p>
+<p>come.</p>
+<p>Feedback Learn fast: from the tests (in minutes), from the customer (in days) and from real</p>
+<p>users (in weeks).</p>
+<p>Courage Say openly when something is wrong. Throw code away and start again when that</p>
+<p>is the better choice.</p>
+<p>Respect Every member matters. Nobody laughs at a mistake, and everyone cares about the</p>
+<p>work of the team.</p>
+<p>↔  COMPARED WITH SCRUM Scrum also has five values: commitment, focus, openness, respect and courage. The two methods share respect and courage. XP's values point at the product (simple design, fast feedback from the tests and the customer). Scrum's values point at the behavior of the team (commitment to the Sprint Goal and focus on it).</p>
+<h3>1.2  XP Principles</h3>
+<table class="tbl"><thead><tr><th>Principle</th><th>Meaning</th></tr></thead><tbody><tr><td>Working software is the</td><td>Progress is measured by software that works, delivered in small increments</td></tr></tbody></table>
+<p>progress</p>
+<table class="tbl"><tbody><tr><td>Accept late changes</td><td>The process stays flexible when requirements change</td></tr><tr><td>Talk face to face</td><td>Direct communication is preferred over long documents</td></tr><tr><td>Customer feedback</td><td>The customer is involved all the time and gives continuous feedback</td></tr><tr><td>Simple design first</td><td>Start with a simple design and improve it step by step</td></tr><tr><td>The team sets the dates</td><td>Delivery dates are agreed by the whole team, not dictated</td></tr></tbody></table>
+<ul><li>NOTE XP works best for small to medium teams (usually up to about 10 to 12 developers) that sit together and have a customer who can take part all the time. Very large projects with many teams need more planning and documents.</li></ul>
+<h2><span class="n">02</span>Roles in XP</h2>
+<p>XP gives names to more roles than Scrum. One person can hold more than one role; for example, a programmer can also be the tracker.</p>
+<table class="tbl"><thead><tr><th>Role</th><th>Responsibilities</th><th>CLBS example</th></tr></thead><tbody><tr><td>Customer</td><td>Writes the user stories, sets the priorities and defines</td><td>A lab TA who answers</td></tr><tr><td></td><td>the acceptance tests. Ideally sits with the team every</td><td>questions every day</td></tr></tbody></table>
+<p>day (on-site customer).</p>
+<p>Programmer Estimates stories and tasks, writes the code and the Karim, Youssef and Omar</p>
+<p>unit tests, works in pairs.</p>
+<table class="tbl"><tbody><tr><td>Tester</td><td>Helps the customer turn requirements into acceptance</td><td>One member owns the</td></tr><tr><td></td><td>tests, then automates and runs them.</td><td>acceptance tests</td></tr><tr><td>Tracker</td><td>Measures the team's velocity and how accurate the</td><td>Counts the finished story</td></tr><tr><td></td><td>estimates are; warns when the plan slips.</td><td>points after each iteration</td></tr><tr><td>Coach</td><td>An XP expert who guides the team to apply the</td><td>A senior developer or the</td></tr><tr><td></td><td>practices correctly.</td><td>course instructor</td></tr><tr><td>Manager</td><td>Provides resources and removes obstacles (Beck calls</td><td>The head of the lab unit</td></tr></tbody></table>
+<p>this role the "Big Boss").</p>
+<h3>2.1  Compared with Scrum</h3>
+<p>The Scrum Guide (2020) has only three accountabilities: Product Owner, Scrum Master and Developers. The table shows the closest match for each XP role.</p>
+<table class="tbl"><thead><tr><th>XP role</th><th>Closest in Scrum</th><th>The difference</th></tr></thead><tbody><tr><td>Customer</td><td>Product Owner</td><td>The XP customer is more involved: sits with the team every day</td></tr></tbody></table>
+<p>and writes the acceptance tests. A Product Owner may only join the events and answer when needed.</p>
+<p>Coach Scrum Master The coach focuses on technique ("Are you writing the test first?").</p>
+<p>The Scrum Master focuses on process ("Are the events working? What is blocking you?").</p>
+<p>Programmer, Tester Developers Scrum does not name testers; testing is part of the Developers'</p>
+<p>work.</p>
+<p>Tracker (none) Scrum has no tracker; the Developers track their own progress.</p>
+<p>Manager (none) Scrum has no manager role; removing impediments is part of the</p>
+<p>Scrum Master's job.</p>
+<h2><span class="n">03</span>The XP Life Cycle</h2>
+<p>An XP project goes through six phases. XP accepts that the start and the end of a project are different from the middle.</p>
+<ol><li>Exploration: the customer writes the first story cards. The programmers try the tools and the technology and build quick experiments, so they can estimate. This takes from a few weeks to a few months.</li><li>Planning: the customer and the programmers agree on the smallest set of stories that gives real value in the first release.</li><li>Iterations to release: the system is built in short iterations of 1 to 2 weeks. The first iteration builds a simple version of the whole system (its architecture); the next iterations add stories.</li><li>Productionizing: before going live, the team does extra testing and performance checks. Iterations get shorter, and changes are made more carefully.</li><li>Maintenance: the system runs for real users, and the team keeps adding new stories while it supports the system. This is the normal state of an XP project.</li><li>Death: the customer has no more stories, or the system can no longer give the needed quality at an acceptable cost. The team writes a short tour of the system and stops.</li></ol>
+<p>↔  COMPARED WITH SCRUM Scrum has no phases. The same sprint (Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective) repeats in the same way from the first day to the last. Exploration work is usually done as backlog items or spikes inside normal sprints.</p>
+<h3>3.1  The Release Cycle</h3>
+<p>Inside the iterations to release phase, XP delivers the system in small releases. Each release goes through the same six steps:</p>
+<div class="figure"><img src="assets/labs/lab4/doc-6_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 1  The XP release cycle.</p>
+<ol><li>The project starts with user stories: short descriptions of what the users need (Lab 3).</li><li>The team estimates each story, and the customer chooses the stories for the next release by priority.</li><li>Each story is broken into tasks. The tasks are the basis of the time and cost estimates.</li><li>The team develops, integrates and tests the tasks. Basic, core stories are built in the first iterations.</li><li>When all the tests pass, the features are released. The team evaluates the system and starts again with the remaining stories.</li></ol>
+<h2><span class="n">04</span>Planning and the Iteration</h2>
+<p>XP plans with the planning game: a few simple rules for how the customer and the programmers decide together. The customer decides what is built and in which order; the programmers decide how long it takes and how to build it. The game is played on two levels.</p>
+<h3>4.1  Release Planning</h3>
+<ol><li>The customer writes each requirement as a user story on a card.</li><li>The programmers estimate each story in story points or ideal days.</li><li>If a story is too unclear to estimate, the programmers do a spike: a short, throw-away experiment whose only goal is knowledge, not production code.</li><li>The customer chooses the stories for the release by value; the programmers say how many fit, based on their velocity (the number of points they finish in one iteration).</li></ol>
+<h3>4.2  Iteration Planning</h3>
+<ol><li>The customer chooses the stories for the next iteration.</li><li>The programmers split each story into tasks (Figure 2). Each programmer signs up for tasks and estimates them personally.</li><li>The amount of work follows the rule of yesterday's weather: plan as many points as the team really finished in the last iteration. In XP, every story is written on a story card, and the developers split it into task cards. Each task card has one job, one owner and an estimate.</li></ol>
+<div class="figure"><img src="assets/labs/lab4/doc-7_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 2  The CLBS story US3 (Lab 3) broken into three task cards.</p>
+<div class="box def"><p class="bt">KEY IDEA</p>
+<p>The customer decides what is built (which stories, in which order). The developers decide how (the tasks and the estimates).</p>
+<p>↔  COMPARED WITH SCRUM</p>
+</div>
+<ul><li>Scrum has no release-planning event. It has a Product Backlog that is refined all the time, and a Product Goal.</li><li>Scrum's Sprint Planning produces one Sprint Goal that ties the sprint together. An XP iteration has no single goal; it is a set of stories.</li><li>Spikes come from XP. Many Scrum teams use them, but they are not in the Scrum Guide.</li><li>Order of work: in XP the customer sets the exact order of the stories. In Scrum the Product Owner orders the backlog, but inside the sprint the Developers decide how and in which order to do the work.</li></ul>
+<h3>4.3  Iteration Length and Change</h3>
+<p>An XP iteration lasts 1 to 2 weeks (the second edition recommends one week). If the customer wants a change in the middle of an iteration, he can swap a story that the team has not started for a new story of the same size.</p>
+<p>↔  COMPARED WITH SCRUM A Scrum sprint lasts one month or less (often two weeks). The Sprint Goal is protected and does not change during the sprint; the scope can be clarified and renegotiated with the Product Owner as long as the goal is safe. If the goal becomes useless, only the Product Owner can cancel the sprint. So XP is more flexible with change during an iteration, while Scrum protects the team from distraction by fixing the goal.</p>
+<h3>4.4  Inside the Iteration</h3>
+<p>These practices shape the daily life of an XP team. The last column shows what Scrum says about the same thing.</p>
+<table class="tbl"><thead><tr><th>Practice</th><th>In XP</th><th>In Scrum</th></tr></thead><tbody><tr><td>Stand-up meeting</td><td>A short daily meeting, standing up, to</td><td>Daily Scrum: a formal 15-minute event for</td></tr><tr><td></td><td>coordinate the work and decide who pairs</td><td>the Developers to check progress toward</td></tr><tr><td></td><td>with whom today.</td><td>the Sprint Goal and adapt the plan.</td></tr><tr><td>Slack</td><td>Plan a few low-priority tasks that can be</td><td>No such practice. Protection comes from a</td></tr><tr><td></td><td>dropped if the team is late, so the other</td><td>fixed goal with a flexible scope.</td></tr></tbody></table>
+<p>promises are kept (2nd edition).</p>
+<p>Sit together The whole team works in one open space, Not defined.</p>
+<p>so questions are answered at once.</p>
+<table class="tbl"><tbody><tr><td>Informative</td><td>The walls show story cards and progress</td><td>Transparency is a pillar of Scrum, but the</td></tr><tr><td>workspace</td><td>charts. A visitor understands the status in</td><td>room and the tools are not defined.</td></tr></tbody></table>
+<p>15 seconds.</p>
+<table class="tbl"><tbody><tr><td>Sustainable pace</td><td>About 40 hours a week; never overtime</td><td>No explicit rule (the Agile Manifesto asks</td></tr><tr><td></td><td>two weeks in a row, because tired</td><td>for a sustainable pace).</td></tr></tbody></table>
+<p>developers make mistakes.</p>
+<h2><span class="n">05</span>Engineering Practices</h2>
+<p>The engineering practices are the heart of XP. Each one is a habit the team follows every day:</p>
+<table class="tbl"><thead><tr><th>Practice</th><th>What the team does</th><th>CLBS example</th></tr></thead><tbody><tr><td>Incremental planning</td><td>Stories on cards; the customer picks them</td><td>Release 1: login, view sessions, book</td></tr><tr><td></td><td>by priority and time</td><td>a seat</td></tr><tr><td>Small releases</td><td>Deliver the smallest useful set of features</td><td>Booking first; reports in a later</td></tr><tr><td></td><td>first, then add more</td><td>release</td></tr><tr><td>Simple design</td><td>Design only what the current stories need</td><td>No waiting list design until its story</td></tr></tbody></table>
+<p>is chosen</p>
+<p>Test-first development Write an automated test before the code A test for double booking before the</p>
+<p>booking code</p>
+<table class="tbl"><tbody><tr><td>Refactoring</td><td>Improve the code structure all the time,</td><td>Move the booking rule into one</td></tr><tr><td></td><td>without changing what it does</td><td>function</td></tr><tr><td>Pair programming</td><td>Two developers work together at one</td><td>Karim types, Youssef reviews</td></tr></tbody></table>
+<p>computer</p>
+<p>Collective ownership Anyone can change any part of the code Omar fixes a bug in the booking</p>
+<p>code</p>
+<table class="tbl"><tbody><tr><td>Continuous integration</td><td>Add finished work to the system at once; all</td><td>Every finished task is merged the</td></tr><tr><td></td><td>tests must pass</td><td>same day</td></tr><tr><td>Coding standards</td><td>Everyone follows the same naming and</td><td>Python code follows PEP 8; tests are</td></tr><tr><td></td><td>format rules</td><td>named test_...</td></tr><tr><td>System metaphor</td><td>A shared story that explains how the system</td><td>CLBS is like a cinema box office:</td></tr><tr><td></td><td>works</td><td>sessions are shows, seats are tickets</td></tr><tr><td>Sustainable pace</td><td>No long overtime: tired developers make</td><td>No all-night work before a release</td></tr></tbody></table>
+<p>mistakes</p>
+<p>On-site customer A user representative works with the team A lab TA answers questions every</p>
+<p>day</p>
+<div class="box def"><p class="bt">KEY IDEA</p>
+<p>Scrum defines none of these practices. It only asks that every sprint produces an Increment that meets the Definition of Done, and leaves the team free to decide how. So in each practice below the difference is the same: XP requires something that Scrum leaves open.</p>
+</div>
+<h3>5.1  Simple Design</h3>
+<p>Kent Beck gives four rules for a simple design, in this order of importance:</p>
+<ol><li>It passes all the tests.</li><li>It has no duplication (each idea is written once).</li><li>It shows the intention of the programmer clearly.</li><li>It has the fewest classes and methods possible. With it comes the rule YAGNI ("You Aren't Gonna Need It"): do not build something because "we may need it later". If it is needed later, build it later.</li></ol>
+<p>In Scrum: not defined; the design is fully the team's decision.</p>
+<h3>5.2  Refactoring</h3>
+<p>Refactoring means improving the inner structure of the code without changing what it does. In XP it happens all the time, not as a task left for later, and it is safe because the tests show at once if something breaks.</p>
+<div class="box def"><p class="bt">KEY IDEA</p>
+<p>Refactoring keeps the code simple. XP does not try to design for every future change; it keeps the code clean so that any change is easy when it comes.</p>
+<p>In Scrum: not defined. In many Scrum teams "messy" code (technical debt) grows until a special backlog item is created to clean it.</p>
+</div>
+<h3>5.3  Continuous Integration and the Ten-Minute Build</h3>
+<ul><li>Every pair merges its work into the main version several times a day.</li><li>Every merge runs all the tests automatically; work is accepted only if they all pass.</li><li>Building the whole system with all its tests must take ten minutes or less, so people really run it. In Scrum: no rule. A Scrum team may integrate only once at the end of the sprint; this is one of the best- known problems when Scrum is used without engineering practices.</li></ul>
+<h3>5.4  Collective Code Ownership</h3>
+<p>Any programmer can change any part of the code. This is safe because the tests exist, and because pairs change often, so knowledge of the code is spread across the team. In Scrum: the Developers are accountable as a team for the Increment. This is the same spirit, but Scrum says nothing about who may change the code.</p>
+<h3>5.5  Coding Standards</h3>
+<p>The team agrees on one style for naming, formatting and organizing the code, so the code looks as if one person wrote it. Collective ownership and pair programming need this to work. In Scrum: not defined; a team can add it to its Definition of Done.</p>
+<h3>5.6  System Metaphor</h3>
+<p>The team and the customer agree on a simple story that explains the system, such as "the system is a factory production line". It helps everyone use the same words for names in the code. In practice this was the least used XP practice, and it was removed from the main practices in the second edition. In Scrum: none.</p>
+<h3>5.7  Small Releases</h3>
+<p>XP releases working software to real users at short intervals, so they can use it and give feedback early. In Scrum: every sprint must produce a usable Increment, but the decision to release it is the Product Owner's, and a team may wait several sprints before a release. XP pushes actual releases; Scrum pushes readiness to release.</p>
+<h2><span class="n">06</span>Testing in XP</h2>
+<p>Testing is at the center of XP: the program is tested after every change. XP testing has four features: test- first development, tests built from the stories, the user helps write the tests, and the tests are automated so all of them run on every build.</p>
+<h3>6.1  Test-First Development</h3>
+<p>The developer writes the test before the code. This makes the requirement clear: you must know exactly what the code should do.</p>
+<div class="figure"><img src="assets/labs/lab4/doc-11_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 3  The test-first cycle.</p>
+<ol><li>Red: write a small test for one behavior. It fails, because the code does not exist yet.</li><li>Green: write the least code that makes the test pass.</li><li>Refactor: improve the code while all the tests stay green.</li></ol>
+<div class="box def"><p class="bt">● ●    test_booking.py: written BEFORE the booking code Python</p>
+<p>def test_student_cannot_book_the_same_session_twice(): session = Session(lab="Lab A", seats=30) session.book("2023001")</p>
+<p>assert session.book("2023001") is False   # second booking is refused</p>
+<p>def test_booking_stops_when_the_session_is_full(): session = Session(lab="Lab A", seats=1) session.book("2023001") assert session.book("2023002") is False A testing framework (pytest, JUnit) runs all old and new tests automatically on every change, so a new feature cannot silently break an old one. The result: every line of code has a test behind it, and the tests become living documentation of what the system does. In Scrum: no testing method is set. The team tests in any way it likes, or adds "unit tests written" to its Definition of Done.</p>
+</div>
+<h3>6.2  Acceptance Tests</h3>
+<p>Acceptance tests check a whole story from the user's point of view. In XP the customer helps write them from the story's acceptance criteria (Lab 3).</p>
+<table class="tbl"><thead><tr><th>Part</th><th>Test 3: Book a seat (US3)</th></tr></thead><tbody><tr><td>Input</td><td>A logged-in student books a seat in a session that has free seats, then tries to book the</td></tr></tbody></table>
+<p>same session again</p>
+<p>Tests The first booking succeeds; the second is refused; the number of free seats goes down by</p>
+<p>one</p>
+<p>Output A confirmation with the lab and the time; then the message "You already booked this</p>
+<p>session"</p>
+<p>The acceptance tests are automated and run all the time. A story is not done until its acceptance tests pass. In Scrum: the closest things are the acceptance criteria on each backlog item and the Definition of Done. Scrum does not require the tests to be automated or written with the customer.</p>
+<p>▲  COMMON MISTAKE   Testing difficulties Programmers prefer coding to testing and may write incomplete tests; some code (like complex screens) is hard to test; and many tests do not mean all cases are covered.</p>
+<h2><span class="n">07</span>Pair Programming</h2>
+<p>In XP, programmers work in pairs at the same computer. One is the driver, the other the navigator, and they switch roles often. Pairs also change, so every member works with everyone else.</p>
+<div class="figure"><img src="assets/labs/lab4/doc-13_1.jpg" alt="" loading="lazy"></div>
+<p class="cap">Figure 4  Pair programming: the driver types, the navigator reviews.</p>
+<table class="tbl"><thead><tr><th>Advantage</th><th>Why</th></tr></thead><tbody><tr><td>Collective ownership</td><td>Everyone knows the code, so the team owns it together, not one person</td></tr><tr><td>Informal review</td><td>Every line is checked by at least two people while it is written</td></tr><tr><td>Knowledge sharing</td><td>If a member leaves or is ill, others know the code (lower risk, as in Lab 2)</td></tr><tr><td>Better refactoring</td><td>The pair sees improvements, and the whole team benefits from them</td></tr></tbody></table>
+<ul><li>NOTE Pair programming is not twice the cost. Some studies show a pair is about as productive as two people working alone, and the code has fewer errors.</li></ul>
+<p>↔  COMPARED WITH SCRUM Scrum does not require pair programming. A developer can work alone and ask for a code review later. Many Scrum teams borrow pairing from XP for difficult or risky tasks.</p>
+<h2><span class="n">08</span>XP and Scrum</h2>
+<p>Scrum and XP are not competitors. Scrum manages the work; XP gives the engineering practices for writing the code. Many teams use both.</p>
+<h3>8.1  Releases and Reviews</h3>
+<table class="tbl"><thead><tr><th></th><th>XP</th><th>Scrum</th></tr></thead><tbody><tr><td>Delivery</td><td>Small releases to real users, often.</td><td>A usable Increment every sprint; the</td></tr></tbody></table>
+<p>Product Owner decides when to release.</p>
+<table class="tbl"><tbody><tr><td>Customer review</td><td>Continuous: the customer sits with the</td><td>Sprint Review: a formal event at the end of</td></tr><tr><td></td><td>team and checks the work every day.</td><td>each sprint, where the team shows the</td></tr></tbody></table>
+<p>Increment to the stakeholders.</p>
+<h3>8.2  Improving the Way of Working</h3>
+<p>In XP the coach watches how the practices are applied, and the second edition has a principle called reflection: the team thinks about how it works. But XP has no fixed meeting for this. In Scrum: the Sprint Retrospective is a formal event at the end of every sprint, where the team inspects itself and plans improvements. Here Scrum is clearer, and many XP teams borrow the retrospective.</p>
+<h3>8.3  The Full Comparison</h3>
+<table class="tbl"><thead><tr><th></th><th>Scrum (Lab 3)</th><th>XP (this lab)</th></tr></thead><tbody><tr><td>Nature</td><td>A management framework</td><td>An engineering method with light</td></tr></tbody></table>
+<p>planning</p>
+<table class="tbl"><tbody><tr><td>Values</td><td>Commitment, focus, openness, respect,</td><td>Communication, simplicity, feedback,</td></tr><tr><td></td><td>courage</td><td>courage, respect</td></tr><tr><td>Roles</td><td>Product Owner, Scrum Master,</td><td>Customer, programmer, tester, tracker,</td></tr><tr><td></td><td>Developers</td><td>coach, manager</td></tr><tr><td>Life cycle</td><td>The same sprint repeats</td><td>Six phases, from exploration to death</td></tr><tr><td>Cycle length</td><td>Sprint of one month or less</td><td>Iteration of 1 to 2 weeks</td></tr><tr><td>Change in the cycle</td><td>The Sprint Goal is protected</td><td>Swap a story not started for one of the</td></tr></tbody></table>
+<p>same size</p>
+<table class="tbl"><tbody><tr><td>Order of work</td><td>The Developers decide inside the sprint</td><td>The customer sets it</td></tr><tr><td>Customer</td><td>Product Owner joins events and when</td><td>On-site customer, every day</td></tr></tbody></table>
+<p>needed</p>
+<table class="tbl"><tbody><tr><td>Requirements</td><td>Product backlog of user stories</td><td>Story cards split into task cards</td></tr><tr><td>Engineering practices</td><td>Not defined (only the Definition of Done)</td><td>Required: test first, pairs, refactoring, CI,</td></tr></tbody></table>
+<p>simple design</p>
+<p>Release Increment ready; the Product Owner Frequent releases to real users</p>
+<p>decides</p>
+<p>Improvement Sprint Retrospective (formal event) The coach and reflection (no fixed</p>
+<p>meeting)</p>
+<h3>8.4  Using Both Together</h3>
+<p>XP and Scrum are not alternatives; they complete each other. Scrum gives the management structure (roles, events, transparency), and XP gives the engineering discipline that makes every Increment really high quality.</p>
+<div class="box def"><p class="bt">KEY IDEA</p>
+<p>A very common setup in industry: Scrum on the outside (sprints, Daily Scrum, Sprint Review, Sprint Retrospective) and XP on the inside (test-first development, pair programming, continuous integration, refactoring).</p>
+</div>
+<h3>8.5  Problems with Agile Methods</h3>
+<ul><li>It can be hard to keep the customer interested and involved all the time.</li><li>Some team members do not like the intense, close teamwork.</li><li>Ordering changes is hard when there are many stakeholders.</li><li>Keeping things simple needs extra work, and with few documents, maintenance can be harder if the original team leaves.</li></ul>
+<h3>8.6  Key Terms</h3>
+<table class="tbl"><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>User story</td><td>A short description of something a user needs, written on a card</td></tr><tr><td>Iteration</td><td>A short XP cycle (1 to 2 weeks) that ends with working, tested software</td></tr><tr><td>Velocity</td><td>The number of story points a team finishes in one iteration</td></tr><tr><td>Spike</td><td>A short, throw-away experiment to learn enough to estimate a story</td></tr><tr><td>Yesterday's weather</td><td>Plan as much work as the team finished in the last iteration</td></tr><tr><td>Slack</td><td>Low-priority tasks planned so they can be dropped if the team is late</td></tr><tr><td>Test-first development (TDD)</td><td>Write a failing test, then the code, then refactor (Red, Green, Refactor)</td></tr><tr><td>Acceptance test</td><td>A test of a whole story from the user's point of view</td></tr><tr><td>Refactoring</td><td>Improving the structure of the code without changing what it does</td></tr><tr><td>Continuous integration</td><td>Merging and testing the work several times a day</td></tr><tr><td>YAGNI</td><td>"You Aren't Gonna Need It": do not build what is not needed now</td></tr><tr><td>Sprint Goal</td><td>The single objective of a Scrum sprint (Lab 3)</td></tr><tr><td>Definition of Done</td><td>The quality rules every Scrum Increment must meet (Lab 3)</td></tr></tbody></table>
+<p>▶  TRY IT IN THE LAB   Try it in the lab (15 minutes) Take one High story from your team's Lab 3 backlog:</p>
+<ul><li>Break it into 3 task cards (job, owner, estimate).</li><li>Write 2 acceptance tests for it, like Test 3 above (input, tests, output).</li><li>Name one XP practice your team would add to its Scrum sprints, and say why.</li><li>Discuss your work with your TA. Nothing to submit.</li></ul>  </article>
+</main>
+<footer><div class="wrap"><span>Study Hub &middot; ALPHA &middot; <b>FCI Luxor University</b></span><span>Software Engineering &middot; Lab 4</span></div></footer>
+</body>
+</html>
