@@ -3,25 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a0a0b">
+<meta name="theme-color" content="#080e1c">
 <meta name="description" content="Linear Algebra section 1 (Dr. Manar): linear equations, the three solution states, matrix types and matrix multiplication.">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <title>Linear Equations, Solutions & Matrix Operations &middot; Linear Algebra &middot; Study Hub</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e9a13b'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23141006'%3E%CE%B1%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235ee7f7'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23081020'%3E%CE%B1%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/la.css?v=6">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="assets/la.css">
 </head>
 <body>
+<div class="amb a"></div><div class="amb b"></div>
 <header class="top"><div class="wrap">
-  <a class="brand" href="../index.html"><span class="mark">α</span><span>Study <span class="hub">Hub</span></span><span class="tag">ALPHA</span></a>
-  <div class="topmeta">FCI Luxor<br>CS · Level 2</div>
+  <a class="brand" href="../index.html"><span class="logo">&alpha;</span><span>Study <span class="sl">Hub</span> <span class="cc">&middot; ALPHA</span></span><span class="cc">FCI LUXOR</span></a>
+  <div class="topmeta">CS &middot; LEVEL 2<br>LUXOR UNIVERSITY</div>
 </div></header>
 <main class="wrap">
   <section class="hero">
-    <a class="backlink" href="sections.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg> Sections</a>
-    <div class="eyebrow"><span class="dot"></span>سكاشن · Sheet 1 <span class="sep">&middot;</span> <span class="arx">الجبر الخطي</span></div>
+    <a class="backlink" href="sections.html">&#8592; Sections</a>
+    <div class="eyebrow" style="margin-top:18px">سكاشن · Sheet 1 <span class="sep">&middot;</span> <span class="arx">الجبر الخطي</span></div>
     <h1>Linear <span class="accent">equations</span> &amp; matrices</h1>
     <p class="subtitle">What makes an equation linear, how many solutions a system can have, the types of matrix, and how two matrices are multiplied row by column.</p>
     <div class="stats"><span class="pill"><i class="dot"></i>Sheet 1</span><span class="pill"><i class="dot"></i>Linear equations</span><span class="pill"><i class="dot"></i>Matrix types</span><span class="pill"><i class="dot"></i>Multiplication</span></div>
@@ -56,29 +58,29 @@
 <p>A system is two or more linear equations in the same variables, and a solution must satisfy all of them at once. Every linear system lands in exactly one of three states.</p>
 <div class="figure"><svg viewBox="0 0 720 176" role="img" aria-label="Three graphs: two lines crossing at one point, two coincident lines, two parallel lines">
 <g transform="translate(6,8)">
-<rect width="214" height="160" rx="10" fill="#0c0c0e" stroke="#24324a"/>
-<line x1="22" y1="138" x2="198" y2="138" stroke="#333338"/><line x1="22" y1="138" x2="22" y2="18" stroke="#333338"/>
-<line x1="32" y1="40" x2="186" y2="128" stroke="#e9a13b" stroke-width="2.4"/>
-<line x1="32" y1="128" x2="186" y2="36" stroke="#cfcfc9" stroke-width="2.4"/>
+<rect width="214" height="160" rx="10" fill="#0d1728" stroke="#24324a"/>
+<line x1="22" y1="138" x2="198" y2="138" stroke="#2b3f5f"/><line x1="22" y1="138" x2="22" y2="18" stroke="#2b3f5f"/>
+<line x1="32" y1="40" x2="186" y2="128" stroke="#5ee7f7" stroke-width="2.4"/>
+<line x1="32" y1="128" x2="186" y2="36" stroke="#a78bfa" stroke-width="2.4"/>
 <circle cx="109" cy="84" r="4.5" fill="#fff"/>
-<text x="22" y="14" fill="#cfcfc9" font-size="11.5" font-family="Geist">Unique solution</text>
-<text x="118" y="80" fill="#9c9c96" font-size="10" font-family="Geist">one point</text>
+<text x="22" y="14" fill="#cfe0f5" font-size="11.5" font-family="Inter">Unique solution</text>
+<text x="118" y="80" fill="#9fb0cc" font-size="10" font-family="Inter">one point</text>
 </g>
 <g transform="translate(238,8)">
-<rect width="214" height="160" rx="10" fill="#0c0c0e" stroke="#24324a"/>
-<line x1="22" y1="138" x2="198" y2="138" stroke="#333338"/><line x1="22" y1="138" x2="22" y2="18" stroke="#333338"/>
-<line x1="34" y1="126" x2="188" y2="34" stroke="#e9a13b" stroke-width="5" opacity=".45"/>
-<line x1="34" y1="126" x2="188" y2="34" stroke="#cfcfc9" stroke-width="1.8" stroke-dasharray="6 4"/>
-<text x="22" y="14" fill="#cfcfc9" font-size="11.5" font-family="Geist">Infinitely many</text>
-<text x="52" y="152" fill="#9c9c96" font-size="10" font-family="Geist">same line, drawn twice</text>
+<rect width="214" height="160" rx="10" fill="#0d1728" stroke="#24324a"/>
+<line x1="22" y1="138" x2="198" y2="138" stroke="#2b3f5f"/><line x1="22" y1="138" x2="22" y2="18" stroke="#2b3f5f"/>
+<line x1="34" y1="126" x2="188" y2="34" stroke="#5ee7f7" stroke-width="5" opacity=".45"/>
+<line x1="34" y1="126" x2="188" y2="34" stroke="#a78bfa" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="22" y="14" fill="#cfe0f5" font-size="11.5" font-family="Inter">Infinitely many</text>
+<text x="52" y="152" fill="#9fb0cc" font-size="10" font-family="Inter">same line, drawn twice</text>
 </g>
 <g transform="translate(470,8)">
-<rect width="214" height="160" rx="10" fill="#0c0c0e" stroke="#24324a"/>
-<line x1="22" y1="138" x2="198" y2="138" stroke="#333338"/><line x1="22" y1="138" x2="22" y2="18" stroke="#333338"/>
-<line x1="32" y1="52" x2="186" y2="118" stroke="#e9a13b" stroke-width="2.4"/>
-<line x1="32" y1="24" x2="186" y2="90" stroke="#cfcfc9" stroke-width="2.4"/>
-<text x="22" y="14" fill="#cfcfc9" font-size="11.5" font-family="Geist">No solution</text>
-<text x="52" y="152" fill="#9c9c96" font-size="10" font-family="Geist">parallel, never meet</text>
+<rect width="214" height="160" rx="10" fill="#0d1728" stroke="#24324a"/>
+<line x1="22" y1="138" x2="198" y2="138" stroke="#2b3f5f"/><line x1="22" y1="138" x2="22" y2="18" stroke="#2b3f5f"/>
+<line x1="32" y1="52" x2="186" y2="118" stroke="#5ee7f7" stroke-width="2.4"/>
+<line x1="32" y1="24" x2="186" y2="90" stroke="#a78bfa" stroke-width="2.4"/>
+<text x="22" y="14" fill="#cfe0f5" font-size="11.5" font-family="Inter">No solution</text>
+<text x="52" y="152" fill="#9fb0cc" font-size="10" font-family="Inter">parallel, never meet</text>
 </g>
 </svg><p class="cap">The three solution states of a 2&times;2 system, seen geometrically.</p></div>
 <table class="tbl"><thead><tr><th>State</th><th>Graph</th><th>What the algebra does</th><th>Example</th></tr></thead><tbody>
@@ -101,33 +103,33 @@
 <h2><span class="n">Section 4</span>Multiplying matrices, row by column</h2>
 <p>The product <span class="m">AB</span> exists only when the number of columns of <span class="m">A</span> equals the number of rows of <span class="m">B</span>. If <span class="m">A</span> is <span class="m"><i>m</i> &times; <i>n</i></span> and <span class="m">B</span> is <span class="m"><i>n</i> &times; <i>p</i></span>, then <span class="m">AB</span> is <span class="m"><i>m</i> &times; <i>p</i></span>: the two inner numbers must match and they disappear, the two outer numbers give the size of the answer.</p>
 <div class="figure"><svg viewBox="0 0 700 190" role="img" aria-label="The row of A and the column of B combine to give one entry of AB">
-<text x="8" y="16" fill="#9c9c96" font-size="11" font-family="Geist">A (2&times;2)</text>
+<text x="8" y="16" fill="#9fb0cc" font-size="11" font-family="Inter">A (2&times;2)</text>
 <g transform="translate(8,26)">
-<rect x="0" y="0" width="120" height="52" fill="#0c0c0e" stroke="#24324a" rx="6"/>
-<rect x="1" y="1" width="118" height="24" fill="#e9a13b1f"/>
+<rect x="0" y="0" width="120" height="52" fill="#0d1728" stroke="#24324a" rx="6"/>
+<rect x="1" y="1" width="118" height="24" fill="#5ee7f71f"/>
 <text x="30" y="18" fill="#eaf0ff" font-size="15" font-family="Cambria">1</text><text x="85" y="18" fill="#eaf0ff" font-size="15" font-family="Cambria">2</text>
-<text x="30" y="45" fill="#6d6d68" font-size="15" font-family="Cambria">0</text><text x="85" y="45" fill="#6d6d68" font-size="15" font-family="Cambria">1</text>
+<text x="30" y="45" fill="#7d8ca8" font-size="15" font-family="Cambria">0</text><text x="85" y="45" fill="#7d8ca8" font-size="15" font-family="Cambria">1</text>
 </g>
-<text x="70" y="96" fill="#e9a13b" font-size="10.5" font-family="Geist" text-anchor="middle">row 1</text>
-<text x="172" y="66" fill="#6d6d68" font-size="20" font-family="Geist">&times;</text>
-<text x="200" y="16" fill="#9c9c96" font-size="11" font-family="Geist">B (2&times;2)</text>
+<text x="70" y="96" fill="#5ee7f7" font-size="10.5" font-family="Inter" text-anchor="middle">row 1</text>
+<text x="172" y="66" fill="#7d8ca8" font-size="20" font-family="Inter">&times;</text>
+<text x="200" y="16" fill="#9fb0cc" font-size="11" font-family="Inter">B (2&times;2)</text>
 <g transform="translate(200,26)">
-<rect x="0" y="0" width="120" height="52" fill="#0c0c0e" stroke="#24324a" rx="6"/>
-<rect x="1" y="1" width="58" height="50" fill="#cfcfc924"/>
-<text x="30" y="18" fill="#eaf0ff" font-size="15" font-family="Cambria">2</text><text x="85" y="18" fill="#6d6d68" font-size="15" font-family="Cambria">0</text>
-<text x="30" y="45" fill="#eaf0ff" font-size="15" font-family="Cambria">1</text><text x="85" y="45" fill="#6d6d68" font-size="15" font-family="Cambria">3</text>
+<rect x="0" y="0" width="120" height="52" fill="#0d1728" stroke="#24324a" rx="6"/>
+<rect x="1" y="1" width="58" height="50" fill="#a78bfa24"/>
+<text x="30" y="18" fill="#eaf0ff" font-size="15" font-family="Cambria">2</text><text x="85" y="18" fill="#7d8ca8" font-size="15" font-family="Cambria">0</text>
+<text x="30" y="45" fill="#eaf0ff" font-size="15" font-family="Cambria">1</text><text x="85" y="45" fill="#7d8ca8" font-size="15" font-family="Cambria">3</text>
 </g>
-<text x="228" y="96" fill="#cfcfc9" font-size="10.5" font-family="Geist" text-anchor="middle">column 1</text>
-<text x="344" y="66" fill="#6d6d68" font-size="20" font-family="Geist">=</text>
-<text x="372" y="16" fill="#9c9c96" font-size="11" font-family="Geist">AB (2&times;2)</text>
+<text x="228" y="96" fill="#a78bfa" font-size="10.5" font-family="Inter" text-anchor="middle">column 1</text>
+<text x="344" y="66" fill="#7d8ca8" font-size="20" font-family="Inter">=</text>
+<text x="372" y="16" fill="#9fb0cc" font-size="11" font-family="Inter">AB (2&times;2)</text>
 <g transform="translate(372,26)">
-<rect x="0" y="0" width="120" height="52" fill="#0c0c0e" stroke="#24324a" rx="6"/>
-<rect x="1" y="1" width="58" height="24" fill="#3fa37a33" stroke="#3fa37a"/>
-<text x="30" y="18" fill="#d5f3e5" font-size="15" font-family="Cambria">4</text><text x="85" y="18" fill="#6d6d68" font-size="15" font-family="Cambria">6</text>
-<text x="30" y="45" fill="#6d6d68" font-size="15" font-family="Cambria">1</text><text x="85" y="45" fill="#6d6d68" font-size="15" font-family="Cambria">3</text>
+<rect x="0" y="0" width="120" height="52" fill="#0d1728" stroke="#24324a" rx="6"/>
+<rect x="1" y="1" width="58" height="24" fill="#3ddc9733" stroke="#3ddc97"/>
+<text x="30" y="18" fill="#c9ffe6" font-size="15" font-family="Cambria">4</text><text x="85" y="18" fill="#7d8ca8" font-size="15" font-family="Cambria">6</text>
+<text x="30" y="45" fill="#7d8ca8" font-size="15" font-family="Cambria">1</text><text x="85" y="45" fill="#7d8ca8" font-size="15" font-family="Cambria">3</text>
 </g>
-<text x="500" y="120" fill="#9c9c96" font-size="11" font-family="Geist">Every entry of AB is one row of A</text>
-<text x="500" y="138" fill="#9c9c96" font-size="11" font-family="Geist">times one column of B, added up.</text>
+<text x="500" y="120" fill="#9fb0cc" font-size="11" font-family="Inter">Every entry of AB is one row of A</text>
+<text x="500" y="138" fill="#9fb0cc" font-size="11" font-family="Inter">times one column of B, added up.</text>
 </svg><p class="cap">Entry <span class="m">c<sub>11</sub></span> comes from row 1 of A and column 1 of B.</p></div>
 <p>Take <span class="m">A = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>2</span><span>0</span><span>1</span></span><span class="br r"></span></span></span> and <span class="m">B = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>2</span><span>0</span><span>1</span><span>3</span></span><span class="br r"></span></span></span>. Entry <span class="m">c<sub>ij</sub></span> of the product is row <span class="m">i</span> of A dotted with column <span class="m">j</span> of B:</p>
 <div class="eq"><span class="lbl">c<sub>11</sub></span>(1)(2) + (2)(1) = 2 + 2 = 4</div>
@@ -142,7 +144,7 @@
 <p>and <span class="m"><span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>4</span><span>6</span><span>1</span><span>3</span></span><span class="br r"></span></span> &ne; <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>2</span><span>4</span><span>1</span><span>5</span></span><span class="br r"></span></span></span>, which proves <span class="m">AB &ne; BA</span> for this pair. The order of multiplication matters, so always keep the matrices in the order the question gives them.</p>
 <div class="box warn"><p class="bt">Watch out</p><p><span class="m">AB = O</span> does not mean <span class="m">A = O</span> or <span class="m">B = O</span>: two non-zero matrices can multiply to the zero matrix. And <span class="m">AB = AC</span> does not let you cancel <span class="m">A</span> unless <span class="m">A</span> is invertible.</p></div>
   </article>
-  <nav class="secnav"><span></span><span class="sp"></span><a href="section-2.html">Section 2 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></nav>
+  <nav class="secnav"><span></span><span class="sp"></span><a href="section-2.html">Section 2 &#8594;</a></nav>
 </main>
 <footer><div class="wrap"><span>Study Hub &middot; ALPHA &middot; <b>FCI Luxor University</b></span><span>Linear Algebra &middot; Section 1</span></div></footer>
 </body>
