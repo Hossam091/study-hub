@@ -17,7 +17,8 @@
   if (list) list.hidden = false;
   var arrow = '<span class="go">&#8599;</span>';
   list.innerHTML = S.map(function (s) {
-    return '<a class="scard" href="' + s.href + '">' +
+    var tgt = s.target ? ' target="' + s.target + '" rel="noopener"' : "";
+    return '<a class="scard" href="' + s.href + '"' + tgt + '>' +
       '<span class="num">' + s.n + '</span>' +
       '<span class="t"><b>' + s.title + '</b><span>' + s.sub + '</span></span>' +
       arrow + '</a>';
