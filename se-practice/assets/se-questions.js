@@ -35,6 +35,8 @@
   function mcqCard(q, idx, kind) {
     var html = '<article class="qcard" data-q="' + q.id + '" data-kind="' + kind + '">' +
       '<div class="qh"><span class="qn">' + idx + '</span><p class="qt">' + q.q + "</p></div>" +
+      (q.ctx ? '<p class="qctx">' + q.ctx + "</p>" : "") +
+      (q.img ? '<img class="qimg" src="' + q.img + '" alt="" loading="lazy">' : "") +
       '<div class="opts">';
     for (var i = 0; i < q.o.length; i++) html += optionHtml(q, i, kind);
     html += '</div><p class="why" hidden></p></article>';
@@ -60,8 +62,15 @@
     current = doc;
     var host = document.getElementById("doc");
     var out = '<div class="dochead"><h2>' + doc.title + '</h2><span class="meta">' + doc.meta + "</span></div>";
-    out += '<div class="sechead"><h3>Multiple choice</h3><span class="line"></span></div><div class="qlist">';
-    doc.mcq.forEach(function (q, i) { out += mcqCard(q, i + 1, "mcq"); });
+    var lastPart = null;
+    out += '<div class="qlist">';
+    doc.mcq.forEach(function (q, i) {
+      if (q.part && q.part !== lastPart) {
+        out += "</div>" + '<div class="sechead"><h3>' + q.part + '</h3><span class="line"></span></div>' + '<div class="qlist">';
+        lastPart = q.part;
+      }
+      out += mcqCard(q, i + 1, "mcq");
+    });
     out += "</div>";
     if (doc.tf.length) {
       out += '<div class="sechead"><h3>True or false</h3><span class="line"></span></div><div class="qlist">';
@@ -103,7 +112,12 @@
     });
     var why = card.querySelector(".why");
     var tag = correct ? '<span class="tag ok">correct</span>' : '<span class="tag no">not this one</span>';
-    why.innerHTML = tag + " " + (q.why || "");
+    var text = (q.ow && q.ow[picked]) ? q.ow[picked] : (q.why || "");
+    if (!correct && q.ow && q.ow[q.a]) {
+      var label = (q.o && q.o[q.a]) ? q.o[q.a] : "The right option";
+      text += " <b>" + label + " is the answer.</b> " + q.ow[q.a];
+    }
+    why.innerHTML = tag + " " + text;
     why.hidden = false;
   }
 

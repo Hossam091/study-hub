@@ -175,3 +175,9 @@
 .shp svg{display:block;width:100%;height:auto}
 .shp figcaption b{display:block;margin-top:10px;font-size:13px;color:#fff}
 .shp figcaption span{display:block;margin-top:4px;font-size:12px;line-height:1.65;color:#8fa0bd}
+
+/* Quiz questions: case context, diagrams, part headings */
+.qctx{font-size:13px;line-height:1.75;color:#a9b8d4;background:#0b1424;border:1px solid #22304a;border-left:3px solid var(--violet);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.qctx b{color:#fff}
+.qimg{display:block;max-width:100%;height:auto;margin:0 0 12px;border:1px solid #22304a;border-radius:12px;background:#fff;padding:6px}
+@media (max-width:640px){.qctx{font-size:12.5px;padding:11px 12px}}
