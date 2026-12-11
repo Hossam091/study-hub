@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e1c">
+<title>Data Communications · BS208 · Lecture 8: Bandwidth Utilization</title>
+<style>:root{
+  --bg:#080e1c;--panel:#111a2d;--panel2:#17243b;--ink:#f4f7ff;--muted:#9daac3;
+  --cyan:#5ee7f7;--violet:#a78bfa;--pink:#fb7185;--lime:#b9f27c;--blue:#7aa7ff;
+  --line:#283753;--line2:#24324a;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 70% 5%,#1a2d4b 0,transparent 38%),var(--bg);color:var(--ink);
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;color:inherit;border:1px solid var(--line);background:#15223a;border-radius:13px;padding:10px 14px;transition:.2s}
+button:hover{border-color:var(--cyan);transform:translateY(-1px)}
+button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.app{height:100dvh;display:grid;grid-template-columns:264px 1fr;grid-template-rows:68px 1fr 66px;
+  grid-template-areas:"side top" "side main" "side foot"}
+/* top */
+.top{grid-area:top;display:flex;align-items:center;justify-content:space-between;padding:0 26px;border-bottom:1px solid var(--line2);
+  background:#091120cc;backdrop-filter:blur(16px);gap:14px;position:relative;z-index:6}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em;font-size:14px;white-space:nowrap}
+.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;
+  color:#081020;font-weight:900;font-size:13px;box-shadow:0 8px 24px #5ee7f733}
+.brand .sl{color:var(--cyan)}.brand .cc{color:#8090ad;font-size:12px}
+.topmeta{font-size:11px;color:var(--muted);letter-spacing:.14em;font-weight:700}
+.topright{display:flex;align-items:center;gap:8px}
+/* sidebar */
+.sidebar{grid-area:side;border-right:1px solid var(--line2);background:#0a1222;padding:18px 12px 24px;overflow:auto;z-index:7}
+.course-label{font-size:10px;color:#7484a3;letter-spacing:.2em;font-weight:800;padding:6px 10px 12px}
+.secgroup{font-size:9.5px;letter-spacing:.18em;color:#5f7090;font-weight:800;padding:14px 10px 6px}
+.navitem{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:transparent;padding:8px 9px;
+  border-radius:11px;color:#9daac3;font-size:11.5px;margin:1px 0;line-height:1.3;transition:.16s}
+.navitem:hover{background:#111c30;color:#dbe6f8;transform:none}
+.navitem .num{width:24px;height:24px;flex:0 0 24px;display:grid;place-items:center;border-radius:8px;background:#152139;font-size:9.5px;color:#8798b6}
+.navitem.active{background:#182743;color:#fff;box-shadow:inset 0 0 0 1px #2a3d5e}
+.navitem.active .num{background:var(--cyan);color:#061322;font-weight:900}
+.sidebottom{margin-top:20px;padding:13px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(140deg,#131f35,#0d1729)}
+.sidebottom strong{font-size:11.5px}.sidebottom p{font-size:10.5px;line-height:1.6;color:var(--muted);margin:6px 0 8px}
+.pill{display:inline-flex;padding:5px 9px;border:1px solid #304363;border-radius:999px;color:#c4d1e9;font-size:10px;margin:3px 4px 0 0}
+/* main */
+.main{grid-area:main;position:relative;overflow-y:auto;overflow-x:hidden;padding:clamp(14px,2.4vw,34px);display:flex;align-items:flex-start;justify-content:center;scroll-behavior:smooth}
+.ambient{position:absolute;border-radius:50%;filter:blur(80px);opacity:.12;pointer-events:none}
+.ambient.a{width:430px;height:430px;background:var(--violet);right:-110px;top:-140px;animation:float 11s ease-in-out infinite alternate}
+.ambient.b{width:360px;height:360px;background:var(--cyan);left:-120px;bottom:-160px;opacity:.09;animation:float2 14s ease-in-out infinite alternate}
+.slide{width:min(1160px,100%);position:relative;display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(18px,3.4vw,52px);align-items:center;
+  min-height:min(660px,100%);padding-bottom:6px}
+.slide.full{grid-template-columns:1fr}
+.slide.wide{grid-template-columns:1fr;align-items:start}
+.copy{position:relative;z-index:2;min-width:0}
+.eyebrow{font-size:10.5px;letter-spacing:.22em;color:var(--cyan);font-weight:800;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";height:2px;width:26px;background:var(--cyan)}
+h1{font-size:clamp(30px,4.2vw,60px);line-height:1.04;letter-spacing:-.045em;margin:16px 0 18px;font-weight:900}
+h1 .accent{background:linear-gradient(100deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2.slide-h{font-size:clamp(23px,2.6vw,34px);line-height:1.14;letter-spacing:-.02em;margin:12px 0 10px;font-weight:850}
+.subtitle{font-size:clamp(14px,1.35vw,17px);line-height:1.65;color:#c1cce0;max-width:640px}
+ul.points{padding:0;margin:18px 0;list-style:none;display:grid;gap:10px}
+ul.points li{display:flex;gap:11px;align-items:flex-start;color:#dce5f7;line-height:1.55;font-size:clamp(12.5px,1.08vw,15px)}
+ul.points li>span{flex:1;min-width:0}
+ul.points li:before{content:"";flex:0 0 7px;height:7px;margin-top:7px;border-radius:3px;background:var(--cyan);box-shadow:0 0 14px #5ee7f755}
+ul.points li b{color:#fff}
+.note{margin-top:16px;padding:12px 15px;border-left:3px solid var(--violet);background:#141f34;border-radius:0 12px 12px 0;color:#aebdd7;font-size:12px;line-height:1.7}
+.note b{color:var(--violet)}
+.hl{color:var(--cyan);font-weight:700}.hl2{color:var(--violet);font-weight:700}.hl3{color:var(--pink);font-weight:700}
+.visual{aspect-ratio:1.72/1;width:100%;border:1px solid #263955;border-radius:26px;background:linear-gradient(145deg,#14223aee,#0d1628f2);
+  position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:0 30px 90px #0003}
+.visual:before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:30px 30px;
+  mask-image:linear-gradient(to bottom,black,transparent)}
+.visual .vlabel{position:absolute;top:16px;left:20px;font-size:9.5px;letter-spacing:.16em;color:#8192b1;font-weight:800;z-index:2;text-transform:uppercase}
+.visual .vcap{position:absolute;bottom:14px;left:20px;right:20px;color:#8090ad;font-size:10.5px;display:flex;justify-content:space-between;gap:12px;z-index:2}
+.visual svg{width:95%;height:80%;margin-top:8px;position:relative;z-index:1;overflow:visible;display:block}
+/* generic content bits */
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:14px}
+.card{border:1px solid #263955;border-radius:16px;padding:14px 16px;background:linear-gradient(150deg,#14203a,#0f182a);transition:.2s}
+.card:hover{border-color:#3b5a86;transform:translateY(-2px)}
+.card h4{margin:0 0 6px;font-size:12.5px;letter-spacing:.04em;color:#fff}
+.card p{margin:0;font-size:12px;line-height:1.6;color:#a9b8d2}
+.card .tag{font-size:9.5px;letter-spacing:.16em;font-weight:800;color:var(--cyan);text-transform:uppercase}
+table.data{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:12px;border-radius:12px;overflow:hidden}
+table.data th,table.data td{padding:9px 11px;border-bottom:1px solid #24334c;text-align:left}
+table.data th{background:#152340;color:#cfdcf2;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+table.data td{color:#d7e2f5}
+table.data tr:hover td{background:#131f34}
+table.data td.num{font-variant-numeric:tabular-nums;color:var(--cyan)}
+.formula{margin:12px 0;padding:14px 16px;border:1px solid #2b4166;border-radius:14px;background:#0f1a2e;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(14px,1.5vw,19px);color:#eaf2ff;letter-spacing:.01em}
+.formula .op{color:var(--cyan)}
+details.qa{border:1px solid #263955;border-radius:14px;background:#101b2e;margin-top:10px;overflow:hidden}
+details.qa summary{cursor:pointer;padding:12px 15px;font-size:12.5px;line-height:1.6;color:#dbe6f8;list-style:none;display:flex;gap:10px;align-items:flex-start}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary:before{content:"?";flex:0 0 20px;height:20px;border-radius:7px;background:#1d2c47;color:var(--cyan);display:grid;place-items:center;font-size:11px;font-weight:800}
+details.qa[open] summary:before{content:"✓";background:#173a33;color:var(--lime)}
+details.qa .ans{padding:0 15px 14px 45px;font-size:12.5px;line-height:1.7;color:#a9d8b9}
+details.qa .ans b{color:#fff}
+details.qa[open]{border-color:#2f5a52}
+/* controls inside visuals */
+.vbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;padding:10px 14px;border:1px solid #263955;border-radius:14px;background:#0f1a2e}
+.vcontrols{display:flex;align-items:center;gap:12px;flex:1;flex-wrap:wrap}
+.vcontrols label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8fa0bf;font-weight:800}
+.vcontrols input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:110px;height:4px;border-radius:4px;background:#22344f;outline:none}
+.vcontrols input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--cyan);
+  box-shadow:0 0 0 4px #5ee7f725;cursor:pointer}
+.vcontrols input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radius:50%;background:var(--cyan);cursor:pointer}
+.vread{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--cyan);min-width:86px;text-align:right}
+.chip{border:1px solid #2c4166;background:#14203a;border-radius:999px;padding:5px 11px;font-size:10.5px;color:#c2d0e8;font-weight:700}
+.chip.on{background:#0f2f3a;border-color:var(--cyan);color:var(--cyan)}
+.chip:hover{transform:none}
+/* footer */
+.footer{grid-area:foot;border-top:1px solid var(--line2);background:#091120dd;display:flex;align-items:center;gap:16px;padding:0 22px}
+.progress{height:4px;flex:1;background:#1d2a41;border-radius:20px;overflow:hidden}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));width:0;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.footnum{font-size:11.5px;color:var(--muted);min-width:62px;font-variant-numeric:tabular-nums}
+.controls{display:flex;gap:8px}.controls button{padding:9px 13px;font-size:12.5px}
+.primary{background:var(--cyan);border-color:var(--cyan);color:#061322;font-weight:800}
+.primary:hover{background:#7fecfa;border-color:#7fecfa}
+/* modal */
+.modal{position:fixed;inset:0;background:#020713dd;z-index:20;display:none;place-items:center;padding:18px;backdrop-filter:blur(10px)}
+.modal.open{display:grid}
+.modalbox{width:min(760px,100%);max-height:88vh;overflow:auto;border:1px solid var(--line);border-radius:24px;background:#101b30;padding:22px}
+.modalhead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.quizmeta{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.qbar{flex:1;min-width:120px;height:5px;background:#1d2a41;border-radius:6px;overflow:hidden}
+.qbar>div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--lime));width:0;transition:width .35s}
+.quizq{font-size:clamp(17px,2vw,21px);font-weight:800;line-height:1.4;margin:20px 0 16px}
+.answers{display:grid;gap:9px}
+.answers button{text-align:left;padding:12px 14px;font-size:13px;line-height:1.5;background:#15223a}
+.answers button:hover:not(:disabled){background:#1a2b48}
+.answers button.correct{border-color:var(--lime);background:#16342c;color:#dff7e6}
+.answers button.wrong{border-color:var(--pink);background:#3a1f2b;color:#ffdbe2}
+.answers button:disabled{cursor:default;opacity:.92}
+.quizresult{margin-top:14px;color:var(--cyan);font-size:12.5px;line-height:1.7;min-height:20px}
+.quizresult b{color:#fff}
+.qfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
+/* mobile */
+.mobilebar{display:none}
+@media(max-width:900px){
+  .app{grid-template-columns:1fr;grid-template-rows:58px 1fr 62px;grid-template-areas:"top" "main" "foot"}
+  .sidebar{display:none}
+  .sidebar.mobile-open{display:block;position:fixed;z-index:30;top:58px;bottom:62px;left:0;width:min(310px,86vw);box-shadow:24px 0 60px #000a}
+  .top{padding:0 10px;gap:8px}.topmeta{display:none}.brand{font-size:12px;gap:8px}.bname{display:none}.bshort{display:inline;font-size:12px;letter-spacing:.08em;color:#c8d6ec;font-weight:800}
+  .logo{width:30px;height:30px;border-radius:10px;font-size:12px}#fullBtn{display:none}.topright{gap:6px}
+  .topright button{padding:7px 9px;font-size:11px;border-radius:11px}
+  .main{padding:12px}
+  .slide{grid-template-columns:1fr;grid-template-rows:auto auto;gap:12px;align-content:start;min-height:0}
+  .slide.full,.slide.wide{grid-template-rows:auto}
+  h1{font-size:clamp(27px,8.4vw,40px);margin:10px 0 12px}
+  h2.slide-h{font-size:clamp(21px,6.4vw,28px)}
+  .subtitle{font-size:13px}
+  ul.points{margin:12px 0;gap:7px}ul.points li{font-size:12px}
+  .note{font-size:11px;padding:10px 12px;margin-top:10px}
+  .visual{aspect-ratio:1.5/1;border-radius:18px}
+  .visual svg{width:97%;height:82%;margin-top:4px}
+  .vbar{padding:8px 10px;gap:8px;margin-top:8px}
+  .vcontrols{gap:8px}
+  .vread{min-width:64px;font-size:10px}
+  .footer{padding:0 10px;gap:8px}.controls button{padding:8px 10px;font-size:11.5px}.footnum{min-width:50px;font-size:10px}
+  .mobilebar{display:inline-flex;padding:8px 10px;font-size:11px}
+  .topright button{padding:8px 10px;font-size:11px}
+  table.data{font-size:11px}table.data th,table.data td{padding:7px 8px}
+  .cards{grid-template-columns:1fr}
+  .modalbox{padding:16px;border-radius:18px}
+}
+@media(max-height:760px) and (min-width:901px){
+  .slide{min-height:0;gap:26px}h1{font-size:40px}h2.slide-h{font-size:26px}.subtitle{font-size:14px}
+  ul.points{gap:7px}ul.points li{font-size:12.5px}.note{font-size:11px;margin-top:10px}
+}
+@media(min-width:901px){.bshort{display:none}}
+/* motion */
+@keyframes enter{from{opacity:0;transform:translateY(14px) scale(.992)}to{opacity:1;transform:none}}
+@keyframes enterX{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes float{to{transform:translate(-60px,60px) scale(1.15)}}
+@keyframes float2{to{transform:translate(50px,-50px) scale(1.1)}}
+@keyframes flow{to{stroke-dashoffset:-64}}
+@keyframes flowrev{to{stroke-dashoffset:64}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 0 #5ee7f700)}50%{filter:drop-shadow(0 0 9px #5ee7f7aa)}}
+@keyframes sweep{0%{transform:translateX(-60px);opacity:0}12%{opacity:.85}88%{opacity:.85}100%{transform:translateX(560px);opacity:0}}
+@keyframes growbar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes reveal{to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.slide>*{animation:enter .5s cubic-bezier(.2,.8,.2,1) both}
+.figure{min-width:0;width:100%}
+.slide .figure{animation:enterX .55s cubic-bezier(.2,.8,.2,1) .06s both}
+.slide .points li{animation:enter .45s ease both}
+.slide .points li:nth-child(1){animation-delay:.10s}.slide .points li:nth-child(2){animation-delay:.17s}
+.slide .points li:nth-child(3){animation-delay:.24s}.slide .points li:nth-child(4){animation-delay:.31s}
+.slide .points li:nth-child(5){animation-delay:.38s}.slide .points li:nth-child(6){animation-delay:.45s}
+.slide .cards .card{animation:enter .5s ease both}
+.slide .cards .card:nth-child(2){animation-delay:.09s}.slide .cards .card:nth-child(3){animation-delay:.18s}
+.slide .cards .card:nth-child(4){animation-delay:.27s}
+.wave-flow{stroke-dasharray:22 14;animation:flow 1.1s linear infinite}
+.wave-flow.rev{animation:flowrev 1.35s linear infinite}
+.wave-flow.slow{animation-duration:2.2s}
+.dashmove{stroke-dasharray:6 8;animation:flow 1.6s linear infinite}
+.blink{animation:pulse 1.8s ease-in-out infinite}
+.bob{animation:bob 2.4s ease-in-out infinite}
+.glow{animation:glow 2.2s ease-in-out infinite}
+.spin{animation:spin 9s linear infinite;transform-origin:center}
+.reveal{stroke-dasharray:1200;stroke-dashoffset:1200;animation:reveal 1.4s ease forwards}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+}
+
+@keyframes sweep{0%{transform:translateX(0)}100%{transform:translateX(var(--sw,760px))}}
+.sweep{animation:sweep 3.6s linear infinite}
+@keyframes flowline{to{stroke-dashoffset:-72}}
+.flowline{stroke-dasharray:9 13;animation:flowline 1.5s linear infinite}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pop{animation:pop .55s cubic-bezier(.2,.7,.3,1) both}
+@keyframes drawline{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+.draw{stroke-dasharray:1400;animation:drawline 2.2s ease-out both}
+@keyframes pulse2{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+.pulse2{animation:pulse2 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes rise{0%{transform:translateY(0)}100%{transform:translateY(-58px)}}
+.rise{animation:rise 3.4s ease-in-out infinite}
+@keyframes barflow{to{transform:translateX(40px)}}
+.barflow{animation:barflow 1.2s linear infinite}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="logo">DC</div><div class="bname">DATA COMMUNICATIONS <span class="sl">/</span> <span class="cc">BS208</span></div><span class="bshort">BS208 · L8</span></div>
+    <div class="topmeta">LECTURE 08 · BANDWIDTH UTILIZATION</div>
+    <div class="topright">
+      <button class="mobilebar" id="outlineBtn">☰ Slides</button>
+      <button id="quizBtn">✦ Quick quiz</button>
+      <button id="fullBtn" title="Fullscreen">⛶</button>
+    </div>
+  </header>
+  <aside class="sidebar">
+    <div class="course-label">LECTURE CONTENTS</div>
+    <div id="nav"></div>
+    <div class="sidebottom"><strong>✦ Study mode</strong>
+      <p>Move through the concepts, play with the diagrams, then test yourself.</p>
+      <div class="pill" id="pillCount">concepts</div><div class="pill">Animated figures</div><div class="pill">Quick quiz</div>
+    </div>
+  </aside>
+  <main class="main"><div class="ambient a"></div><div class="ambient b"></div><div class="slide" id="slide"></div></main>
+  <footer class="footer">
+    <div class="footnum" id="counter">01 / 24</div>
+    <div class="progress"><div id="progressFill"></div></div>
+    <div class="controls"><button id="prev">← <span>Prev</span></button><button id="next" class="primary"><span>Next</span> →</button></div>
+  </footer>
+</div>
+<div class="modal" id="quizModal"><div class="modalbox">
+  <div class="modalhead"><div><div class="eyebrow">KNOWLEDGE CHECK</div><h2 style="margin:8px 0 0;font-size:22px">Quick quiz</h2></div><button id="closeQuiz">✕</button></div>
+  <div id="quizContent"></div>
+</div></div>
+<script>const DATA=[{"id":"hero","section":"START HERE","nav":"Lecture 8 overview","layout":"split","kicker":"DATA COMMUNICATIONS · BS208 · LECTURE 08","title":"Bandwidth <span class=\"accent\">Utilization</span>","lead":"A link usually carries more bandwidth than one device needs. Two ways to use the rest: share it efficiently with multiplexing, or spread one signal over it for privacy.","points":["<b>Multiplexing</b> — FDM, WDM, TDM","<b>Efficiency</b> — many signals, one link","<b>Spread spectrum</b> — FHSS and DSSS","<b>Privacy and anti-jamming</b> — redundancy on purpose"],"note":"<b>About the numbering:</b> the lecturer's deck prints \"Lecture 7\" on its cover, while the LMS publishes this file as Lecture 8 of BS208. The content follows the file the LMS labels Lecture 8.","visual":"hero8","vlabel":"many signals, one link","vcap":["Every figure here is drawn in code, not a screenshot.",""]},{"id":"roadmap","section":"START HERE","nav":"Topics to be covered","layout":"wide","kicker":"ROADMAP","title":"What this lecture covers","lead":"Four blocks, in the order the slides take them.","visual":"roadmap8","vlabel":"lecture map","vcap":["Multiplexing → FDM and WDM → TDM → spread spectrum.",""]},{"id":"why","section":"BANDWIDTH UTILIZATION","nav":"Two goals, two tools","layout":"split","kicker":"BANDWIDTH UTILIZATION","title":"Efficiency, and privacy","lead":"In real life we have links with limited bandwidth. Bandwidth utilization is the wise use of the available bandwidth to reach a specific goal — and there are two different goals.","cards":[["Efficiency","Achieved by multiplexing: several signals share one link.","goal 1"],["Privacy and anti-jamming","Achieved by spreading: one signal occupies a wide band.","goal 2"]],"points":["The slides start with a road analogy: wide road into narrow roads through a gate is multiplexing; spreading is for privacy and to avoid risks.","Both are ways of using the same bandwidth differently, not ways of creating more of it."],"visual":"hero8","vlabel":"share or spread","vcap":["Share the link, or spread one signal across it.",""]},{"id":"road","section":"BANDWIDTH UTILIZATION","nav":"The road analogy","layout":"split","kicker":"BANDWIDTH UTILIZATION","title":"Two goals, drawn as roads","lead":"The lecture opens with roads. A wide road that splits into narrow roads through a gate is multiplexing; one signal sprayed across a whole band is spreading.","points":["<b>Efficiency</b> — one wide road, many narrow roads, one gate between them.","<b>Privacy and safety</b> — one signal occupies the whole band, so a listener without the code hears noise.","Neither trick creates bandwidth; both change how the same bandwidth is used."],"visual":"road8","vlabel":"wide road, narrow roads, gate","vcap":["Multiplexing on top, spreading underneath.",""]},{"id":"mux","section":"MULTIPLEXING","nav":"What multiplexing is","layout":"wide","kicker":"MULTIPLEXING","title":"One link, many signals","lead":"Whenever the bandwidth of a medium linking two devices is greater than the bandwidth the devices need, the link can be shared. Multiplexing is the set of techniques that allows the simultaneous transmission of multiple signals across a single data link.","points":["<b>Analog</b> multiplexing: FDM (frequency) and WDM (wavelength, for optical signals).","<b>Digital</b> multiplexing: TDM (time).","As data and telecommunications use increases, so does the traffic that has to share the same links."]},{"id":"fdm","section":"MULTIPLEXING","nav":"FDM and its bandwidth","layout":"split","kicker":"FDM","title":"Frequency Division Multiplexing","lead":"FDM is an analog technique that combines analog signals. Each signal is moved to its own band, and the bands are stacked side by side with guard bands between them.","formula":"B(link) = n × B + (n − 1) × b &nbsp;&nbsp;·&nbsp;&nbsp; n channels of bandwidth B, guard band b","points":["Each channel is modulated onto its own carrier first.","Guard bands stop neighbouring channels from interfering.","FDM needs the whole link all the time, and gives each channel a slice of frequency."],"visual":"fdm8","vlabel":"five channels and four guards","vcap":["Stack the bands, leave gaps, and the link is full.",""]},{"id":"fdmex","section":"MULTIPLEXING","nav":"Worked FDM examples","layout":"wide","kicker":"FDM · EXAMPLES","title":"Two questions from the slides","lead":"Answer first, then open the solution.","qa":[["Five channels, each with a 100 kHz bandwidth, are multiplexed with a guard band of 10 kHz between channels. What is the minimum bandwidth of the link?","B = n·B + (n−1)·b = 5 × 100 kHz + 4 × 10 kHz = <b>540 kHz</b>."],["Four digital channels, each transmitting 1 Mbps, use a 16-QAM modulator each. What is the minimum bandwidth at the output line?","16-QAM carries log₂ 16 = 4 bits per symbol, so each channel needs S = 1 Mbps / 4 = 250 kbaud. With B = S (ideal case) each channel takes 250 kHz, and the four together need <b>1 MHz</b>."]]},{"id":"fdm2","section":"MULTIPLEXING","nav":"The FDM process and hierarchy","layout":"wide","kicker":"FDM","title":"From a channel to a jumbo group","lead":"The FDM process is a multiplexer at the sender and a demultiplexer at the receiver. In practice it is layered: channels are grouped, groups are combined into supergroups, and so on.","points":["<b>Multiplexing</b> — each input signal is shifted to its own frequency slot and the slots are summed.","<b>De-multiplexing</b> — the reverse: filter each band and shift it back down.","<b>Nested FDM</b> — the analog hierarchy: group, supergroup, master group, jumbo group.","The lecture also shows how the FCC allocates the AM and FM broadcast bands."]},{"id":"bands","section":"MULTIPLEXING","nav":"Channel spacing in AM and FM","layout":"split","kicker":"FDM IN THE REAL WORLD","title":"Slot width, and the gap inside it","lead":"Two broadcast examples from the lecture. A band is cut into slots of a fixed width, and each station is given one slot. The slot width is the spacing between channels, not the guard band.","points":["<b>AM</b> — the lecture uses 530 kHz to 1700 kHz with a 10 kHz slot: 117 slots.","<b>FM</b> — 88 MHz to 108 MHz with a 200 kHz slot: 100 slots.","<b>Spacing ≠ guard band.</b> The slot is the room a station may use; the part of the slot its signal does not fill is the guard band that keeps neighbours apart."],"note":"<b>About these numbers:</b> 530–1700 kHz and 88–108 MHz with 10 kHz and 200 kHz slots are the lecture's simplified examples, kept so the arithmetic is easy to follow. Real broadcast allocations differ between countries and have changed over time.","visual":"bands8","vlabel":"two broadcast bands","vcap":["The marker is one station slot; the ticks are the slot edges.",""]},{"id":"wdm","section":"MULTIPLEXING","nav":"WDM","layout":"split","kicker":"WDM","title":"Wavelength Division Multiplexing","lead":"WDM is an analog multiplexing technique that combines optical signals: several wavelengths of light travel in one fibre, and prisms split them apart at the far end.","points":["A prism bends a beam by an angle that depends on its frequency, which is how the wavelengths are separated.","The technology is complex, but the idea is simple: different colours, one fibre.","WDM is the optical cousin of FDM."],"visual":"prism8","vlabel":"prisms in and out","vcap":["One fibre carries several wavelengths at once.",""]},{"id":"tdm","section":"MULTIPLEXING","nav":"TDM","layout":"split","kicker":"TDM","title":"Time Division Multiplexing","lead":"TDM is a digital technique for combining several low-rate channels into one high-rate one. Each channel gets a time slot, and the slots repeat in frames.","formula":"link rate = n × channel rate &nbsp;&nbsp;·&nbsp;&nbsp; slot duration = 1 / link rate &nbsp;&nbsp;·&nbsp;&nbsp; frame duration = 1 / channel rate","points":["In synchronous TDM the data rate of the link is n times faster, and the unit duration n times shorter.","The receiver knows which slot belongs to which channel from its position in the frame.","No guard band is needed — the channels are separated in time, not in frequency."],"visual":"tdm8","vlabel":"four channels, one frame","vcap":["Every channel puts one unit into every frame.",""]},{"id":"tdmex","section":"MULTIPLEXING","nav":"Worked TDM examples","layout":"wide","kicker":"TDM · EXAMPLES","title":"Two questions from the slides","lead":"Answer first, then open the solution.","qa":[["Four 1 kbps connections are multiplexed together, with a 1-bit unit. Find the bit duration before multiplexing, the link rate, the time slot duration and the frame duration.","Bit duration before = 1/1000 = <b>1 ms</b>. Link rate = 4 × 1 kbps = <b>4 kbps</b>. Slot duration = 1/4000 = <b>250 µs</b>. Frame duration = 4 × 250 µs = <b>1 ms</b>, the same as one input bit."],["Ten lines, each 56.6 kbps, are combined with synchronous TDM. What is the minimum bit rate of the link?","The link must carry all ten channels: 10 × 56.6 kbps = <b>566 kbps</b>."]]},{"id":"ss","section":"SPREAD SPECTRUM","nav":"What spreading buys","layout":"wide","kicker":"SPREAD SPECTRUM","title":"Widen the signal on purpose","lead":"In spread spectrum we combine signals from different sources to fit into a larger bandwidth, but the goals are to prevent eavesdropping and jamming. To do that, spread spectrum techniques add redundancy.","points":["<b>FHSS</b> — frequency hopping: the carrier jumps between frequencies in a pattern both ends know.","<b>DSSS</b> — direct sequence: each data bit is multiplied by a fast code.","The spreading factor, or processing gain, is how much wider the spread signal is than the original."]},{"id":"fhss","section":"SPREAD SPECTRUM","nav":"FHSS","layout":"split","kicker":"FHSS","title":"Frequency Hopping Spread Spectrum","lead":"The signal hops from carrier to carrier. Both ends share a frequency table and a pattern of k-bit selections, so an eavesdropper who does not have the table hears noise.","formula":"L = B(ss) / B(s) &nbsp;&nbsp;·&nbsp;&nbsp; L = number of hops (orthogonal carriers)","points":["Each hop period uses one frequency from the table, in the order the pattern selects.","Narrowband interference only damages the hops that land on it.","The lecture example: 16 orthogonal carriers and a 10 kHz signal → spread bandwidth 160 kHz."],"visual":"fhss8","vlabel":"the hopping pattern","vcap":["Hop, hop, hop: the carrier never stays put.",""]},{"id":"dsss","section":"SPREAD SPECTRUM","nav":"DSSS","layout":"split","kicker":"DSSS","title":"Direct Sequence Spread Spectrum","lead":"In DSSS a PN sequence is combined with the data stream (by XOR or AND) before it is mixed with RF and transmitted. One data bit becomes many chips.","formula":"L = T(s) / T(ss) = B(ss) / B(s) &nbsp;&nbsp;·&nbsp;&nbsp; L = number of chips per bit","points":["The receiver multiplies by the same PN sequence and recovers the original bits.","The lecture example: data 10 with code 0011, combined by XOR.","A 1 ms data bit with 125 µs chips gives L = 8; a 200 kHz spread bandwidth then means a 25 kHz original signal."],"visual":"dsss8","vlabel":"data XOR code = chips","vcap":["Each bit is replaced by the whole code, inverted when the bit is 1.",""]},{"id":"dssswave","section":"SPREAD SPECTRUM","nav":"DSSS drawn as a waveform","layout":"split","kicker":"DSSS · EXERCISE","title":"Data 10, code 0011, drawn","lead":"The slide asks for the chip stream and for both signals drawn with polar NRZ-L. XOR first, then encode the levels.","points":["Data <b>1</b> XOR 0011 = <b>1100</b>; data <b>0</b> XOR 0011 = <b>0011</b>.","Polar NRZ-L: 0 is the positive level, 1 is the negative level.","The code is four chips long, so L = 4: two bit times become eight chip times, and the spread signal needs four times the bandwidth of the data."],"visual":"dsss2","vlabel":"data and chips, polar NRZ-L","vcap":["Top: the two data bits. Bottom: the eight chips they become.",""]},{"id":"ssex","section":"SPREAD SPECTRUM","nav":"Worked spread spectrum examples","layout":"wide","kicker":"SPREAD SPECTRUM · EXAMPLES","title":"Three questions from the slides","lead":"Answer first, then open the solution.","qa":[["A wireless system uses FHSS with 16 orthogonal carrier frequencies and an original signal bandwidth of 10 kHz. What is the bandwidth of the spread signal?","L = 16, so B(ss) = L × B(s) = 16 × 10 kHz = <b>160 kHz</b>."],["A DSSS system has a data bit duration of 1 ms, a chip duration of 125 µs and a spread bandwidth of 200 kHz. Find the spreading factor and the original bandwidth.","L = T(s) / T(ss) = 1 ms / 125 µs = <b>8</b>, so B(s) = B(ss) / L = 200 kHz / 8 = <b>25 kHz</b>."],["Data 10 with spread code 0011, combined by XOR: what is the chip stream?","1 XOR 0011 = 1100 and 0 XOR 0011 = 0011, so the chips are <b>1100 0011</b>."]]},{"id":"refs","section":"WRAP UP","nav":"References","layout":"wide","kicker":"WRAP UP","title":"References","lead":"Data Communications and Networking, Behrouz Forouzan, University of California, 4th edition, chapter 6 — plus the course internet material.","points":["Every figure on this site is redrawn in code from the lecture's own diagrams: no slide images are used.","Quiz questions are drawn from the lecture content only."],"visual":"thanks8","vlabel":"end of lecture 8","vcap":["Bandwidth Utilization","BS208 · Luxor Faculty of Computers and Information"]}];</script>
+<script>/* Shared SVG helpers */
+const V=(()=>{
+  const scale=(s)=>s.replace(/font-size="([\d.]+)"/g,(m,v)=>`font-size="${(v*1.9).toFixed(1)}"`)
+                        .replace(/stroke-width="([\d.]+)"/g,(m,v)=>`stroke-width="${(v*1.4).toFixed(1)}"`);
+  const box=(inner,vb="0 0 900 460")=>`<svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet" role="img">${scale(inner)}</svg>`;
+  const sq=(bits,x,y,w,h)=>{const n=bits.length,bw=w/n;let d=`M${x} ${y+(bits[0]==='1'?-h/2:h/2)}`;
+    for(let i=0;i<n;i++){const yy=y+(bits[i]==='1'?-h/2:h/2),xb=x+(i+1)*bw;
+      d+= i===0?` H${xb}`:` V${yy} H${xb}`;}return d;};
+  const sine=(x,y,w,amp,cyc,phase=0,steps=160)=>{let d='';
+    for(let i=0;i<=steps;i++){const t=i/steps,X=x+t*w,Y=y-amp*Math.sin(2*Math.PI*(cyc*t+phase));
+      d+=(i?' L':'M')+X.toFixed(1)+' '+Y.toFixed(1);}return d;};
+  const harm=(x,y,w,amp,n,phase=0,steps=320,cyc=1)=>{let d='';
+    for(let i=0;i<=steps;i++){const t=i/steps;let v=0;
+      for(let k=1;k<=n;k+=2){v+=Math.sin(2*Math.PI*(k*cyc*t+phase))/k;}
+      const X=x+t*w,Y=y-amp*v;d+=(i?' L':'M')+X.toFixed(1)+' '+Y.toFixed(1);}return d;};
+  const axis=(x0,y0,x1,label,dir=1)=>`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" stroke="#3a4d6d" stroke-width="1.4"/>
+    <path d="M${x1} ${y0} l${-7*dir} -4 v8 z" fill="#3a4d6d"/>${label?`<text x="${x1}" y="${y0+18}" font-size="11" fill="#7f90ad" text-anchor="middle">${label}</text>`:''}`;
+  const txt=(x,y,s,o='')=>`<text x="${x}" y="${y}" font-size="11.5" fill="#93a4c2" ${o}>${s}</text>`;
+  const box2=(x,y,w,h,label,sub,color='#2c4166')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#16243c" stroke="${color}" stroke-width="1.4"/>
+    <text x="${x+w/2}" y="${y+h/2+(sub?-4:4)}" font-size="12" font-weight="700" fill="#dbe6f8" text-anchor="middle">${label}</text>
+    ${sub?`<text x="${x+w/2}" y="${y+h/2+12}" font-size="9.5" fill="#8296b5" text-anchor="middle">${sub}</text>`:''}`;
+  const chip=(x,y,w,h,label,color='#5ee7f7')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}" fill="none" stroke="${color}" stroke-width="1.2" opacity=".85"/>
+    <text x="${x+w/2}" y="${y+h/2+4}" font-size="10.5" font-weight="700" fill="${color}" text-anchor="middle">${label}</text>`;
+  return {box,sq,sine,harm,axis,txt,box2,chip};
+})();
+
+
+/* ---- waveform engine (line coding) ---- */
+const LC=(()=>{
+  const segs=(bits,scheme)=>{
+    const out=[];let E=1,ami=-1,pt=-1,mi=0;const seq=[1,0,-1,0];
+    for(let i=0;i<bits.length;i++){
+      const b=bits[i];
+      if(scheme==='unipolar'){const y=b==='1'?1:0;out.push([i,y,i+1,y]);}
+      else if(scheme==='nrzl'){const y=b==='0'?1:-1;out.push([i,y,i+1,y]);}
+      else if(scheme==='nrzi'){if(b==='1')E=-E;out.push([i,E,i+1,E]);}
+      else if(scheme==='rz'){const y=b==='1'?1:-1;out.push([i,y,i+.5,y]);out.push([i+.5,0,i+1,0]);}
+      else if(scheme==='manchester'){const y=b==='0'?1:-1;out.push([i,y,i+.5,-y]);out.push([i+.5,-y,i+1,-y]);}
+      else if(scheme==='diffmanchester'){const s=b==='0'?-E:E;out.push([i,s,i+.5,-s]);out.push([i+.5,-s,i+1,-s]);E=-s;}
+      else if(scheme==='ami'){let y=0;if(b==='1'){ami=-ami;y=ami;}out.push([i,y,i+1,y]);}
+      else if(scheme==='pseudoternary'){let y=0;if(b==='0'){pt=-pt;y=pt;}out.push([i,y,i+1,y]);}
+      else if(scheme==='mlt3'){if(b==='1'){mi=(mi+1)%4;}const y=seq[mi];out.push([i,y,i+1,y]);}
+      else if(scheme==='ook'){const y=b==='1'?1:0;out.push([i,y,i+1,y]);}
+      else out.push([i,0,i+1,0]);
+    }
+    return out;
+  };
+  const path=(bits,scheme,x,y,w,amp)=>{
+    const n=bits.length||1,ss=segs(bits,scheme);
+    const X=t=>x+t/n*w,Y=v=>y-v*amp;
+    let d=`M${X(0).toFixed(1)} ${Y(ss[0][1]).toFixed(1)}`;
+    for(const [t0,y0,t1] of ss) d+=` L${X(t0).toFixed(1)} ${Y(y0).toFixed(1)} L${X(t1).toFixed(1)} ${Y(y0).toFixed(1)}`;
+    return d;
+  };
+  return {segs,path};
+})();
+
+const GRID=(bits,x,y,w,h,opt={})=>{
+  const n=bits.length||1,bw=w/n;let g='';
+  for(let i=0;i<=n;i++) g+=`<line x1="${(x+i*bw).toFixed(1)}" y1="${y-h-14}" x2="${(x+i*bw).toFixed(1)}" y2="${y+h+14}" stroke="#22314b" stroke-width="1"/>`;
+  for(let i=0;i<n;i++) g+=V.txt((x+i*bw+bw/2).toFixed(1),y+h+34,bits[i],'text-anchor="middle" font-weight="700" fill="#a9bcdd"');
+  return g;
+};
+
+/* animated waveform block, editable through INIT.coder */
+function CODER_SVG(bits,scheme,x=64,y=206,w=772,amp=62,label){
+  const d=LC.path(bits,scheme,x,y,w,amp);
+  const inner=`<g data-scheme="${scheme}" data-bits="${bits}">
+    ${GRID(bits,x,y,w,amp)}
+    <line x1="${x}" y1="${y}" x2="${x+w}" y2="${y}" stroke="#3a4d6d" stroke-width="1.3" stroke-dasharray="5 6"/>
+    <line x1="${x}" y1="${y-amp}" x2="${x+w}" y2="${y-amp}" stroke="#26364f" stroke-width="1" stroke-dasharray="3 7"/>
+    <line x1="${x}" y1="${y+amp}" x2="${x+w}" y2="${y+amp}" stroke="#26364f" stroke-width="1" stroke-dasharray="3 7"/>
+    <text x="${x-14}" y="${y-amp+6}" font-size="10.5" fill="#6d7f9c" text-anchor="end">+V</text>
+    <text x="${x-14}" y="${y+amp+6}" font-size="10.5" fill="#6d7f9c" text-anchor="end">-V</text>
+    <path id="waveP" class="draw" d="${d}" fill="none" stroke="#5ee7f7" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle id="waveDot" r="5.5" fill="#fff" opacity=".95"><animateMotion dur="4.4s" repeatCount="indefinite" path="${d}"/></circle>
+    ${label?`<text x="${x+w/2}" y="46" font-size="11.5" fill="#8296b5" text-anchor="middle">${label}</text>`:''}
+  </g>`;
+  return V.box(inner,'0 0 900 400');
+}
+
+/* generic helpers reused by every lecture */
+const H={
+  arrow:(x0,y0,x1,y1,c='#5ee7f7',w=1.6)=>`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${c}" stroke-width="${w}" marker-end="url(#ah)"/>`,
+  defs:()=>`<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#5ee7f7"/></marker></defs>`,
+  badge:(x,y,t,c='#5ee7f7')=>V.chip(x,y,Math.max(70,t.length*8+22),26,t,c),
+  stage:(x,y,w,h,t,s,c='#2c4166')=>V.box2(x,y,w,h,t,s,c),
+  flow:(x,y,w,items,gap=26)=>{
+    const bw=(w-gap*(items.length-1))/items.length;let o='';
+    items.forEach((it,i)=>{const bx=x+i*(bw+gap);o+=V.box2(bx,y,bw,74,it[0],it[1]);if(i<items.length-1)o+=H.arrow(bx+bw+3,y+37,bx+bw+gap-4,y+37);});
+    return o;
+  },
+};
+const VIS={};
+const TL=(x,y,arr,o='')=>arr.map((t,i)=>V.txt(x,y+i*24,t,o)).join('');
+
+VIS.hero8=()=>{
+  let inner=H.defs();
+  const cols=['#5ee7f7','#a78bfa','#b9f27c'];
+  for(let i=0;i<3;i++){
+    const y=140+i*60;
+    inner+=`<path d="M70 ${y} C 260 ${y}, 300 230, 450 230" fill="none" stroke="${cols[i]}" stroke-width="2.2" class="flowline"/>`;
+    inner+=V.txt(70,y-14,['voice','data','video'][i],'font-size="10.5" fill="'+cols[i]+'"');
+  }
+  inner+=`<line x1="450" y1="230" x2="820" y2="230" stroke="#e6eeff" stroke-width="3"/>`;
+  inner+=V.txt(635,214,'one wide link','font-size="11" fill="#9fb3d4" text-anchor="middle"');
+  for(let i=0;i<3;i++){
+    const y=140+i*60;
+    inner+=`<path d="M820 230 C 900 230, 900 ${y}, 830 ${y}" fill="none" stroke="${cols[i]}" stroke-width="2.2" class="flowline"/>`;
+  }
+  inner+=`<text x="450" y="80" font-size="13" font-weight="800" fill="#b9f27c" text-anchor="middle">MULTIPLEXING · SPREAD SPECTRUM</text>`;
+  inner+=V.txt(450,400,'many signals, one medium','text-anchor="middle"');
+  return {svg:V.box(inner)};
+};
+
+VIS.roadmap8=()=>{
+  const items=[['01','Multiplexing','share one link'],['02','FDM + WDM','frequency and light'],['03','TDM','time slots'],['04','Spread spectrum','FHSS and DSSS']];
+  let inner=`<g class="dashmove" opacity=".55"><line x1="90" y1="230" x2="810" y2="230" stroke="#3d5a86" stroke-width="1.4"/></g>`;
+  items.forEach((it,i)=>{
+    const x=40+i*212,y=150;
+    inner+=`<g class="pop" style="animation-delay:${i*0.12}s"><rect x="${x}" y="${y}" width="188" height="150" rx="14" fill="#152238" stroke="#2b3f61"/>
+    <text x="${x+18}" y="${y+40}" font-size="20" font-weight="900" fill="#5ee7f7">${it[0]}</text>
+    <text x="${x+18}" y="${y+78}" font-size="13" font-weight="700" fill="#e6eeff">${it[1]}</text>
+    <text x="${x+18}" y="${y+104}" font-size="10.5" fill="#8296b5">${it[2]}</text>
+    <circle cx="${x+160}" cy="${y+36}" r="5" fill="#5ee7f7" opacity=".8" class="glow"/></g>`;
+  });
+  return {svg:V.box(inner)};
+};
+
+/* FDM: channels stacked with guard bands, channel count adjustable */
+function FDM8(n){
+  const g=26, B=Math.min(120, Math.floor((790-(n-1)*g)/n));
+  const cols=['#5ee7f7','#a78bfa','#b9f27c','#fb7185','#7aa7ff','#f0abfc','#67e8f9','#facc15'];
+  let inner='';
+  inner+=V.txt(50,62,'each signal gets its own slice of frequency','font-size="10.5" fill="#9fb3d4"');
+  for(let i=0;i<n;i++){
+    const x=55+i*(B+g);
+    inner+=`<g class="pop" style="animation-delay:${i*0.07}s"><rect x="${x}" y="126" width="${B}" height="130" rx="9" fill="#101c30" stroke="${cols[i%8]}" stroke-width="1.4"/>
+    <text x="${x+B/2}" y="198" font-size="${B>95?11:9}" font-weight="700" fill="${cols[i%8]}" text-anchor="middle">ch ${i+1}</text></g>`;
+    if(i<n-1) inner+=`<text x="${x+B+g/2}" y="284" font-size="9" fill="#6d7f9c" text-anchor="middle">b</text>`;
+  }
+  const x0=55, x1=55+n*(B+g)-g;
+  inner+=`<line x1="${x0}" y1="296" x2="${x1+16}" y2="296" stroke="#3a4d6d" stroke-width="1.3"/>`;
+  inner+=`<path d="M${x1+22} 296 l-8 -4 v8 z" fill="#3a4d6d"/>`;
+  inner+=V.txt(x1+30,300,'f','font-size="10" fill="#7f90ad"');
+  inner+=V.txt(x0,320,'a guard band sits between every two channels','font-size="9.5" fill="#8296b5"');
+  const link=n*100+(n-1)*10;
+  inner+=`<rect x="55" y="336" width="700" height="66" rx="10" fill="#0f2018" stroke="#2f6b4a"/>`;
+  inner+=V.txt(72,364,'B(link) = n·B + (n − 1)·b','font-size="12" font-weight="700" fill="#b9f27c"');
+  inner+=V.txt(72,390,`= ${n} × 100 kHz + ${n-1} × 10 kHz = ${link} kHz`,'font-size="11" fill="#8fe0b0"');
+  return {svg:V.box(inner)};
+}
+VIS.fdm8=()=>FDM8(5);
+
+/* TDM frames, channel rate adjustable */
+function TDM8(rate){
+  const ch=4, cols=['#5ee7f7','#a78bfa','#b9f27c','#fb7185'];
+  let inner='';
+  inner+=V.txt(50,58,'each channel gets a time slot in every frame','font-size="10.5" fill="#9fb3d4"');
+  const slotW=175, gap=8, x0=55;
+  for(let f=0;f<3;f++){
+    const y=86+f*86;
+    for(let c=0;c<ch;c++){
+      const x=x0+c*(slotW+gap);
+      inner+=`<g class="pop" style="animation-delay:${(f*4+c)*0.05}s"><rect x="${x}" y="${y}" width="${slotW}" height="54" rx="8" fill="#101c30" stroke="${cols[c]}" stroke-width="1.3"/>
+      <text x="${x+slotW/2}" y="${y+32}" font-size="10.5" fill="${cols[c]}" text-anchor="middle">slot ${c+1}</text></g>`;
+    }
+    inner+=V.txt(x0,y+74,'frame '+(f+1),'font-size="9.5" fill="#6d7f9c"');
+  }
+  inner+=`<rect x="${x0}" y="80" width="26" height="256" rx="6" fill="#5ee7f7" opacity=".13"><animate attributeName="x" values="${x0};${x0+ch*(slotW+gap)-gap-26};${x0}" dur="6s" repeatCount="indefinite"/></rect>`;
+  inner+=TL(50,368,['link rate = n × channel rate','slot = 1 / link rate   ·   frame = 1 / channel rate',`4 × ${rate} kbps = ${4*rate} kbps   ·   slot ${(1000/(4*rate)).toFixed(3)} ms   ·   frame ${(1000/rate).toFixed(3)} ms`],'font-size="10" fill="#8296b5"');
+  return {svg:V.box(inner)};
+}
+VIS.tdm8=()=>TDM8(1);
+
+/* FHSS hopping pattern */
+function FHSS8(){
+  const freqs=[400,470,540,610,680,750,820];
+  const hops=[2,0,4,1,6,3,5,0,2,6];
+  let inner='';
+  inner+=V.txt(50,58,'the carrier hops between frequencies on a table both ends share','font-size="10.5" fill="#9fb3d4"');
+  inner+=`<rect x="112" y="80" width="716" height="238" rx="12" fill="#101c30" stroke="#28405f"/>`;
+  inner+=V.txt(824,72,'MHz','text-anchor="end" font-size="8" fill="#6d7f9c"');
+  freqs.forEach((f,i)=>{
+    const y=300-i*32;
+    inner+=`<line x1="122" y1="${y}" x2="818" y2="${y}" stroke="#22314b" stroke-width="1"/>`;
+    inner+=V.txt(106,y+4,f,'text-anchor="end" font-size="9" fill="#6d7f9c"');
+  });
+  let d='';
+  hops.forEach((h,i)=>{const x=152+i*70, y=300-h*32; d+=(i?' L':'M')+x+' '+y;});
+  inner+=`<path d="${d}" fill="none" stroke="#3d5a86" stroke-width="1.2" stroke-dasharray="4 5"/>`;
+  hops.forEach((h,i)=>{const x=152+i*70,y=300-h*32;
+    inner+=`<rect x="${x-25}" y="${y-12}" width="50" height="24" rx="6" fill="#1a2b47" stroke="#5ee7f7" stroke-width="1.2" class="pulse2" style="animation-delay:${i*0.16}s"/>`;});
+  inner+=`<circle r="5" fill="#b9f27c"><animateMotion dur="9s" repeatCount="indefinite" path="${d}"/></circle>`;
+  inner+=V.txt(112,340,'one hop period per step, straight from the table','font-size="9.5" fill="#8296b5"');
+  inner+=TL(112,368,['processing gain L = B(ss) / B(s)','16 carriers × 10 kHz → B(ss) = 160 kHz'],'font-size="11" fill="#b9f27c"');
+  return {svg:V.box(inner,'0 0 900 420')};
+}
+VIS.fhss8=()=>FHSS8();
+
+/* DSSS chipping */
+VIS.dsss8=()=>{
+  const data='1011', chip='0011';
+  let inner='';
+  inner+=V.txt(50,70,'data','font-size="10.5" fill="#9fb3d4"');
+  let x=50;
+  data.split('').forEach(b=>{inner+=`<rect x="${x}" y="80" width="150" height="40" rx="8" fill="#152238" stroke="#5ee7f7"/><text x="${x+75}" y="106" font-size="12" fill="#5ee7f7" text-anchor="middle">${b}</text>`;x+=160;});
+  inner+=V.txt(50,160,'PN code','font-size="10.5" fill="#9fb3d4"');
+  x=50;
+  data.split('').forEach(()=>{chip.split('').forEach(c=>{inner+=`<rect x="${x}" y="170" width="34" height="40" rx="6" fill="#101c30" stroke="#a78bfa"/><text x="${x+17}" y="196" font-size="10" fill="#a78bfa" text-anchor="middle">${c}</text>`;x+=38;});x+=8;});
+  inner+=V.txt(50,250,'XOR result (chips)','font-size="10.5" fill="#9fb3d4"');
+  x=50;
+  data.split('').forEach(b=>{chip.split('').forEach(c=>{const v=(b===c)?'0':'1';inner+=`<rect x="${x}" y="260" width="34" height="40" rx="6" fill="#0f2018" stroke="#b9f27c"/><text x="${x+17}" y="286" font-size="10" fill="#b9f27c" text-anchor="middle">${v}</text>`;x+=38;});x+=8;});
+  inner+=TL(50,340,['L = T(s) / T(ss) = B(ss) / B(s)','one data bit becomes L chips: the signal is spread,','so it is hard to jam and hard to eavesdrop on'],'font-size="11" fill="#8296b5"');
+  return {svg:V.box(inner)};
+};
+
+/* the road analogy: wide road -> gate -> narrow roads, and spreading */
+VIS.road8=()=>{
+  let inner=H.defs();
+  const cols=['#5ee7f7','#a78bfa','#b9f27c'];
+  inner+=V.txt(58,44,'FOR EFFICIENCY · MULTIPLEXING','font-size="10" font-weight="800" fill="#b9f27c"');
+  inner+=`<rect x="58" y="64" width="228" height="120" rx="10" fill="#101c30" stroke="#28405f"/>`;
+  [0,1,2].forEach(i=>{
+    const y=84+i*40;
+    inner+=`<line x1="66" y1="${y+30}" x2="278" y2="${y+30}" stroke="#22314b" stroke-width="1" stroke-dasharray="6 6"/>`;
+    inner+=`<rect x="74" y="${y+8}" width="30" height="14" rx="3" fill="#1a2b47" stroke="${cols[i]}" stroke-width="1"><animate attributeName="x" values="74;236;74" dur="${5+i}s" repeatCount="indefinite"/></rect>`;
+  });
+  inner+=V.txt(172,206,'one wide road','text-anchor="middle" font-size="9" fill="#6d7f9c"');
+  inner+=`<rect x="306" y="64" width="16" height="120" rx="4" fill="#152238" stroke="#5ee7f7" stroke-width="1.5"/>`;
+  inner+=V.txt(314,206,'gate','text-anchor="middle" font-size="9" fill="#5ee7f7"');
+  [0,1,2].forEach(i=>{
+    const y=64+i*44;
+    inner+=`<rect x="348" y="${y}" width="470" height="34" rx="8" fill="#0f1626" stroke="#28405f"/>`;
+    inner+=V.txt(360,y+22,'narrow '+(i+1),'font-size="9" fill="#6d7f9c"');
+    inner+=`<rect x="470" y="${y+10}" width="26" height="14" rx="3" fill="#1a2b47" stroke="${cols[i]}" stroke-width="1"><animate attributeName="x" values="470;786;470" dur="${6+i}s" repeatCount="indefinite"/></rect>`;
+  });
+
+  inner+=V.txt(58,272,'FOR PRIVACY AND TO AVOID RISKS · SPREADING','font-size="10" font-weight="800" fill="#b9f27c"');
+  inner+=`<rect x="58" y="296" width="66" height="30" rx="6" fill="#1a2b47" stroke="#5ee7f7" stroke-width="1.1"/>`;
+  inner+=V.txt(91,316,'signal','text-anchor="middle" font-size="8.5" fill="#5ee7f7"');
+  [0,1,2,3,4,5].forEach(i=>{
+    inner+=`<path d="M132 311 C 220 311, 300 ${302+i*14}, 396 ${304+i*14}" fill="none" stroke="#3d5a86" stroke-width="1.2" class="flowline"/>`;
+  });
+  inner+=`<rect x="400" y="288" width="418" height="78" rx="10" fill="#101c30" stroke="#a78bfa" stroke-width="1.2"/>`;
+  for(let i=0;i<8;i++){
+    inner+=`<circle cx="${428+i*48}" cy="316" r="4" fill="#b9f27c" opacity=".8" class="pulse2" style="animation-delay:${i*0.18}s"/>`;
+  }
+  inner+=V.txt(609,352,'the whole band','text-anchor="middle" font-size="9.5" fill="#a78bfa"');
+  return {svg:V.box(inner,'0 0 900 400')};
+};
+
+/* FCC AM and FM band allocation */
+VIS.bands8=()=>{
+  let inner='';
+  const x0=90, x1=812;
+  inner+=V.txt(x0,48,'AM broadcast · the lecture example','font-size="10.5" font-weight="800" fill="#5ee7f7"');
+  inner+=`<rect x="${x0}" y="62" width="${x1-x0}" height="46" rx="8" fill="#101c30" stroke="#5ee7f7" stroke-width="1.3"/>`;
+  for(let i=0;i<=120;i+=5){const x=x0+(x1-x0)*i/120;
+    inner+=`<line x1="${x}" y1="62" x2="${x}" y2="74" stroke="#3a4d6d" stroke-width="1"/>`;}
+  inner+=`<rect x="${x0}" y="62" width="9" height="46" rx="3" fill="#b9f27c" opacity=".85"><animate attributeName="x" values="${x0};${x1-9};${x0}" dur="9s" repeatCount="indefinite"/></rect>`;
+  inner+=V.txt(x0,126,'530 kHz','font-size="9.5" fill="#8296b5"');
+  inner+=V.txt(x1,126,'1700 kHz','text-anchor="end" font-size="9.5" fill="#8296b5"');
+  inner+=V.txt((x0+x1)/2,126,'117 slots of 10 kHz','text-anchor="middle" font-size="9.5" fill="#b9f27c"');
+
+  inner+=V.txt(x0,196,'FM broadcast · the lecture example','font-size="10.5" font-weight="800" fill="#a78bfa"');
+  inner+=`<rect x="${x0}" y="210" width="${x1-x0}" height="46" rx="8" fill="#101c30" stroke="#a78bfa" stroke-width="1.3"/>`;
+  for(let i=0;i<=100;i+=5){const x=x0+(x1-x0)*i/100;
+    inner+=`<line x1="${x}" y1="210" x2="${x}" y2="222" stroke="#3a4d6d" stroke-width="1"/>`;}
+  inner+=`<rect x="${x0}" y="210" width="4" height="46" rx="2" fill="#b9f27c" opacity=".85"><animate attributeName="x" values="${x0};${x1-4};${x0}" dur="9s" repeatCount="indefinite"/></rect>`;
+  inner+=V.txt(x0,274,'88 MHz','font-size="9.5" fill="#8296b5"');
+  inner+=V.txt(x1,274,'108 MHz','text-anchor="end" font-size="9.5" fill="#8296b5"');
+  inner+=V.txt((x0+x1)/2,274,'100 slots of 200 kHz','text-anchor="middle" font-size="9.5" fill="#b9f27c"');
+
+  inner+=TL(x0,324,['the slot is the room one station may use','the unused part of a slot is the guard band'],'font-size="10" fill="#8296b5"');
+  return {svg:V.box(inner,'0 0 900 400')};
+};
+
+/* DSSS exercise drawn: data 10, code 0011, polar NRZ-L */
+VIS.dsss2=()=>{
+  const x0=74, W=752, amp=42;
+  let inner='';
+  // ---- original signal
+  inner+=V.txt(x0,44,'data 10 · polar NRZ-L · one bit = T(s)','font-size="10" fill="#9fb3d4"');
+  const yT=132;
+  inner+=`<line x1="${x0-16}" y1="${yT}" x2="${x0+W}" y2="${yT}" stroke="#3a4d6d" stroke-width="1" stroke-dasharray="4 6"/>`;
+  inner+=V.txt(x0-24,yT-amp+6,'+','text-anchor="end" font-size="9" fill="#6d7f9c"');
+  inner+=V.txt(x0-24,yT+amp+6,'−','text-anchor="end" font-size="9" fill="#6d7f9c"');
+  inner+=`<path d="M${x0} ${yT+amp} H${x0+W/2} V${yT-amp} H${x0+W}" fill="none" stroke="#5ee7f7" stroke-width="2.6" class="draw"/>`;
+  inner+=`<line x1="${x0+W/2}" y1="${yT-amp-10}" x2="${x0+W/2}" y2="${yT+amp+10}" stroke="#22314b" stroke-width="1"/>`;
+  inner+=V.txt(x0+W/4,yT+amp+26,'bit 1 → low level','text-anchor="middle" font-size="9.5" fill="#8296b5"');
+  inner+=V.txt(x0+3*W/4,yT+amp+26,'bit 0 → high level','text-anchor="middle" font-size="9.5" fill="#8296b5"');
+
+  // ---- spread signal
+  const chips=['1','1','0','0','0','0','1','1'];
+  const yB=336, cw=W/8;
+  inner+=V.txt(x0,236,'spread 1100 0011 · one chip = T(ss) = T(s)/4','font-size="10" fill="#9fb3d4"');
+  inner+=`<line x1="${x0-16}" y1="${yB}" x2="${x0+W}" y2="${yB}" stroke="#3a4d6d" stroke-width="1" stroke-dasharray="4 6"/>`;
+  inner+=V.txt(x0-24,yB-amp+6,'+','text-anchor="end" font-size="9" fill="#6d7f9c"');
+  inner+=V.txt(x0-24,yB+amp+6,'−','text-anchor="end" font-size="9" fill="#6d7f9c"');
+  let d=`M${x0} ${yB+amp}`;
+  chips.forEach((c,i)=>{
+    const y=yB+(c==='1'?amp:-amp), nx=x0+(i+1)*cw;
+    d+=` H${nx}`;
+    if(i<7) d+=` V${yB+(chips[i+1]==='1'?amp:-amp)}`;
+    inner+=V.txt(x0+i*cw+cw/2,yB+amp+20,c,'text-anchor="middle" font-size="9.5" fill="#8296b5"');
+  });
+  inner+=`<path d="${d}" fill="none" stroke="#b9f27c" stroke-width="2.6" class="draw"/>`;
+  inner+=`<line x1="${x0+W/2}" y1="${yB-amp-10}" x2="${x0+W/2}" y2="${yB+amp+10}" stroke="#b9f27c" stroke-width="1.2" stroke-dasharray="5 5" opacity=".7"/>`;
+  inner+=V.txt(x0+W/4,yB-amp-14,'bit 1 → 1100','text-anchor="middle" font-size="9" fill="#b9f27c"');
+  inner+=V.txt(x0+3*W/4,yB-amp-14,'bit 0 → 0011','text-anchor="middle" font-size="9" fill="#b9f27c"');
+  inner+=V.txt(x0,436,'each data bit becomes four chips: four times the bandwidth','font-size="9.5" fill="#8296b5"');
+  return {svg:V.box(inner,'0 0 900 456')};
+};
+
+VIS.prism8=()=>{
+  let inner='';
+  inner+=`<polygon points="420,120 480,120 520,240 380,240" fill="#1a2b47" stroke="#7aa7ff" stroke-width="1.6"/>`;
+  inner+=V.txt(450,196,'prism','text-anchor="middle" font-size="10.5" fill="#a9bcdd"');
+  const cols=['#fb7185','#b9f27c','#5ee7f7','#a78bfa'];
+  cols.forEach((c,i)=>{
+    inner+=`<line x1="120" y1="${160+i*24}" x2="380" y2="200" stroke="${c}" stroke-width="2.4" class="flowline"/>`;
+    inner+=`<line x1="520" y1="200" x2="780" y2="${150+i*34}" stroke="${c}" stroke-width="2.4" class="flowline"/>`;
+  });
+  inner+=V.txt(120,120,'different wavelengths in','font-size="10.5" fill="#9fb3d4"');
+  inner+=V.txt(620,110,'each on its own fibre path','font-size="10.5" fill="#9fb3d4"');
+  inner+=V.txt(450,330,'WDM: multiplexing optical signals','text-anchor="middle" font-size="11" fill="#8296b5"');
+  return {svg:V.box(inner)};
+};
+
+VIS.thanks8=()=>({svg:V.box(`
+    <g class="bob"><text x="450" y="196" font-size="34" font-weight="900" fill="#eaf2ff" text-anchor="middle">Thank you</text></g>
+    <text x="450" y="236" font-size="12" fill="#8296b5" text-anchor="middle">BS208 · Lecture 8 — Bandwidth Utilization</text>
+    <g class="dashmove"><line x1="250" y1="276" x2="650" y2="276" stroke="#3d5a86" stroke-width="1.2"/></g>
+    <text x="450" y="316" font-size="10.5" fill="#6d7f9c" text-anchor="middle">all figures redrawn in code · quiz from the lecture</text>`)});
+
+</script>
+<script>const QUIZ=[{"q":"Bandwidth utilization is the wise use of the available bandwidth to achieve a specific goal.","a":["True","False"],"c":0},{"q":"Which goal is achieved by spreading?","a":["Efficiency","Privacy and anti-jamming","Lower cost","Higher bit rate per channel"],"c":1},{"q":"Multiplexing allows the simultaneous transmission of multiple signals across a single data link.","a":["True","False"],"c":0},{"q":"Which of these is an analog multiplexing technique?","a":["TDM","FDM","DSSS","FHSS"],"c":1},{"q":"With n channels of bandwidth B and guard bands b, the link bandwidth for FDM is:","a":["nB","nB + (n−1)b","nB + nb","B + (n−1)b"],"c":1},{"q":"Five 100 kHz channels with 10 kHz guard bands need how much link bandwidth?","a":["500 kHz","520 kHz","540 kHz","560 kHz"],"c":2},{"q":"Four 1 Mbps channels each using 16-QAM need how much output bandwidth (ideal case)?","a":["250 kHz","500 kHz","1 MHz","4 MHz"],"c":2},{"q":"In 16-QAM, how many bits does one symbol carry?","a":["2","3","4","16"],"c":2},{"q":"WDM is an analog multiplexing technique that combines optical signals.","a":["True","False"],"c":0},{"q":"What separates the channels in WDM?","a":["Time slots","Wavelengths","Guard bands in time","Amplitude levels"],"c":1},{"q":"In synchronous TDM, the link data rate is n times faster than one channel and the unit duration is n times shorter.","a":["True","False"],"c":0},{"q":"Four 1 kbps connections are multiplexed with 1-bit units. What is the link rate?","a":["1 kbps","2 kbps","4 kbps","8 kbps"],"c":2},{"q":"In that same example, what is the duration of one time slot?","a":["1 ms","500 µs","250 µs","125 µs"],"c":2},{"q":"Ten 56.6 kbps lines combined with synchronous TDM need a link of at least:","a":["56.6 kbps","113.2 kbps","283 kbps","566 kbps"],"c":3},{"q":"Spread spectrum techniques add redundancy to prevent eavesdropping and jamming.","a":["True","False"],"c":0},{"q":"In FHSS, how does the carrier behave?","a":["It hops between frequencies following a shared pattern","It stays on one frequency","It changes amplitude only","It is turned off between bits"],"c":0},{"q":"The processing gain in FHSS is L = B(ss) / B(s).","a":["True","False"],"c":0},{"q":"A wireless system uses FHSS with 16 orthogonal carriers and a 10 kHz original signal. What is the spread bandwidth?","a":["16 kHz","26 kHz","160 kHz","1.6 MHz"],"c":2},{"q":"In DSSS, the PN sequence is combined with the data before transmission.","a":["True","False"],"c":0},{"q":"Data bit duration 1 ms, chip duration 125 µs. What is the spreading factor?","a":["4","8","16","125"],"c":1},{"q":"With that spreading factor and a spread bandwidth of 200 kHz, what is the original signal bandwidth?","a":["25 kHz","50 kHz","100 kHz","1.6 MHz"],"c":0},{"q":"In the lecture example, the AM band runs from 530 kHz to 1700 kHz with a 10 kHz slot per station. How many slots is that?","a":["17","117","170","1170"],"c":1},{"q":"In the lecture example, the FM band runs from 88 MHz to 108 MHz with a 200 kHz slot. How many slots is that?","a":["20","50","100","200"],"c":2},{"q":"Channel spacing and guard band mean the same thing.","a":["True","False"],"c":1},{"q":"Data 10 is spread with the code 0011. How many chips does each data bit become, and by how much does the bandwidth grow?","a":["2 chips, twice","4 chips, four times","8 chips, eight times","4 chips, twice"],"c":1},{"q":"Data 10 with spread code 0011, combined by XOR, gives the chips:","a":["0011 0011","1100 0011","1010 0011","1100 1100"],"c":1},{"q":"In DSSS, one data bit becomes how many chips?","a":["One","Two","L chips, where L is the spreading factor","n chips equal to the number of channels"],"c":2}];
+
+const svgSet=(el,markup)=>{const d=new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${markup}</svg>`,'image/svg+xml');
+  el.replaceChildren(...[...d.documentElement.childNodes].map(n=>document.importNode(n,true)));};
+
+const CONTROLS={
+  fdm8:`<label for="cFdm">channels</label><input type="range" id="cFdm" min="2" max="8" step="1" value="5"><span class="vread" id="rFdm">5 channels · 540 kHz</span>`,
+  tdm8:`<label for="cTdm">channel rate</label><input type="range" id="cTdm" min="1" max="8" step="1" value="1"><span class="vread" id="rTdm">4 × 1 kbps = 4 kbps</span>`
+};
+const INIT={
+  fdm8(root){
+    const scope=root.closest('.figure')||document;
+    const sl=scope.querySelector('#cFdm'), out=scope.querySelector('#rFdm');
+    const paint=()=>{const n=+sl.value, old=root.querySelector('svg'), t=document.createElement('div');
+      t.innerHTML=FDM8(n).svg; old.replaceWith(t.firstElementChild);
+      out.textContent=n+' channels · '+(n*100+(n-1)*10)+' kHz';};
+    sl.addEventListener('input',paint); paint();
+  },
+  tdm8(root){
+    const scope=root.closest('.figure')||document;
+    const sl=scope.querySelector('#cTdm'), out=scope.querySelector('#rTdm');
+    const paint=()=>{const r=+sl.value, old=root.querySelector('svg'), t=document.createElement('div');
+      t.innerHTML=TDM8(r).svg; old.replaceWith(t.firstElementChild);
+      out.textContent='4 × '+r+' kbps = '+4*r+' kbps · frame '+(1000/r).toFixed(0)+' ms';};
+    sl.addEventListener('input',paint); paint();
+  }
+};
+
+const app={cur:0};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s);
+
+function copyHTML(sl){
+  let h=`<div class="eyebrow">${sl.kicker||''}</div>`;
+  h+= sl.id==='hero' ? `<h1>${sl.title}</h1>` : `<h2 class="slide-h">${sl.title}</h2>`;
+  if(sl.lead) h+=`<p class="subtitle">${sl.lead}</p>`;
+  if(sl.points) h+=`<ul class="points">${sl.points.map(p=>`<li><span>${p}</span></li>`).join('')}</ul>`;
+  if(sl.cards) h+=`<div class="cards">${sl.cards.map(c=>`<div class="card"><div class="tag">${c[2]}</div><h4>${c[0]}</h4><p>${c[1]}</p></div>`).join('')}</div>`;
+  if(sl.formula) h+=`<div class="formula">${sl.formula}</div>`;
+  if(sl.table) h+=`<table class="data"><thead><tr>${sl.table.head.map(x=>`<th>${x}</th>`).join('')}</tr></thead>
+     <tbody>${sl.table.rows.map(r=>`<tr>${r.map((x,i)=>`<td class="${i?'num':''}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  if(sl.qa) h+=sl.qa.map(q=>`<details class="qa"><summary>${q[0]}</summary><div class="ans">${q[1]}</div></details>`).join('');
+  if(sl.note) h+=`<div class="note">${sl.note}</div>`;
+  return h;
+}
+
+function render(i){
+  const sl=DATA[i]; app.cur=i;
+  const layout=sl.layout||'split';
+  const v=sl.visual&&VIS[sl.visual]?VIS[sl.visual](sl):null;
+  let visual='';
+  if(v){
+    const bar=CONTROLS[sl.visual]?`<div class="vbar"><div class="vcontrols">${CONTROLS[sl.visual]}</div></div>`:'';
+    visual=`<div class="figure"><div class="visual"><div class="vlabel">${sl.vlabel||''}</div>${v.svg}
+      <div class="vcap"><span>${(sl.vcap&&sl.vcap[0])||''}</span><span>${(sl.vcap&&sl.vcap[1])||''}</span></div></div>${bar}</div>`;
+  }
+  $('#slide').className='slide '+(layout==='wide'?'wide':(layout==='full'?'full':''));
+  $('#slide').innerHTML=`<div class="copy">${copyHTML(sl)}</div>${visual}`;
+  if(v&&INIT[sl.visual]) { try{ INIT[sl.visual]($('.visual')); }catch(e){ console.error(e); } }
+  $('#counter').textContent=String(i+1).padStart(2,'0')+' / '+String(DATA.length).padStart(2,'0');
+  $('#progressFill').style.width=((i+1)/DATA.length*100)+'%';
+  document.querySelectorAll('.navitem').forEach(n=>n.classList.toggle('active',+n.dataset.i===i));
+  history.replaceState(null,'','#s'+(i+1));
+  $('.main').scrollTop=0;
+  if(window.innerWidth<=900) $('.sidebar').classList.remove('mobile-open');
+}
+
+function buildNav(){
+  let last='',h='';
+  DATA.forEach((sl,i)=>{
+    if(sl.section!==last){last=sl.section;h+=`<div class="secgroup">${sl.section}</div>`;}
+    h+=`<button class="navitem" data-i="${i}"><span class="num">${String(i+1).padStart(2,'0')}</span><span>${sl.nav||sl.id}</span></button>`;
+  });
+  $('#nav').innerHTML=h;
+  document.querySelectorAll('.navitem').forEach(n=>n.addEventListener('click',()=>go(+n.dataset.i)));
+  $('#pillCount').textContent=DATA.length+' concepts';
+}
+function go(i){ if(i<0||i>=DATA.length) return; render(i); }
+function next(){go(Math.min(DATA.length-1,app.cur+1));}
+function prev(){go(Math.max(0,app.cur-1));}
+
+/* quiz */
+let q={i:0,score:0,answered:false};
+function openQuiz(){ $('#quizModal').classList.add('open'); q={i:0,score:0,answered:false}; drawQ(); }
+function closeQuiz(){ $('#quizModal').classList.remove('open'); }
+function drawQ(){
+  const item=QUIZ[q.i];
+  const box=$('#quizContent');
+  box.innerHTML=`<div class="quizmeta"><span class="pill">${q.i+1} / ${QUIZ.length}</span><div class="qbar"><div style="width:${(q.i)/QUIZ.length*100}%"></div></div>
+    <span class="pill">score ${q.score}</span></div>
+    <div class="quizq">${item.q}</div>
+    <div class="answers">${item.a.map((a,i)=>`<button data-a="${i}">${a}</button>`).join('')}</div>
+    <div class="quizresult" id="qres"></div>
+    <div class="qfoot"><button id="qRestart">Restart</button><button class="primary" id="qNext" disabled>Next →</button></div>`;
+  box.querySelectorAll('.answers button').forEach(b=>b.addEventListener('click',()=>answer(+b.dataset.a)));
+  box.querySelector('#qNext').addEventListener('click',()=>{
+    if(q.i<QUIZ.length-1){q.i++;q.answered=false;drawQ();}
+    else{
+      box.innerHTML=`<div class="quizq">You scored ${q.score} / ${QUIZ.length}</div>
+        <p class="subtitle">${q.score===QUIZ.length?'Every answer correct. The lecture is yours.':'Go back to the slides for the ones you missed, then run it again.'}</p>
+        <div class="qfoot"><button id="qRestart2">Try again</button><button class="primary" id="qClose">Close</button></div>`;
+      box.querySelector('#qRestart2').addEventListener('click',()=>{q={i:0,score:0,answered:false};drawQ();});
+      box.querySelector('#qClose').addEventListener('click',closeQuiz);
+    }
+  });
+  box.querySelector('#qRestart').addEventListener('click',()=>{q={i:0,score:0,answered:false};drawQ();});
+}
+function answer(i){
+  if(q.answered) return; q.answered=true;
+  const item=QUIZ[q.i];
+  const btns=[...document.querySelectorAll('.answers button')];
+  btns.forEach((b,j)=>{b.disabled=true; if(j===item.c) b.classList.add('correct'); if(j===i&&i!==item.c) b.classList.add('wrong');});
+  if(i===item.c){q.score++; $('#qres').innerHTML='<b>Correct.</b>';}
+  else $('#qres').innerHTML='<b>Not this time.</b> The right answer is highlighted.';
+  $('#qNext').disabled=false;
+  document.querySelector('.qbar>div').style.width=((q.i+1)/QUIZ.length*100)+'%';
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  buildNav();
+  const start=Math.max(0,(parseInt((location.hash||'').replace('#s',''),10)||1)-1);
+  render(Math.min(start,DATA.length-1));
+  $('#next').addEventListener('click',next);
+  $('#prev').addEventListener('click',prev);
+  $('#quizBtn').addEventListener('click',openQuiz);
+  $('#closeQuiz').addEventListener('click',closeQuiz);
+  $('#quizModal').addEventListener('click',e=>{if(e.target.id==='quizModal') closeQuiz();});
+  $('#fullBtn').addEventListener('click',()=>{const d=document.documentElement;
+    if(!document.fullscreenElement) d.requestFullscreen&&d.requestFullscreen(); else document.exitFullscreen&&document.exitFullscreen();});
+  $('#outlineBtn').addEventListener('click',()=>$('.sidebar').classList.toggle('mobile-open'));
+  document.addEventListener('keydown',e=>{
+    if($('#quizModal').classList.contains('open')){ if(e.key==='Escape') closeQuiz(); return; }
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next();}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev();}
+    if(e.key==='Home'){go(0);} if(e.key==='End'){go(DATA.length-1);}
+    if(e.key==='q'||e.key==='Q'){openQuiz();}
+  });
+  let sx=0,sy=0;
+  const main=$('.main');
+  main.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+  main.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6){ dx<0?next():prev(); }
+  },{passive:true});
+});
+</script>
+</body>
+</html>

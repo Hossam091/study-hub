@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e1c">
+<title>Data Communications · BS208 · Lecture 5: Digital Transmission &amp; Line Coding</title>
+<style>:root{
+  --bg:#080e1c;--panel:#111a2d;--panel2:#17243b;--ink:#f4f7ff;--muted:#9daac3;
+  --cyan:#5ee7f7;--violet:#a78bfa;--pink:#fb7185;--lime:#b9f27c;--blue:#7aa7ff;
+  --line:#283753;--line2:#24324a;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 70% 5%,#1a2d4b 0,transparent 38%),var(--bg);color:var(--ink);
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;color:inherit;border:1px solid var(--line);background:#15223a;border-radius:13px;padding:10px 14px;transition:.2s}
+button:hover{border-color:var(--cyan);transform:translateY(-1px)}
+button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.app{height:100dvh;display:grid;grid-template-columns:264px 1fr;grid-template-rows:68px 1fr 66px;
+  grid-template-areas:"side top" "side main" "side foot"}
+/* top */
+.top{grid-area:top;display:flex;align-items:center;justify-content:space-between;padding:0 26px;border-bottom:1px solid var(--line2);
+  background:#091120cc;backdrop-filter:blur(16px);gap:14px;position:relative;z-index:6}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em;font-size:14px;white-space:nowrap}
+.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;
+  color:#081020;font-weight:900;font-size:13px;box-shadow:0 8px 24px #5ee7f733}
+.brand .sl{color:var(--cyan)}.brand .cc{color:#8090ad;font-size:12px}
+.topmeta{font-size:11px;color:var(--muted);letter-spacing:.14em;font-weight:700}
+.topright{display:flex;align-items:center;gap:8px}
+/* sidebar */
+.sidebar{grid-area:side;border-right:1px solid var(--line2);background:#0a1222;padding:18px 12px 24px;overflow:auto;z-index:7}
+.course-label{font-size:10px;color:#7484a3;letter-spacing:.2em;font-weight:800;padding:6px 10px 12px}
+.secgroup{font-size:9.5px;letter-spacing:.18em;color:#5f7090;font-weight:800;padding:14px 10px 6px}
+.navitem{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:transparent;padding:8px 9px;
+  border-radius:11px;color:#9daac3;font-size:11.5px;margin:1px 0;line-height:1.3;transition:.16s}
+.navitem:hover{background:#111c30;color:#dbe6f8;transform:none}
+.navitem .num{width:24px;height:24px;flex:0 0 24px;display:grid;place-items:center;border-radius:8px;background:#152139;font-size:9.5px;color:#8798b6}
+.navitem.active{background:#182743;color:#fff;box-shadow:inset 0 0 0 1px #2a3d5e}
+.navitem.active .num{background:var(--cyan);color:#061322;font-weight:900}
+.sidebottom{margin-top:20px;padding:13px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(140deg,#131f35,#0d1729)}
+.sidebottom strong{font-size:11.5px}.sidebottom p{font-size:10.5px;line-height:1.6;color:var(--muted);margin:6px 0 8px}
+.pill{display:inline-flex;padding:5px 9px;border:1px solid #304363;border-radius:999px;color:#c4d1e9;font-size:10px;margin:3px 4px 0 0}
+/* main */
+.main{grid-area:main;position:relative;overflow-y:auto;overflow-x:hidden;padding:clamp(14px,2.4vw,34px);display:flex;align-items:flex-start;justify-content:center;scroll-behavior:smooth}
+.ambient{position:absolute;border-radius:50%;filter:blur(80px);opacity:.12;pointer-events:none}
+.ambient.a{width:430px;height:430px;background:var(--violet);right:-110px;top:-140px;animation:float 11s ease-in-out infinite alternate}
+.ambient.b{width:360px;height:360px;background:var(--cyan);left:-120px;bottom:-160px;opacity:.09;animation:float2 14s ease-in-out infinite alternate}
+.slide{width:min(1160px,100%);position:relative;display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(18px,3.4vw,52px);align-items:center;
+  min-height:min(660px,100%);padding-bottom:6px}
+.slide.full{grid-template-columns:1fr}
+.slide.wide{grid-template-columns:1fr;align-items:start}
+.copy{position:relative;z-index:2;min-width:0}
+.eyebrow{font-size:10.5px;letter-spacing:.22em;color:var(--cyan);font-weight:800;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";height:2px;width:26px;background:var(--cyan)}
+h1{font-size:clamp(30px,4.2vw,60px);line-height:1.04;letter-spacing:-.045em;margin:16px 0 18px;font-weight:900}
+h1 .accent{background:linear-gradient(100deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2.slide-h{font-size:clamp(23px,2.6vw,34px);line-height:1.14;letter-spacing:-.02em;margin:12px 0 10px;font-weight:850}
+.subtitle{font-size:clamp(14px,1.35vw,17px);line-height:1.65;color:#c1cce0;max-width:640px}
+ul.points{padding:0;margin:18px 0;list-style:none;display:grid;gap:10px}
+ul.points li{display:flex;gap:11px;align-items:flex-start;color:#dce5f7;line-height:1.55;font-size:clamp(12.5px,1.08vw,15px)}
+ul.points li>span{flex:1;min-width:0}
+ul.points li:before{content:"";flex:0 0 7px;height:7px;margin-top:7px;border-radius:3px;background:var(--cyan);box-shadow:0 0 14px #5ee7f755}
+ul.points li b{color:#fff}
+.note{margin-top:16px;padding:12px 15px;border-left:3px solid var(--violet);background:#141f34;border-radius:0 12px 12px 0;color:#aebdd7;font-size:12px;line-height:1.7}
+.note b{color:var(--violet)}
+.hl{color:var(--cyan);font-weight:700}.hl2{color:var(--violet);font-weight:700}.hl3{color:var(--pink);font-weight:700}
+.visual{aspect-ratio:1.72/1;width:100%;border:1px solid #263955;border-radius:26px;background:linear-gradient(145deg,#14223aee,#0d1628f2);
+  position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:0 30px 90px #0003}
+.visual:before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:30px 30px;
+  mask-image:linear-gradient(to bottom,black,transparent)}
+.visual .vlabel{position:absolute;top:16px;left:20px;font-size:9.5px;letter-spacing:.16em;color:#8192b1;font-weight:800;z-index:2;text-transform:uppercase}
+.visual .vcap{position:absolute;bottom:14px;left:20px;right:20px;color:#8090ad;font-size:10.5px;display:flex;justify-content:space-between;gap:12px;z-index:2}
+.visual svg{width:95%;height:80%;margin-top:8px;position:relative;z-index:1;overflow:visible;display:block}
+/* generic content bits */
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:14px}
+.card{border:1px solid #263955;border-radius:16px;padding:14px 16px;background:linear-gradient(150deg,#14203a,#0f182a);transition:.2s}
+.card:hover{border-color:#3b5a86;transform:translateY(-2px)}
+.card h4{margin:0 0 6px;font-size:12.5px;letter-spacing:.04em;color:#fff}
+.card p{margin:0;font-size:12px;line-height:1.6;color:#a9b8d2}
+.card .tag{font-size:9.5px;letter-spacing:.16em;font-weight:800;color:var(--cyan);text-transform:uppercase}
+table.data{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:12px;border-radius:12px;overflow:hidden}
+table.data th,table.data td{padding:9px 11px;border-bottom:1px solid #24334c;text-align:left}
+table.data th{background:#152340;color:#cfdcf2;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+table.data td{color:#d7e2f5}
+table.data tr:hover td{background:#131f34}
+table.data td.num{font-variant-numeric:tabular-nums;color:var(--cyan)}
+.formula{margin:12px 0;padding:14px 16px;border:1px solid #2b4166;border-radius:14px;background:#0f1a2e;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(14px,1.5vw,19px);color:#eaf2ff;letter-spacing:.01em}
+.formula .op{color:var(--cyan)}
+details.qa{border:1px solid #263955;border-radius:14px;background:#101b2e;margin-top:10px;overflow:hidden}
+details.qa summary{cursor:pointer;padding:12px 15px;font-size:12.5px;line-height:1.6;color:#dbe6f8;list-style:none;display:flex;gap:10px;align-items:flex-start}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary:before{content:"?";flex:0 0 20px;height:20px;border-radius:7px;background:#1d2c47;color:var(--cyan);display:grid;place-items:center;font-size:11px;font-weight:800}
+details.qa[open] summary:before{content:"✓";background:#173a33;color:var(--lime)}
+details.qa .ans{padding:0 15px 14px 45px;font-size:12.5px;line-height:1.7;color:#a9d8b9}
+details.qa .ans b{color:#fff}
+details.qa[open]{border-color:#2f5a52}
+/* controls inside visuals */
+.vbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;padding:10px 14px;border:1px solid #263955;border-radius:14px;background:#0f1a2e}
+.vcontrols{display:flex;align-items:center;gap:12px;flex:1;flex-wrap:wrap}
+.vcontrols label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8fa0bf;font-weight:800}
+.vcontrols input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:110px;height:4px;border-radius:4px;background:#22344f;outline:none}
+.vcontrols input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--cyan);
+  box-shadow:0 0 0 4px #5ee7f725;cursor:pointer}
+.vcontrols input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radius:50%;background:var(--cyan);cursor:pointer}
+.vread{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--cyan);min-width:86px;text-align:right}
+.chip{border:1px solid #2c4166;background:#14203a;border-radius:999px;padding:5px 11px;font-size:10.5px;color:#c2d0e8;font-weight:700}
+.chip.on{background:#0f2f3a;border-color:var(--cyan);color:var(--cyan)}
+.chip:hover{transform:none}
+/* footer */
+.footer{grid-area:foot;border-top:1px solid var(--line2);background:#091120dd;display:flex;align-items:center;gap:16px;padding:0 22px}
+.progress{height:4px;flex:1;background:#1d2a41;border-radius:20px;overflow:hidden}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));width:0;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.footnum{font-size:11.5px;color:var(--muted);min-width:62px;font-variant-numeric:tabular-nums}
+.controls{display:flex;gap:8px}.controls button{padding:9px 13px;font-size:12.5px}
+.primary{background:var(--cyan);border-color:var(--cyan);color:#061322;font-weight:800}
+.primary:hover{background:#7fecfa;border-color:#7fecfa}
+/* modal */
+.modal{position:fixed;inset:0;background:#020713dd;z-index:20;display:none;place-items:center;padding:18px;backdrop-filter:blur(10px)}
+.modal.open{display:grid}
+.modalbox{width:min(760px,100%);max-height:88vh;overflow:auto;border:1px solid var(--line);border-radius:24px;background:#101b30;padding:22px}
+.modalhead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.quizmeta{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.qbar{flex:1;min-width:120px;height:5px;background:#1d2a41;border-radius:6px;overflow:hidden}
+.qbar>div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--lime));width:0;transition:width .35s}
+.quizq{font-size:clamp(17px,2vw,21px);font-weight:800;line-height:1.4;margin:20px 0 16px}
+.answers{display:grid;gap:9px}
+.answers button{text-align:left;padding:12px 14px;font-size:13px;line-height:1.5;background:#15223a}
+.answers button:hover:not(:disabled){background:#1a2b48}
+.answers button.correct{border-color:var(--lime);background:#16342c;color:#dff7e6}
+.answers button.wrong{border-color:var(--pink);background:#3a1f2b;color:#ffdbe2}
+.answers button:disabled{cursor:default;opacity:.92}
+.quizresult{margin-top:14px;color:var(--cyan);font-size:12.5px;line-height:1.7;min-height:20px}
+.quizresult b{color:#fff}
+.qfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
+/* mobile */
+.mobilebar{display:none}
+@media(max-width:900px){
+  .app{grid-template-columns:1fr;grid-template-rows:58px 1fr 62px;grid-template-areas:"top" "main" "foot"}
+  .sidebar{display:none}
+  .sidebar.mobile-open{display:block;position:fixed;z-index:30;top:58px;bottom:62px;left:0;width:min(310px,86vw);box-shadow:24px 0 60px #000a}
+  .top{padding:0 10px;gap:8px}.topmeta{display:none}.brand{font-size:12px;gap:8px}.bname{display:none}.bshort{display:inline;font-size:12px;letter-spacing:.08em;color:#c8d6ec;font-weight:800}
+  .logo{width:30px;height:30px;border-radius:10px;font-size:12px}#fullBtn{display:none}.topright{gap:6px}
+  .topright button{padding:7px 9px;font-size:11px;border-radius:11px}
+  .main{padding:12px}
+  .slide{grid-template-columns:1fr;grid-template-rows:auto auto;gap:12px;align-content:start;min-height:0}
+  .slide.full,.slide.wide{grid-template-rows:auto}
+  h1{font-size:clamp(27px,8.4vw,40px);margin:10px 0 12px}
+  h2.slide-h{font-size:clamp(21px,6.4vw,28px)}
+  .subtitle{font-size:13px}
+  ul.points{margin:12px 0;gap:7px}ul.points li{font-size:12px}
+  .note{font-size:11px;padding:10px 12px;margin-top:10px}
+  .visual{aspect-ratio:1.5/1;border-radius:18px}
+  .visual svg{width:97%;height:82%;margin-top:4px}
+  .vbar{padding:8px 10px;gap:8px;margin-top:8px}
+  .vcontrols{gap:8px}
+  .vread{min-width:64px;font-size:10px}
+  .footer{padding:0 10px;gap:8px}.controls button{padding:8px 10px;font-size:11.5px}.footnum{min-width:50px;font-size:10px}
+  .mobilebar{display:inline-flex;padding:8px 10px;font-size:11px}
+  .topright button{padding:8px 10px;font-size:11px}
+  table.data{font-size:11px}table.data th,table.data td{padding:7px 8px}
+  .cards{grid-template-columns:1fr}
+  .modalbox{padding:16px;border-radius:18px}
+}
+@media(max-height:760px) and (min-width:901px){
+  .slide{min-height:0;gap:26px}h1{font-size:40px}h2.slide-h{font-size:26px}.subtitle{font-size:14px}
+  ul.points{gap:7px}ul.points li{font-size:12.5px}.note{font-size:11px;margin-top:10px}
+}
+@media(min-width:901px){.bshort{display:none}}
+/* motion */
+@keyframes enter{from{opacity:0;transform:translateY(14px) scale(.992)}to{opacity:1;transform:none}}
+@keyframes enterX{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes float{to{transform:translate(-60px,60px) scale(1.15)}}
+@keyframes float2{to{transform:translate(50px,-50px) scale(1.1)}}
+@keyframes flow{to{stroke-dashoffset:-64}}
+@keyframes flowrev{to{stroke-dashoffset:64}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 0 #5ee7f700)}50%{filter:drop-shadow(0 0 9px #5ee7f7aa)}}
+@keyframes sweep{0%{transform:translateX(-60px);opacity:0}12%{opacity:.85}88%{opacity:.85}100%{transform:translateX(560px);opacity:0}}
+@keyframes growbar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes reveal{to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.slide>*{animation:enter .5s cubic-bezier(.2,.8,.2,1) both}
+.figure{min-width:0;width:100%}
+.slide .figure{animation:enterX .55s cubic-bezier(.2,.8,.2,1) .06s both}
+.slide .points li{animation:enter .45s ease both}
+.slide .points li:nth-child(1){animation-delay:.10s}.slide .points li:nth-child(2){animation-delay:.17s}
+.slide .points li:nth-child(3){animation-delay:.24s}.slide .points li:nth-child(4){animation-delay:.31s}
+.slide .points li:nth-child(5){animation-delay:.38s}.slide .points li:nth-child(6){animation-delay:.45s}
+.slide .cards .card{animation:enter .5s ease both}
+.slide .cards .card:nth-child(2){animation-delay:.09s}.slide .cards .card:nth-child(3){animation-delay:.18s}
+.slide .cards .card:nth-child(4){animation-delay:.27s}
+.wave-flow{stroke-dasharray:22 14;animation:flow 1.1s linear infinite}
+.wave-flow.rev{animation:flowrev 1.35s linear infinite}
+.wave-flow.slow{animation-duration:2.2s}
+.dashmove{stroke-dasharray:6 8;animation:flow 1.6s linear infinite}
+.blink{animation:pulse 1.8s ease-in-out infinite}
+.bob{animation:bob 2.4s ease-in-out infinite}
+.glow{animation:glow 2.2s ease-in-out infinite}
+.spin{animation:spin 9s linear infinite;transform-origin:center}
+.reveal{stroke-dasharray:1200;stroke-dashoffset:1200;animation:reveal 1.4s ease forwards}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+}
+
+@keyframes sweep{0%{transform:translateX(0)}100%{transform:translateX(var(--sw,760px))}}
+.sweep{animation:sweep 3.6s linear infinite}
+@keyframes flowline{to{stroke-dashoffset:-72}}
+.flowline{stroke-dasharray:9 13;animation:flowline 1.5s linear infinite}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pop{animation:pop .55s cubic-bezier(.2,.7,.3,1) both}
+@keyframes drawline{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+.draw{stroke-dasharray:1400;animation:drawline 2.2s ease-out both}
+@keyframes pulse2{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+.pulse2{animation:pulse2 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes rise{0%{transform:translateY(0)}100%{transform:translateY(-58px)}}
+.rise{animation:rise 3.4s ease-in-out infinite}
+@keyframes barflow{to{transform:translateX(40px)}}
+.barflow{animation:barflow 1.2s linear infinite}
+
+.bitsin{width:150px;background:#0d1728;border:1px solid #2b3f61;color:#5ee7f7;font:inherit;font-size:12px;letter-spacing:.18em;padding:7px 10px;border-radius:9px}
+.schemes{display:flex;gap:5px;flex-wrap:wrap;margin-left:6px}
+.chip.on{border-color:#5ee7f7;color:#081020;background:#5ee7f7}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="logo">DC</div><div class="bname">DATA COMMUNICATIONS <span class="sl">/</span> <span class="cc">BS208</span></div><span class="bshort">BS208 · L5</span></div>
+    <div class="topmeta">LECTURE 05 · DIGITAL TRANSMISSION &amp; LINE CODING</div>
+    <div class="topright">
+      <button class="mobilebar" id="outlineBtn">☰ Slides</button>
+      <button id="quizBtn">✦ Quick quiz</button>
+      <button id="fullBtn" title="Fullscreen">⛶</button>
+    </div>
+  </header>
+  <aside class="sidebar">
+    <div class="course-label">LECTURE CONTENTS</div>
+    <div id="nav"></div>
+    <div class="sidebottom"><strong>✦ Study mode</strong>
+      <p>Move through the concepts, play with the diagrams, then test yourself.</p>
+      <div class="pill" id="pillCount">concepts</div><div class="pill">Animated figures</div><div class="pill">Quick quiz</div>
+    </div>
+  </aside>
+  <main class="main"><div class="ambient a"></div><div class="ambient b"></div><div class="slide" id="slide"></div></main>
+  <footer class="footer">
+    <div class="footnum" id="counter">01 / 24</div>
+    <div class="progress"><div id="progressFill"></div></div>
+    <div class="controls"><button id="prev">← <span>Prev</span></button><button id="next" class="primary"><span>Next</span> →</button></div>
+  </footer>
+</div>
+<div class="modal" id="quizModal"><div class="modalbox">
+  <div class="modalhead"><div><div class="eyebrow">KNOWLEDGE CHECK</div><h2 style="margin:8px 0 0;font-size:22px">Quick quiz</h2></div><button id="closeQuiz">✕</button></div>
+  <div id="quizContent"></div>
+</div></div>
+<script>const DATA=[{"id":"hero","section":"START HERE","nav":"Lecture 5 overview","layout":"split","kicker":"DATA COMMUNICATIONS · BS208 · LECTURE 05","title":"Digital Transmission <span class=\"accent\">&amp; Line Coding</span>","lead":"How digital data becomes a digital signal: the rules a line code has to satisfy, and the seven schemes the lecture draws out bit by bit.","points":["<b>Digital transmission</b> — baseband, and what it costs","<b>Line coding basics</b> — data levels, signal levels, pulse rate, bit rate","<b>Six criteria</b> — DC, synchronization, baseline, noise, errors, cost","<b>The schemes</b> — unipolar, polar, biphase, bipolar"],"note":"<b>About the numbering:</b> the lecturer's own deck prints \"Lecture 4\" on its cover, while the LMS publishes this file as Lecture 5 of BS208. The content here follows the file the LMS labels Lecture 5.","visual":"hero5","vlabel":"bits in, signal out","vcap":["Every figure on this site is drawn in code, not a screenshot.",""]},{"id":"roadmap","section":"START HERE","nav":"Topics to be covered","layout":"wide","kicker":"ROADMAP","title":"What this lecture covers","lead":"Four blocks, in the order the slides take them.","visual":"roadmap5","vlabel":"lecture map","vcap":["Digital transmission → line coding → criteria → schemes.",""]},{"id":"recap","section":"DIGITAL TRANSMISSION","nav":"Baseband, and what it costs","layout":"split","kicker":"DIGITAL TRANSMISSION","title":"Baseband: one signal owns the whole channel","lead":"Baseband needs a dedicated channel where the entire bandwidth of the medium is used as one single channel, as in a LAN. Broadband instead converts the digital signal to analog before transmission.","points":["<b>Baseband</b> preserves the exact shape of the digital signal — only if the channel is wide enough.","The slides list five advantages: storing capability, cheap hardware, repeaters, encryption and compression, error detection.","And five costs: high bandwidth, Tx/Rx synchronization, high power, complex circuits, short range."],"visual":"recap5","vlabel":"baseband vs broadband","vcap":["Watch the pulse travel as-is, then watch the same bits ride a carrier.",""]},{"id":"what","section":"LINE CODING","nav":"What line coding is","layout":"split","kicker":"LINE CODING","title":"Digital data → digital signal","lead":"Line coding is the process of converting digital data to a digital signal. The conversion involves three techniques: line coding, block coding and scrambling.","points":["<b>Line coding</b> — map each bit (or group) to a level, one bit at a time.","<b>Block coding</b> — replace m bits with n bits to guarantee transitions or detect errors.","<b>Scrambling</b> — break up long runs without adding bits."],"visual":"chain5","vlabel":"the coding chain","vcap":["Data at one end, the same data at the other, a signal in between.",""]},{"id":"levels","section":"LINE CODING CHARACTERISTICS","nav":"Signal levels vs data levels","layout":"split","kicker":"CHARACTERISTICS","title":"Signal levels are not data levels","lead":"Signal levels are the number of values allowed in a signal. Data levels are the number of values used to represent data. A pulse is the minimum time needed to transmit one symbol.","points":["<b>Signal levels</b> — how many different values the wire may take.","<b>Data levels</b> — how many different values the data uses.","When both counts are equal, one signal element carries log₂ L bits."],"visual":"levels5","vlabel":"two levels vs four levels","vcap":["Two levels: one bit per pulse. Four levels: two bits per pulse.",""]},{"id":"rates","section":"LINE CODING CHARACTERISTICS","nav":"Pulse rate vs bit rate","layout":"split","kicker":"CHARACTERISTICS","title":"Baud rate, bit rate, bandwidth","lead":"The pulse rate S (baud rate) is the number of pulses per second: S = 1/Tp. The bit rate N is the number of bits per second. They are tied together by r, the bits carried by each signal element.","formula":"N = r × S &nbsp;&nbsp;·&nbsp;&nbsp; r = log<sub>2</sub> L &nbsp;&nbsp;·&nbsp;&nbsp; S = 1/T<sub>p</sub> &nbsp;&nbsp;·&nbsp;&nbsp; B = constant × S","points":["<b>r</b> is the number of bits per signal element; <b>L</b> is the number of signal levels.","The baud rate, not the bit rate, decides the bandwidth the signal needs.","More levels raise the bit rate for the same bandwidth — at the price of noise margin."],"visual":"pulserate","vlabel":"one pulse per bit","vcap":["Here r = 1, so baud rate and bit rate are the same number.",""]},{"id":"rcases","section":"LINE CODING CHARACTERISTICS","nav":"When r is not a whole number","layout":"split","kicker":"CHARACTERISTICS","title":"One data element, several signal elements","lead":"r is not always an integer: a single data element may need one, two, or several signal elements. The four cases on the slide.","points":["<b>r = 1</b> — one data element per one signal element.","<b>r = ½</b> — one data element carried by two signal elements.","<b>r = 2 or 4</b> — two or four data elements inside one signal element."],"visual":"rcases5","vlabel":"four cases","vcap":["More bits per signal element means fewer pulses for the same data.",""]},{"id":"ex1","section":"LINE CODING CHARACTERISTICS","nav":"Worked examples","layout":"wide","kicker":"CHARACTERISTICS","title":"Two questions from the slides","lead":"Answer first, then open the solution.","qa":[["A signal has four data levels with a pulse duration of 1 ms. Calculate the pulse rate (baud rate) and the bit rate.","S = 1/T<sub>p</sub> = 1 / 1 ms = <b>1000 baud</b>. With L = 4 levels, r = log₂ 4 = 2, so N = r × S = 2 × 1000 = <b>2000 bps</b>."],["A signal carries data where one data element is encoded as two signal elements. If the bit rate is 100 kbps, what is the baud rate?","r = ½, so S = N / r = 100 kbps / ½ = <b>200 kbaud</b>. Two signal elements per bit means twice as many pulses."]]},{"id":"dc","section":"LINE CODING CHARACTERISTICS","nav":"DC components","layout":"split","kicker":"CRITERION 1","title":"DC components: the useless offset","lead":"If all the positive voltages cancel the negative voltages, DC = 0. The DC component is the 0 Hz component that acts as an offset in the time domain.","points":["DC leaves extra, useless energy on the line.","DC cannot pass through certain devices — transformers, for example.","The AC component is all the other frequencies; a good line code keeps DC near zero."],"visual":"dc5","vlabel":"same bits, different DC","vcap":["Balanced levels cancel; unbalanced levels leave a 0 Hz offset.",""]},{"id":"sync","section":"LINE CODING CHARACTERISTICS","nav":"Self-synchronization","layout":"split","kicker":"CRITERION 2","title":"The receiver must find the bit boundaries","lead":"To interpret the signal, the receiver's bit intervals must match the sender's exactly. If the receiver clock is faster or slower, the intervals are not matched and the bits are misread.","points":["Extra clock wires work, but they cost.","A <b>self-synchronizing</b> signal carries timing inside the data: transitions mark the beginning, middle or end of a pulse.","That is why schemes with frequent transitions survive long links."],"visual":"clock5","vlabel":"clock drift","vcap":["A slow receiver clock walks out of step and starts sampling the wrong pulse.",""]},{"id":"baseline","section":"LINE CODING CHARACTERISTICS","nav":"Baseline wandering","layout":"split","kicker":"CRITERION 3","title":"Baseline wandering","lead":"The receiver evaluates the average power of the received signal — the baseline — and uses it to decide the value of each incoming element.","points":["A long run of one amplitude drags that average away from zero.","The next bit is then compared against the wrong reference.","A good line encoding scheme prevents long runs of fixed amplitude."],"visual":"baseline5","vlabel":"long run of ones","vcap":["Eight ones in a row: the baseline slides and the next zero looks like something else.",""]},{"id":"criteria","section":"LINE CODING CHARACTERISTICS","nav":"The other three criteria","layout":"wide","kicker":"CRITERIA 4-6","title":"What else a line code must do","lead":"The remaining three criteria from the lecture.","cards":[["Error detection","Modifications in the data that allow built-in error detection and correction.","criterion 4"],["Noise immunity","Every channel attenuates and distorts. The encoding should give high noise immunity.","criterion 5"],["Complexity and cost","Simple with fewer signal levels: easier to build, cheaper to run.","criterion 6"]],"visual":"schemehead","vlabel":"the three families of shape","vcap":["NRZ holds a level, RZ returns to zero, biphase transitions every bit.",""]},{"id":"families","section":"LINE CODING SCHEMES","nav":"Five families","layout":"split","kicker":"LINE CODING SCHEMES","title":"Five broad categories","lead":"Line coding schemes are roughly divided into five families: unipolar, polar, bipolar, multilevel and multitransition.","points":["<b>Unipolar</b> — one polarity only (ON–OFF keying).","<b>Polar</b> — two levels, positive and negative.","<b>Bipolar</b> — three levels: positive, zero, negative.","<b>Multilevel</b> — m data bits into n signal elements (2B1Q, 8B6T).","<b>Multitransition</b> — three levels, transitions instead of levels carry the bits (MLT-3)."],"visual":"taxonomy5","vlabel":"the family tree","vcap":["The next seven slides take them one at a time, with live waveforms.",""]},{"id":"unipolar","section":"UNIPOLAR","nav":"Unipolar NRZ (OOK)","layout":"split","kicker":"1 · UNIPOLAR","title":"ON–OFF keying: 1 is positive, 0 is zero","lead":"The simplest scheme. One polarity only: a 1 is sent as a positive voltage and a 0 as zero. That is why it is called ON–OFF keying, and it is not normally used in data communication.","points":["<b>0</b> → zero voltage, <b>1</b> → positive voltage.","Half the signal power is wasted on the DC component.","Used for Morse code over radio, and in simple optical links."],"visual":"coder","bits":"10110101","scheme":"unipolar","wlabel":"unipolar NRZ — example 10110101","vlabel":"drag the bits, switch the scheme","vcap":["Type your own bits, or press random, and watch the waveform rebuild.",""]},{"id":"nrzl","section":"POLAR","nav":"Polar NRZ-L","layout":"split","kicker":"2 · POLAR / NRZ","title":"NRZ-L: the level is the bit","lead":"Polar means two levels, one positive and one negative. In NRZ-L (NRZ Level) the level itself gives the value of the bit.","points":["<b>0</b> → positive voltage, <b>1</b> → negative voltage (positive logic).","The level never returns to zero inside a bit.","Used in RS-232 serial port communication."],"visual":"coder","bits":"01001101","scheme":"nrzl","wlabel":"NRZ-L — example 01001101","vlabel":"NRZ-L","vcap":["Long runs of the same bit leave no transition, so synchronization is weak.",""]},{"id":"nrzi","section":"POLAR","nav":"Polar NRZ-I","layout":"split","kicker":"2 · POLAR / NRZ","title":"NRZ-I: the transition is the bit","lead":"NRZ-I (NRZ Invert) inverts the level on a 1 and keeps it on a 0. The receiver watches transitions, not absolute levels.","points":["<b>0</b> → no transition, <b>1</b> → transition at the start of the bit.","The first bit needs a reference level — assumed positive here.","Used on compact discs, USB, and 100Base-FX fiber Fast Ethernet."],"visual":"coder","bits":"01101110","scheme":"nrzi","wlabel":"NRZ-I — example 01101110","vlabel":"NRZ-I","vcap":["A run of zeros is a flat line: NRZ-I still needs help for long runs.",""]},{"id":"rz","section":"POLAR","nav":"Polar RZ","layout":"split","kicker":"2 · POLAR / RZ","title":"RZ: back to zero in the middle","lead":"Return-to-zero adds a transition in the middle of every bit: the level goes to +V or −V for the first half and returns to zero for the second half.","points":["<b>1</b> → positive for half a bit, then zero.","<b>0</b> → negative for half a bit, then zero.","The mid-bit transition gives self-synchronization — at the cost of twice the bandwidth."],"visual":"coder","bits":"1011001","scheme":"rz","wlabel":"RZ — example 1011001","vlabel":"RZ","vcap":["Every bit has a guaranteed transition, so the clock can always be recovered.",""]},{"id":"manchester","section":"POLAR","nav":"Manchester","layout":"split","kicker":"2 · POLAR / BIPHASE","title":"Manchester: a transition in every bit","lead":"Manchester combines the logic of RZ and NRZ-L. There is always a transition in the middle of the bit, and its direction carries the data.","points":["<b>0</b> → positive-to-negative transition (IEEE 802.3 convention).","<b>1</b> → negative-to-positive transition.","Used in Ethernet-based local area networks."],"visual":"coder","bits":"0100111","scheme":"manchester","wlabel":"Manchester — example 0100111","vlabel":"Manchester","vcap":["Self-synchronizing and DC-free, but it needs twice the bandwidth of NRZ.",""]},{"id":"diffman","section":"POLAR","nav":"Differential Manchester","layout":"split","kicker":"2 · POLAR / BIPHASE","title":"Differential Manchester","lead":"Differential Manchester combines RZ and NRZ-I: there is always a mid-bit transition, and a 0 adds a transition at the start of the bit.","points":["<b>0</b> → transition at the start of the bit and in the middle.","<b>1</b> → only the mid-bit transition.","Used in token ring networks, and in magnetic and optical storage."],"visual":"coder","bits":"10100","scheme":"diffmanchester","wlabel":"Differential Manchester — example 10100","vlabel":"Differential Manchester","vcap":["Because it reads transitions rather than levels, a reversed pair of wires does not matter.",""]},{"id":"ami","section":"BIPOLAR","nav":"Bipolar AMI","layout":"split","kicker":"3 · BIPOLAR","title":"AMI: ones alternate in polarity","lead":"Bipolar uses three levels. In AMI (Alternate Mark Inversion) a 0 is zero voltage and each 1 alternates between positive and negative.","points":["<b>0</b> → zero voltage.","<b>1</b> → alternating positive and negative voltages.","No DC component, and a wrong polarity is easy to spot: AMI was used in first-generation digital telephony PCM networks."],"visual":"coder","bits":"10011100","scheme":"ami","wlabel":"AMI — example 10011100","vlabel":"AMI","vcap":["Alternating ones cancel each other, so the DC component disappears.",""]},{"id":"pseudo","section":"BIPOLAR","nav":"Pseudoternary","layout":"split","kicker":"3 · BIPOLAR","title":"Pseudoternary: the mirror image of AMI","lead":"Pseudoternary is AMI with the roles swapped: a 1 is zero voltage and a 0 alternates between positive and negative.","points":["<b>0</b> → alternating positive and negative voltages.","<b>1</b> → zero voltage.","Same three levels, same DC-free behaviour, opposite mapping."],"visual":"coder","bits":"10011100","scheme":"pseudoternary","wlabel":"Pseudoternary — example 10011100","vlabel":"Pseudoternary","vcap":["Compare it with AMI above: the same bits, the mapping reversed.",""]},{"id":"compare","section":"WRAP UP","nav":"All seven, side by side","layout":"wide","kicker":"WRAP UP","title":"Which scheme for which job","lead":"The same 8-bit pattern through every scheme in the lecture. Watch the trade-off: transitions buy synchronization, levels buy bit rate, and both cost bandwidth.","table":{"head":["Scheme","Bits per element","DC component","Self-sync","Where it is used"],"rows":[["Unipolar NRZ","1","high","no","Morse over radio, simple links"],["Polar NRZ-L","1","depends","no","RS-232 serial"],["Polar NRZ-I","1","depends","on 1s","CD, USB, 100Base-FX"],["Polar RZ","1","low","yes","short links, older systems"],["Manchester","1","none","yes","Ethernet LANs"],["Differential Manchester","1","none","yes","token ring, magnetic storage"],["Bipolar AMI","1","none","on 1s","first-generation PCM telephony"],["Pseudoternary","1","none","on 0s","variant of AMI"]]},"visual":"coder","bits":"10011100","scheme":"manchester","wlabel":"switch schemes in the control bar","vlabel":"compare live","vcap":["Switch the scheme chip and the same bits are re-encoded instantly.",""]},{"id":"refs","section":"WRAP UP","nav":"References","layout":"wide","kicker":"WRAP UP","title":"References","lead":"Data Communications and Networking, Behrouz Forouzan, University of California, 4th edition — plus the course internet material.","points":["Every figure on this site is redrawn in code from the lecture's own diagrams: no slide images are used.","Quiz questions are drawn from the lecture content only."],"visual":"thanks5","vlabel":"end of lecture 5","vcap":["Digital Transmission &amp; Line Coding","BS208 · Luxor Faculty of Computers and Information"]}];</script>
+<script>/* Shared SVG helpers */
+const V=(()=>{
+  const scale=(s)=>s.replace(/font-size="([\d.]+)"/g,(m,v)=>`font-size="${(v*1.9).toFixed(1)}"`)
+                        .replace(/stroke-width="([\d.]+)"/g,(m,v)=>`stroke-width="${(v*1.4).toFixed(1)}"`);
+  const box=(inner,vb="0 0 900 460")=>`<svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet" role="img">${scale(inner)}</svg>`;
+  const sq=(bits,x,y,w,h)=>{const n=bits.length,bw=w/n;let d=`M${x} ${y+(bits[0]==='1'?-h/2:h/2)}`;
+    for(let i=0;i<n;i++){const yy=y+(bits[i]==='1'?-h/2:h/2),xb=x+(i+1)*bw;
+      d+= i===0?` H${xb}`:` V${yy} H${xb}`;}return d;};
+  const sine=(x,y,w,amp,cyc,phase=0,steps=160)=>{let d='';
+    for(let i=0;i<=steps;i++){const t=i/steps,X=x+t*w,Y=y-amp*Math.sin(2*Math.PI*(cyc*t+phase));
+      d+=(i?' L':'M')+X.toFixed(1)+' '+Y.toFixed(1);}return d;};
+  const harm=(x,y,w,amp,n,phase=0,steps=320,cyc=1)=>{let d='';
+    for(let i=0;i<=steps;i++){const t=i/steps;let v=0;
+      for(let k=1;k<=n;k+=2){v+=Math.sin(2*Math.PI*(k*cyc*t+phase))/k;}
+      const X=x+t*w,Y=y-amp*v;d+=(i?' L':'M')+X.toFixed(1)+' '+Y.toFixed(1);}return d;};
+  const axis=(x0,y0,x1,label,dir=1)=>`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" stroke="#3a4d6d" stroke-width="1.4"/>
+    <path d="M${x1} ${y0} l${-7*dir} -4 v8 z" fill="#3a4d6d"/>${label?`<text x="${x1}" y="${y0+18}" font-size="11" fill="#7f90ad" text-anchor="middle">${label}</text>`:''}`;
+  const txt=(x,y,s,o='')=>`<text x="${x}" y="${y}" font-size="11.5" fill="#93a4c2" ${o}>${s}</text>`;
+  const box2=(x,y,w,h,label,sub,color='#2c4166')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#16243c" stroke="${color}" stroke-width="1.4"/>
+    <text x="${x+w/2}" y="${y+h/2+(sub?-4:4)}" font-size="12" font-weight="700" fill="#dbe6f8" text-anchor="middle">${label}</text>
+    ${sub?`<text x="${x+w/2}" y="${y+h/2+12}" font-size="9.5" fill="#8296b5" text-anchor="middle">${sub}</text>`:''}`;
+  const chip=(x,y,w,h,label,color='#5ee7f7')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}" fill="none" stroke="${color}" stroke-width="1.2" opacity=".85"/>
+    <text x="${x+w/2}" y="${y+h/2+4}" font-size="10.5" font-weight="700" fill="${color}" text-anchor="middle">${label}</text>`;
+  return {box,sq,sine,harm,axis,txt,box2,chip};
+})();
+
+
+/* ---- waveform engine (line coding) ---- */
+const LC=(()=>{
+  const segs=(bits,scheme)=>{
+    const out=[];let E=1,ami=-1,pt=-1,mi=0;const seq=[1,0,-1,0];
+    for(let i=0;i<bits.length;i++){
+      const b=bits[i];
+      if(scheme==='unipolar'){const y=b==='1'?1:0;out.push([i,y,i+1,y]);}
+      else if(scheme==='nrzl'){const y=b==='0'?1:-1;out.push([i,y,i+1,y]);}
+      else if(scheme==='nrzi'){if(b==='1')E=-E;out.push([i,E,i+1,E]);}
+      else if(scheme==='rz'){const y=b==='1'?1:-1;out.push([i,y,i+.5,y]);out.push([i+.5,0,i+1,0]);}
+      else if(scheme==='manchester'){const y=b==='0'?1:-1;out.push([i,y,i+.5,-y]);out.push([i+.5,-y,i+1,-y]);}
+      else if(scheme==='diffmanchester'){const s=b==='0'?-E:E;out.push([i,s,i+.5,-s]);out.push([i+.5,-s,i+1,-s]);E=-s;}
+      else if(scheme==='ami'){let y=0;if(b==='1'){ami=-ami;y=ami;}out.push([i,y,i+1,y]);}
+      else if(scheme==='pseudoternary'){let y=0;if(b==='0'){pt=-pt;y=pt;}out.push([i,y,i+1,y]);}
+      else if(scheme==='mlt3'){if(b==='1'){mi=(mi+1)%4;}const y=seq[mi];out.push([i,y,i+1,y]);}
+      else if(scheme==='ook'){const y=b==='1'?1:0;out.push([i,y,i+1,y]);}
+      else out.push([i,0,i+1,0]);
+    }
+    return out;
+  };
+  const path=(bits,scheme,x,y,w,amp)=>{
+    const n=bits.length||1,ss=segs(bits,scheme);
+    const X=t=>x+t/n*w,Y=v=>y-v*amp;
+    let d=`M${X(0).toFixed(1)} ${Y(ss[0][1]).toFixed(1)}`;
+    for(const [t0,y0,t1] of ss) d+=` L${X(t0).toFixed(1)} ${Y(y0).toFixed(1)} L${X(t1).toFixed(1)} ${Y(y0).toFixed(1)}`;
+    return d;
+  };
+  return {segs,path};
+})();
+
+const GRID=(bits,x,y,w,h,opt={})=>{
+  const n=bits.length||1,bw=w/n;let g='';
+  for(let i=0;i<=n;i++) g+=`<line x1="${(x+i*bw).toFixed(1)}" y1="${y-h-14}" x2="${(x+i*bw).toFixed(1)}" y2="${y+h+14}" stroke="#22314b" stroke-width="1"/>`;
+  for(let i=0;i<n;i++) g+=V.txt((x+i*bw+bw/2).toFixed(1),y+h+34,bits[i],'text-anchor="middle" font-weight="700" fill="#a9bcdd"');
+  return g;
+};
+
+/* animated waveform block, editable through INIT.coder */
+function CODER_SVG(bits,scheme,x=64,y=206,w=772,amp=62,label){
+  const d=LC.path(bits,scheme,x,y,w,amp);
+  const inner=`<g data-scheme="${scheme}" data-bits="${bits}">
+    ${GRID(bits,x,y,w,amp)}
+    <line x1="${x}" y1="${y}" x2="${x+w}" y2="${y}" stroke="#3a4d6d" stroke-width="1.3" stroke-dasharray="5 6"/>
+    <line x1="${x}" y1="${y-amp}" x2="${x+w}" y2="${y-amp}" stroke="#26364f" stroke-width="1" stroke-dasharray="3 7"/>
+    <line x1="${x}" y1="${y+amp}" x2="${x+w}" y2="${y+amp}" stroke="#26364f" stroke-width="1" stroke-dasharray="3 7"/>
+    <text x="${x-14}" y="${y-amp+6}" font-size="10.5" fill="#6d7f9c" text-anchor="end">+V</text>
+    <text x="${x-14}" y="${y+amp+6}" font-size="10.5" fill="#6d7f9c" text-anchor="end">-V</text>
+    <path id="waveP" class="draw" d="${d}" fill="none" stroke="#5ee7f7" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle id="waveDot" r="5.5" fill="#fff" opacity=".95"><animateMotion dur="4.4s" repeatCount="indefinite" path="${d}"/></circle>
+    ${label?`<text x="${x+w/2}" y="46" font-size="11.5" fill="#8296b5" text-anchor="middle">${label}</text>`:''}
+  </g>`;
+  return V.box(inner,'0 0 900 400');
+}
+
+/* generic helpers reused by every lecture */
+const H={
+  arrow:(x0,y0,x1,y1,c='#5ee7f7',w=1.6)=>`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${c}" stroke-width="${w}" marker-end="url(#ah)"/>`,
+  defs:()=>`<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#5ee7f7"/></marker></defs>`,
+  badge:(x,y,t,c='#5ee7f7')=>V.chip(x,y,Math.max(70,t.length*8+22),26,t,c),
+  stage:(x,y,w,h,t,s,c='#2c4166')=>V.box2(x,y,w,h,t,s,c),
+  flow:(x,y,w,items,gap=26)=>{
+    const bw=(w-gap*(items.length-1))/items.length;let o='';
+    items.forEach((it,i)=>{const bx=x+i*(bw+gap);o+=V.box2(bx,y,bw,74,it[0],it[1]);if(i<items.length-1)o+=H.arrow(bx+bw+3,y+37,bx+bw+gap-4,y+37);});
+    return o;
+  },
+};
+const VIS={};
+/* text helper: stacked short lines (V.txt scales ~1.9x, so keep lines <= 52 chars) */
+const TL=(x,y,arr,o='')=>arr.map((t,i)=>V.txt(x,y+i*24,t,o)).join('');
+
+/* hero: bits -> waveform */
+VIS.hero5=()=>{
+  const bits='1011001011', d=LC.path(bits,'nrzl',110,250,680,46);
+  let inner=H.defs();
+  inner+=`<g class="dashmove" opacity=".5"><line x1="70" y1="250" x2="830" y2="250" stroke="#3d5a86" stroke-width="1.3"/></g>`;
+  inner+=GRID(bits,110,250,680,46);
+  inner+=`<path class="draw" d="${d}" fill="none" stroke="#5ee7f7" stroke-width="2.4" stroke-linejoin="round"/>`;
+  inner+=`<circle r="5" fill="#fff"><animateMotion dur="5s" repeatCount="indefinite" path="${d}"/></circle>`;
+  inner+=`<g class="bob"><text x="450" y="120" font-size="13" font-weight="800" fill="#b9f27c" text-anchor="middle">LINE CODING · data → signal</text></g>`;
+  inner+=V.chip(120,360,150,30,'Unipolar','#5ee7f7')+V.chip(290,360,120,30,'Polar','#a78bfa')+V.chip(430,360,140,30,'Bipolar','#fb7185')+V.chip(590,360,170,30,'Multilevel','#b9f27c');
+  inner+=V.txt(450,420,'seven schemes, drawn bit by bit','text-anchor="middle"');
+  return {svg:V.box(inner)};
+};
+
+VIS.roadmap5=()=>{
+  const items=[['01','Digital transmission','baseband recap'],['02','Line coding basics','levels, rates'],['03','Six criteria','what a code must do'],['04','The schemes','drawn live']];
+  let inner=`<g class="dashmove" opacity=".55"><line x1="90" y1="230" x2="810" y2="230" stroke="#3d5a86" stroke-width="1.4"/></g>`;
+  items.forEach((it,i)=>{
+    const x=40+i*212,y=150;
+    inner+=`<g class="pop" style="animation-delay:${i*0.12}s"><rect x="${x}" y="${y}" width="188" height="150" rx="14" fill="#152238" stroke="#2b3f61" stroke-width="1.3"/>
+    <text x="${x+18}" y="${y+40}" font-size="20" font-weight="900" fill="#5ee7f7">${it[0]}</text>
+    <text x="${x+18}" y="${y+78}" font-size="13" font-weight="700" fill="#e6eeff">${it[1]}</text>
+    <text x="${x+18}" y="${y+104}" font-size="10.5" fill="#8296b5">${it[2]}</text>
+    <circle cx="${x+160}" cy="${y+36}" r="5" fill="#5ee7f7" opacity=".8" class="glow"/></g>`;
+  });
+  return {svg:V.box(inner)};
+};
+
+/* baseband vs broadband: two lanes on top, pros/cons below */
+VIS.recap5=()=>{
+  const bb=LC.path('10110010','nrzl',210,120,250,30);
+  let inner=H.defs();
+  inner+=`<rect x="30" y="70" width="840" height="96" rx="14" fill="#101c30" stroke="#28405f"/>`;
+  inner+=V.txt(46,104,'BASEBAND','font-weight="800" fill="#5ee7f7"');
+  inner+=`<path class="draw" d="${bb}" fill="none" stroke="#5ee7f7" stroke-width="2.2"/>`;
+  inner+=`<g class="flowline"><line x1="470" y1="118" x2="540" y2="118" stroke="#5ee7f7" stroke-width="2"/></g>`;
+  inner+=TL(560,104,['one dedicated channel,','whole bandwidth'],'font-size="10.5"');
+  inner+=`<rect x="30" y="180" width="840" height="96" rx="14" fill="#101c30" stroke="#28405f"/>`;
+  inner+=V.txt(46,214,'BROADBAND','font-weight="800" fill="#a78bfa"');
+  inner+=`<path d="${V.sine(210,214,250,22,7)}" fill="none" stroke="#a78bfa" stroke-width="2" class="wave-flow"/>`;
+  inner+=`<g class="flowline"><line x1="470" y1="228" x2="540" y2="228" stroke="#a78bfa" stroke-width="2"/></g>`;
+  inner+=TL(560,214,['bits ride a carrier on','a bandpass channel'],'font-size="10.5"');
+  inner+=`<rect x="30" y="292" width="410" height="150" rx="14" fill="#0f2018" stroke="#2f6b4a"/>`;
+  inner+=V.txt(46,320,'ADVANTAGES','font-weight="800" fill="#b9f27c"');
+  TL(46,348,['storing · cheap hardware','repeaters · encryption','compression · error check'],'font-size="10.5" fill="#cfe4d6"').split('</text>').forEach(s=>{if(s.trim())inner+=s+'</text>'});
+  inner+=`<rect x="460" y="292" width="410" height="150" rx="14" fill="#221420" stroke="#7a3350"/>`;
+  inner+=V.txt(476,320,'DISADVANTAGES','font-weight="800" fill="#fb7185"');
+  TL(476,348,['needs high bandwidth','Tx/Rx must stay in sync','high power · complex · short'],'font-size="10.5" fill="#f0d3dc"').split('</text>').forEach(s=>{if(s.trim())inner+=s+'</text>'});
+  return {svg:V.box(inner)};
+};
+
+VIS.chain5=()=>{
+  let inner=H.defs();
+  const y=150;
+  inner+=V.box2(30,y,150,80,'Digital data','01011','#2c4166');
+  inner+=H.arrow(184,y+40,236,y+40);
+  inner+=V.box2(240,y,190,80,'Line coding','data → signal','#5ee7f7');
+  inner+=H.arrow(434,y+40,486,y+40);
+  inner+=V.box2(490,y,160,80,'Digital signal','on the link','#a78bfa');
+  inner+=H.arrow(654,y+40,706,y+40);
+  inner+=V.box2(710,y,160,80,'Decoding','signal → data','#2c4166');
+  const d=LC.path('1011','nrzl',30,330,840,26);
+  inner+=`<path class="draw" d="${d}" fill="none" stroke="#5ee7f7" stroke-width="2.2"/>`;
+  inner+=V.chip(240,390,150,30,'1 · line coding','#5ee7f7')+V.chip(400,390,150,30,'2 · block coding','#a78bfa')+V.chip(560,390,150,30,'3 · scrambling','#b9f27c');
+  return {svg:V.box(inner)};
+};
+
+VIS.levels5=()=>{
+  let inner='';
+  inner+=V.txt(50,66,'two signal levels','font-weight="700" fill="#9fb3d4"');
+  const b2='1010011', d2=LC.path(b2,'nrzl',50,140,360,34);
+  inner+=GRID(b2,50,140,360,34);
+  inner+=`<path d="${d2}" fill="none" stroke="#5ee7f7" stroke-width="2.2" class="draw"/>`;
+  inner+=V.txt(50,216,'1 bit per pulse','font-size="10.5"');
+  inner+=V.txt(500,66,'four signal levels','font-weight="700" fill="#9fb3d4"');
+  const lv=[1,0.34,-0.34,-1];
+  let d4='M500 140';const bits4=['00','01','10','11','10','01'];
+  bits4.forEach((bb,i)=>{const v=lv[['00','01','10','11'].indexOf(bb)],X=500+i*58;
+    d4+=` L${X} ${140-v*34} L${X+58} ${140-v*34}`;
+    inner+=V.txt(X+29,216,bb,'text-anchor="middle" font-size="10" fill="#a9bcdd"');});
+  inner+=`<path d="${d4}" fill="none" stroke="#a78bfa" stroke-width="2.2" class="draw"/>`;
+  inner+=V.txt(500,242,'2 bits per pulse','font-size="10.5"');
+  inner+=`<rect x="40" y="290" width="830" height="120" rx="14" fill="#101c30" stroke="#28405f"/>`;
+  inner+=TL(60,326,['A pulse = the minimum time for one symbol.','Signal levels = the values a signal may take.','Data levels = the values used to represent data.'],'font-size="11" fill="#c8d6ec"');
+  return {svg:V.box(inner)};
+};
+
+VIS.pulserate=()=>{
+  let inner=H.defs();
+  inner+=`<rect x="30" y="60" width="840" height="130" rx="14" fill="#101c30" stroke="#28405f"/>`;
+  inner+=V.txt(56,110,'N = r × S','font-size="24" font-weight="900" fill="#5ee7f7"');
+  inner+=V.txt(56,142,'r = log₂ L   ·   S = 1/Tp   ·   B = const × S','font-size="11" fill="#9fb3d4"');
+  inner+=V.txt(56,168,'bit rate, baud rate, bandwidth','font-size="10.5" fill="#8296b5"');
+  const b='10110', d=LC.path(b,'nrzl',70,300,760,40);
+  inner+=GRID(b,70,300,760,40);
+  inner+=`<path class="draw" d="${d}" fill="none" stroke="#a78bfa" stroke-width="2.4"/>`;
+  inner+=V.txt(70,392,'here r = 1: baud rate = bit rate','font-size="11"');
+  inner+=V.chip(650,196,200,30,'B ∝ S','#b9f27c');
+  return {svg:V.box(inner)};
+};
+
+VIS.rcases5=()=>{
+  const cases=[['a','1 data element','1 signal element','r = 1','#5ee7f7'],['b','1 data element','2 signal elements','r = ½','#a78bfa'],['c','2 data elements','1 signal element','r = 2','#b9f27c'],['d','4 data elements','1 signal element','r = 4','#fb7185']];
+  let inner='';
+  cases.forEach((c,i)=>{
+    const x=40+i*215,y=100;
+    inner+=`<g class="pop" style="animation-delay:${i*0.1}s"><rect x="${x}" y="${y}" width="190" height="220" rx="14" fill="#152238" stroke="#2b3f61"/>
+    <text x="${x+18}" y="${y+34}" font-size="12" font-weight="800" fill="${c[4]}">CASE ${c[0]}</text>
+    <text x="${x+18}" y="${y+72}" font-size="11" fill="#dbe6f8">${c[1]}</text>
+    <text x="${x+18}" y="${y+98}" font-size="11" fill="#dbe6f8">${c[2]}</text>
+    <text x="${x+18}" y="${y+160}" font-size="22" font-weight="900" fill="${c[4]}">${c[3]}</text>
+    <circle cx="${x+150}" cy="${y+150}" r="26" fill="none" stroke="${c[4]}" stroke-width="1.4" opacity=".7" class="pulse2"/></g>`;
+  });
+  inner+=V.txt(450,380,'r is not always a whole number','text-anchor="middle" font-size="11"');
+  return {svg:V.box(inner)};
+};
+
+VIS.dc5=()=>{
+  let inner='';
+  const b1='111000', d1=LC.path(b1,'nrzl',50,170,350,40);
+  inner+=V.txt(50,80,'high DC component','font-weight="700" fill="#fb7185"');
+  inner+=GRID(b1,50,170,350,40);
+  inner+=`<path class="draw" d="${d1}" fill="none" stroke="#fb7185" stroke-width="2.4"/>`;
+  inner+=`<g class="rise"><line x1="50" y1="170" x2="400" y2="170" stroke="#fb7185" stroke-width="2.2" stroke-dasharray="6 6"/></g>`;
+  inner+=V.txt(50,252,'levels do not cancel','font-size="10.5"');
+  const b2='110010', d2=LC.path(b2,'nrzl',500,170,350,40);
+  inner+=V.txt(500,80,'little / no DC','font-weight="700" fill="#b9f27c"');
+  inner+=GRID(b2,500,170,350,40);
+  inner+=`<path class="draw" d="${d2}" fill="none" stroke="#b9f27c" stroke-width="2.4"/>`;
+  inner+=V.txt(500,252,'+V and −V cancel','font-size="10.5"');
+  inner+=`<rect x="40" y="286" width="830" height="130" rx="14" fill="#101c30" stroke="#28405f"/>`;
+  inner+=TL(60,322,['DC = the 0 Hz offset left on the line.','It wastes energy and cannot pass transformers.','The AC part is everything above 0 Hz.'],'font-size="11" fill="#c8d6ec"');
+  return {svg:V.box(inner)};
+};
+
+VIS.clock5=()=>{
+  let inner='';
+  const bits='10110101';
+  inner+=V.txt(50,70,'sender clock','font-size="11" fill="#9fb3d4"');
+  for(let i=0;i<8;i++) inner+=`<line x1="${60+i*96}" y1="82" x2="${60+i*96}" y2="118" stroke="#5ee7f7" stroke-width="1.6"/>`;
+  const ds=LC.path(bits,'nrzl',60,180,760,36);
+  inner+=GRID(bits,60,180,760,36);
+  inner+=`<path class="draw" d="${ds}" fill="none" stroke="#5ee7f7" stroke-width="2.4"/>`;
+  inner+=V.txt(50,278,'receiver clock (slower)','font-size="11" fill="#fb7185"');
+  for(let i=0;i<8;i++){const x=60+i*96+i*6; inner+=`<line x1="${x}" y1="290" x2="${x}" y2="326" stroke="#fb7185" stroke-width="1.6" class="blink" style="animation-delay:${i*0.15}s"/>`;}
+  inner+=`<rect x="640" y="292" width="200" height="40" rx="10" fill="#2a1622" stroke="#7a3350"/>`;
+  inner+=V.txt(740,318,'bits misread','text-anchor="middle" font-size="11" fill="#fb7185" font-weight="700"');
+  inner+=TL(50,386,['A self-synchronizing code carries its own timing:','every transition marks a bit boundary.'],'font-size="11"');
+  return {svg:V.box(inner)};
+};
+
+VIS.baseline5=()=>{
+  let inner='';
+  const b='1111111100000';
+  const d=LC.path(b,'nrzl',60,220,780,42);
+  inner+=GRID(b,60,220,780,42);
+  inner+=`<line x1="60" y1="220" x2="840" y2="220" stroke="#3a4d6d" stroke-width="1.2" stroke-dasharray="5 6"/>`;
+  inner+=`<path class="draw" d="${d}" fill="none" stroke="#5ee7f7" stroke-width="2.4"/>`;
+  inner+=`<g class="rise"><line x1="60" y1="178" x2="840" y2="178" stroke="#fb7185" stroke-width="2" stroke-dasharray="7 7"/>
+    <text x="70" y="170" font-size="10.5" fill="#fb7185">drifting baseline</text></g>`;
+  inner+=TL(60,320,['A long run of one amplitude pulls the average','(the baseline) away from zero, so the next bit is','compared against the wrong reference.'],'font-size="11" fill="#c8d6ec"');
+  return {svg:V.box(inner)};
+};
+
+VIS.taxonomy5=()=>{
+  let inner=H.defs();
+  inner+=V.box2(30,190,150,64,'LINE CODING','','#5ee7f7');
+  const fams=[['Unipolar',['NRZ (OOK)']],['Polar',['NRZ-L · NRZ-I · RZ','Manchester · Diff. Man.']],['Bipolar',['AMI · Pseudoternary']],['Multilevel',['2B1Q · 8B6T']],['Multitransition',['MLT-3']]];
+  fams.forEach((f,i)=>{
+    const y=40+i*80;
+    inner+=`<line x1="184" y1="222" x2="240" y2="${y+26}" stroke="#2b3f61" stroke-width="1.2"/>`;
+    inner+=`<g class="pop" style="animation-delay:${i*0.1}s"><rect x="240" y="${y}" width="180" height="52" rx="11" fill="#152238" stroke="#2b3f61"/>
+      <text x="256" y="${y+32}" font-size="12.5" font-weight="800" fill="#e6eeff">${f[0]}</text></g>`;
+    f[1].forEach((t,j)=>{inner+=V.txt(436,y+22+j*22,'→ '+t,'font-size="11" fill="#9fb3d4"');});
+  });
+  inner+=V.txt(450,440,'five families, five sets of rules','text-anchor="middle" font-size="11"');
+  return {svg:V.box(inner)};
+};
+
+VIS.coder=(sl)=>({svg:CODER_SVG(sl.bits||'10110010',sl.scheme||'nrzl',64,206,772,62,sl.wlabel||'')});
+
+VIS.thanks5=()=>{
+  return {svg:V.box(`
+    <g class="bob"><text x="450" y="196" font-size="34" font-weight="900" fill="#eaf2ff" text-anchor="middle">Thank you</text></g>
+    <text x="450" y="236" font-size="12" fill="#8296b5" text-anchor="middle">BS208 · Lecture 5 — Digital Transmission &amp; Line Coding</text>
+    <g class="dashmove"><line x1="250" y1="276" x2="650" y2="276" stroke="#3d5a86" stroke-width="1.2"/></g>
+    <text x="450" y="316" font-size="10.5" fill="#6d7f9c" text-anchor="middle">all figures redrawn in code · quiz from the lecture</text>`)}
+};
+
+VIS.schemehead=(sl)=>{
+  const rows=[['NRZ','one level per bit'],['RZ','back to zero mid-bit'],['Biphase','a transition every bit']];
+  let inner='';
+  rows.forEach((r,i)=>{inner+=V.chip(50+i*270,200,250,34,r[0]+' — '+r[1],['#5ee7f7','#a78bfa','#b9f27c'][i]);});
+  return {svg:V.box(inner)};
+};
+
+</script>
+<script>const QUIZ=[{"q":"Line coding is the process of converting digital data to a digital signal.","a":["True","False"],"c":0},{"q":"Which three techniques convert digital data to a digital signal, according to the lecture?","a":["Line coding, block coding and scrambling","ASK, FSK and PSK","PCM, DM and PAM","FDM, TDM and WDM"],"c":0},{"q":"Signal levels are the number of values used to represent data.","a":["True","False"],"c":1},{"q":"A signal has four data levels with a pulse duration of 1 ms. What are the baud rate and the bit rate?","a":["1000 baud, 1000 bps","1000 baud, 2000 bps","2000 baud, 1000 bps","4000 baud, 2000 bps"],"c":1},{"q":"One data element is encoded as two signal elements and the bit rate is 100 kbps. What is the baud rate?","a":["50 kbaud","100 kbaud","200 kbaud","400 kbaud"],"c":2},{"q":"Which relation between bit rate, baud rate and levels is correct?","a":["N = S / log₂ L","N = r × S with r = log₂ L","N = S × L","S = N × L"],"c":1},{"q":"The DC component is the 0 Hz component that acts as an offset in the time domain.","a":["True","False"],"c":0},{"q":"Why is a DC component undesirable?","a":["It increases the bit rate","It wastes energy and cannot pass transformers","It doubles the number of levels","It removes the transitions"],"c":1},{"q":"A self-synchronizing signal carries timing information inside the data, using transitions to mark bit boundaries.","a":["True","False"],"c":0},{"q":"What causes baseline wandering?","a":["A long run of fixed amplitude that pulls the receiver average away from zero","A receiver clock that is too fast","Too many signal levels","A very short cable"],"c":0},{"q":"In unipolar NRZ (ON–OFF keying), how are the bits mapped?","a":["0 = positive, 1 = negative","0 = zero voltage, 1 = positive voltage","1 = zero voltage, 0 = alternating","0 and 1 alternate in polarity"],"c":1},{"q":"In polar NRZ-L with positive logic, how are the bits mapped?","a":["0 = positive, 1 = negative","0 = negative, 1 = positive","1 = zero, 0 = positive","Both bits use positive levels"],"c":0},{"q":"In NRZ-I, a 1 produces a transition at the start of the bit and a 0 produces no transition.","a":["True","False"],"c":0},{"q":"Which scheme returns to zero in the middle of every bit?","a":["NRZ-L","NRZ-I","RZ","AMI"],"c":2},{"q":"In Manchester coding, a 0 is a positive-to-negative transition (IEEE 802.3 convention).","a":["True","False"],"c":0},{"q":"Which scheme is used in Ethernet-based local area networks?","a":["AMI","Pseudoternary","Manchester","Unipolar NRZ"],"c":2},{"q":"In differential Manchester, what marks a 0?","a":["Only the mid-bit transition","A transition at the start of the bit plus the mid-bit transition","No transition at all","A change of amplitude"],"c":1},{"q":"In AMI, how is a 1 encoded?","a":["Zero voltage","Alternating positive and negative voltages","Always positive","A transition in the middle of the bit"],"c":1},{"q":"Pseudoternary is AMI with the mapping reversed: a 1 is zero voltage and a 0 alternates.","a":["True","False"],"c":0},{"q":"Which scheme was used in first-generation digital telephony PCM networks?","a":["Manchester","AMI","NRZ-L","2B1Q"],"c":1},{"q":"Which two schemes have no DC component and self-synchronize every bit?","a":["NRZ-L and NRZ-I","Unipolar and AMI","Manchester and differential Manchester","AMI and pseudoternary"],"c":2}];
+
+const svgSet=(el,markup)=>{const d=new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${markup}</svg>`,'image/svg+xml');
+  el.replaceChildren(...[...d.documentElement.childNodes].map(n=>document.importNode(n,true)));};
+
+const CONTROLS={
+  coder:`<label>bits</label><input id="cBits" class="bitsin" maxlength="12" value="" spellcheck="false"><span class="vread" id="rBits"></span><button class="chip" id="cRnd">random</button><span class="schemes" id="cSchemes"></span>`
+};
+const SCHEME_LIST=[['unipolar','unipolar'],['nrzl','NRZ-L'],['nrzi','NRZ-I'],['rz','RZ'],['manchester','Manchester'],['diffmanchester','Diff. Man.'],['ami','AMI'],['pseudoternary','Pseudotern.']];
+const INIT={
+  coder(root){
+    const scope=root.closest('.figure')||document;
+    const g0=root.querySelector('g[data-scheme]');
+    let scheme=g0.dataset.scheme, bits=g0.dataset.bits;
+    const inp=scope.querySelector('#cBits'), out=scope.querySelector('#rBits');
+    inp.value=bits;
+    const chips=scope.querySelector('#cSchemes');
+    chips.innerHTML=SCHEME_LIST.map(s=>`<button class="chip" data-sch="${s[0]}">${s[1]}</button>`).join('');
+    const paint=()=>{
+      const old=root.querySelector('svg');
+      const tmp=document.createElement('div');
+      tmp.innerHTML=CODER_SVG(bits,scheme);
+      old.replaceWith(tmp.firstElementChild);
+      out.textContent=bits.length+' bits · '+scheme;
+      [...chips.querySelectorAll('[data-sch]')].forEach(b=>b.classList.toggle('on',b.dataset.sch===scheme));
+    };
+    inp.addEventListener('input',()=>{bits=(inp.value.replace(/[^01]/g,'')||'0');paint();});
+    chips.addEventListener('click',e=>{const b=e.target.closest('[data-sch]');if(!b)return;scheme=b.dataset.sch;paint();});
+    scope.querySelector('#cRnd').addEventListener('click',()=>{
+      bits=Array.from({length:8},()=>Math.random()<0.5?'0':'1').join('');inp.value=bits;paint();});
+    paint();
+  }
+};
+
+const app={cur:0};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s);
+
+function copyHTML(sl){
+  let h=`<div class="eyebrow">${sl.kicker||''}</div>`;
+  h+= sl.id==='hero' ? `<h1>${sl.title}</h1>` : `<h2 class="slide-h">${sl.title}</h2>`;
+  if(sl.lead) h+=`<p class="subtitle">${sl.lead}</p>`;
+  if(sl.points) h+=`<ul class="points">${sl.points.map(p=>`<li><span>${p}</span></li>`).join('')}</ul>`;
+  if(sl.cards) h+=`<div class="cards">${sl.cards.map(c=>`<div class="card"><div class="tag">${c[2]}</div><h4>${c[0]}</h4><p>${c[1]}</p></div>`).join('')}</div>`;
+  if(sl.formula) h+=`<div class="formula">${sl.formula}</div>`;
+  if(sl.table) h+=`<table class="data"><thead><tr>${sl.table.head.map(x=>`<th>${x}</th>`).join('')}</tr></thead>
+     <tbody>${sl.table.rows.map(r=>`<tr>${r.map((x,i)=>`<td class="${i?'num':''}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  if(sl.qa) h+=sl.qa.map(q=>`<details class="qa"><summary>${q[0]}</summary><div class="ans">${q[1]}</div></details>`).join('');
+  if(sl.note) h+=`<div class="note">${sl.note}</div>`;
+  return h;
+}
+
+function render(i){
+  const sl=DATA[i]; app.cur=i;
+  const layout=sl.layout||'split';
+  const v=sl.visual&&VIS[sl.visual]?VIS[sl.visual](sl):null;
+  let visual='';
+  if(v){
+    const bar=CONTROLS[sl.visual]?`<div class="vbar"><div class="vcontrols">${CONTROLS[sl.visual]}</div></div>`:'';
+    visual=`<div class="figure"><div class="visual"><div class="vlabel">${sl.vlabel||''}</div>${v.svg}
+      <div class="vcap"><span>${(sl.vcap&&sl.vcap[0])||''}</span><span>${(sl.vcap&&sl.vcap[1])||''}</span></div></div>${bar}</div>`;
+  }
+  $('#slide').className='slide '+(layout==='wide'?'wide':(layout==='full'?'full':''));
+  $('#slide').innerHTML=`<div class="copy">${copyHTML(sl)}</div>${visual}`;
+  if(v&&INIT[sl.visual]) { try{ INIT[sl.visual]($('.visual')); }catch(e){ console.error(e); } }
+  $('#counter').textContent=String(i+1).padStart(2,'0')+' / '+String(DATA.length).padStart(2,'0');
+  $('#progressFill').style.width=((i+1)/DATA.length*100)+'%';
+  document.querySelectorAll('.navitem').forEach(n=>n.classList.toggle('active',+n.dataset.i===i));
+  history.replaceState(null,'','#s'+(i+1));
+  $('.main').scrollTop=0;
+  if(window.innerWidth<=900) $('.sidebar').classList.remove('mobile-open');
+}
+
+function buildNav(){
+  let last='',h='';
+  DATA.forEach((sl,i)=>{
+    if(sl.section!==last){last=sl.section;h+=`<div class="secgroup">${sl.section}</div>`;}
+    h+=`<button class="navitem" data-i="${i}"><span class="num">${String(i+1).padStart(2,'0')}</span><span>${sl.nav||sl.id}</span></button>`;
+  });
+  $('#nav').innerHTML=h;
+  document.querySelectorAll('.navitem').forEach(n=>n.addEventListener('click',()=>go(+n.dataset.i)));
+  $('#pillCount').textContent=DATA.length+' concepts';
+}
+function go(i){ if(i<0||i>=DATA.length) return; render(i); }
+function next(){go(Math.min(DATA.length-1,app.cur+1));}
+function prev(){go(Math.max(0,app.cur-1));}
+
+/* quiz */
+let q={i:0,score:0,answered:false};
+function openQuiz(){ $('#quizModal').classList.add('open'); q={i:0,score:0,answered:false}; drawQ(); }
+function closeQuiz(){ $('#quizModal').classList.remove('open'); }
+function drawQ(){
+  const item=QUIZ[q.i];
+  const box=$('#quizContent');
+  box.innerHTML=`<div class="quizmeta"><span class="pill">${q.i+1} / ${QUIZ.length}</span><div class="qbar"><div style="width:${(q.i)/QUIZ.length*100}%"></div></div>
+    <span class="pill">score ${q.score}</span></div>
+    <div class="quizq">${item.q}</div>
+    <div class="answers">${item.a.map((a,i)=>`<button data-a="${i}">${a}</button>`).join('')}</div>
+    <div class="quizresult" id="qres"></div>
+    <div class="qfoot"><button id="qRestart">Restart</button><button class="primary" id="qNext" disabled>Next →</button></div>`;
+  box.querySelectorAll('.answers button').forEach(b=>b.addEventListener('click',()=>answer(+b.dataset.a)));
+  box.querySelector('#qNext').addEventListener('click',()=>{
+    if(q.i<QUIZ.length-1){q.i++;q.answered=false;drawQ();}
+    else{
+      box.innerHTML=`<div class="quizq">You scored ${q.score} / ${QUIZ.length}</div>
+        <p class="subtitle">${q.score===QUIZ.length?'Every answer correct. The lecture is yours.':'Go back to the slides for the ones you missed, then run it again.'}</p>
+        <div class="qfoot"><button id="qRestart2">Try again</button><button class="primary" id="qClose">Close</button></div>`;
+      box.querySelector('#qRestart2').addEventListener('click',()=>{q={i:0,score:0,answered:false};drawQ();});
+      box.querySelector('#qClose').addEventListener('click',closeQuiz);
+    }
+  });
+  box.querySelector('#qRestart').addEventListener('click',()=>{q={i:0,score:0,answered:false};drawQ();});
+}
+function answer(i){
+  if(q.answered) return; q.answered=true;
+  const item=QUIZ[q.i];
+  const btns=[...document.querySelectorAll('.answers button')];
+  btns.forEach((b,j)=>{b.disabled=true; if(j===item.c) b.classList.add('correct'); if(j===i&&i!==item.c) b.classList.add('wrong');});
+  if(i===item.c){q.score++; $('#qres').innerHTML='<b>Correct.</b>';}
+  else $('#qres').innerHTML='<b>Not this time.</b> The right answer is highlighted.';
+  $('#qNext').disabled=false;
+  document.querySelector('.qbar>div').style.width=((q.i+1)/QUIZ.length*100)+'%';
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  buildNav();
+  const start=Math.max(0,(parseInt((location.hash||'').replace('#s',''),10)||1)-1);
+  render(Math.min(start,DATA.length-1));
+  $('#next').addEventListener('click',next);
+  $('#prev').addEventListener('click',prev);
+  $('#quizBtn').addEventListener('click',openQuiz);
+  $('#closeQuiz').addEventListener('click',closeQuiz);
+  $('#quizModal').addEventListener('click',e=>{if(e.target.id==='quizModal') closeQuiz();});
+  $('#fullBtn').addEventListener('click',()=>{const d=document.documentElement;
+    if(!document.fullscreenElement) d.requestFullscreen&&d.requestFullscreen(); else document.exitFullscreen&&document.exitFullscreen();});
+  $('#outlineBtn').addEventListener('click',()=>$('.sidebar').classList.toggle('mobile-open'));
+  document.addEventListener('keydown',e=>{
+    if($('#quizModal').classList.contains('open')){ if(e.key==='Escape') closeQuiz(); return; }
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next();}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev();}
+    if(e.key==='Home'){go(0);} if(e.key==='End'){go(DATA.length-1);}
+    if(e.key==='q'||e.key==='Q'){openQuiz();}
+  });
+  let sx=0,sy=0;
+  const main=$('.main');
+  main.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+  main.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6){ dx<0?next():prev(); }
+  },{passive:true});
+});
+</script>
+</body>
+</html>
