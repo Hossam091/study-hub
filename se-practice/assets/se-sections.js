@@ -14,6 +14,7 @@
     return;
   }
   if (empty) empty.hidden = true;
+  if (list) list.hidden = false;
   var arrow = '<span class="go">&#8599;</span>';
   list.innerHTML = S.map(function (s) {
     return '<a class="scard" href="' + s.href + '">' +

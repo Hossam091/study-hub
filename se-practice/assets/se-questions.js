@@ -8,6 +8,10 @@
     if (em) em.hidden = false;
     return;
   }
+  var pkEl = document.getElementById("picker"), sbEl = document.getElementById("scorebar"), emEl = document.getElementById("empty");
+  if (emEl) emEl.hidden = true;
+  if (pkEl) pkEl.hidden = false;
+  if (sbEl) sbEl.hidden = false;
   var LETTERS = ["A", "B", "C", "D", "E"];
   DOCS.forEach(function (d) {
     d.mcq = d.mcq || [];
