@@ -1,0 +1,557 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Software Engineering · Lecture 03</title><style>
+:root{--bg:#080e1c;--panel:#111a2d;--panel2:#17243b;--ink:#f4f7ff;--muted:#9daac3;--cyan:#5ee7f7;--violet:#a78bfa;--pink:#fb7185;--lime:#b9f27c;--line:#283753}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 5%,#1a2d4b 0,transparent 38%),var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow:hidden}button{font:inherit;cursor:pointer;color:inherit;border:1px solid var(--line);background:#15223a;border-radius:13px;padding:10px 14px}.app{height:100dvh;display:grid;grid-template-columns:270px 1fr;grid-template-rows:72px 1fr 66px;grid-template-areas:'side top' 'side main' 'side foot'}.top{grid-area:top;display:flex;align-items:center;justify-content:space-between;padding:0 26px;border-bottom:1px solid #24324a;background:#091120dd}.brand{display:flex;gap:12px;align-items:center;font-weight:900}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#07101e;font-weight:900}.sidebar{grid-area:side;background:#0a1222;border-right:1px solid #24324a;padding:20px 12px;overflow:auto}.course-label{font-size:11px;color:#8192b1;letter-spacing:.18em;font-weight:900;padding:8px 10px 14px}.navitem{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:transparent;padding:10px;border-radius:12px;color:#b7c4dc;font-size:12px;margin:2px 0;cursor:pointer}.navitem.active{background:#182743;color:#fff}.num{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:#152139;color:#90a5c8;flex-shrink:0;font-weight:700}.navitem.active .num{background:var(--cyan);color:#061322;font-weight:900}.main{grid-area:main;overflow:auto;padding:clamp(14px,3vw,40px);scrollbar-gutter:stable;scroll-behavior:smooth}.slide{width:min(1250px,100%);min-height:100%;margin:auto;display:grid;grid-template-columns:minmax(280px,.85fr) minmax(380px,1.15fr);gap:clamp(18px,3vw,42px);align-items:center;animation:enter .35s ease both}.slide.full{grid-template-columns:1fr}.copy{min-width:0}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--cyan);font-weight:900}.eyebrow:before{content:'';display:inline-block;width:22px;height:2px;background:var(--cyan);vertical-align:middle;margin-right:9px}h1{font-size:clamp(28px,3.6vw,54px);line-height:1.06;letter-spacing:-.03em;margin:16px 0}.accent{background:linear-gradient(100deg,var(--cyan),var(--violet));-webkit-background-clip:text;color:transparent}.subtitle{color:#c1cce0;font-size:16px;line-height:1.6}.points{list-style:none;padding:0;display:grid;gap:12px;margin:22px 0}.points li{display:flex;gap:11px;color:#dce5f7;font-size:clamp(13px,1.05vw,16px);line-height:1.55}.points li:before{content:'';flex:0 0 8px;height:8px;margin-top:7px;border-radius:3px;background:var(--cyan);box-shadow:0 0 14px #5ee7f755}.note{margin-top:20px;padding:14px 16px;border-left:3px solid var(--violet);background:#141f34;border-radius:0 12px 12px 0;color:#b7c5dd;font-size:13px;line-height:1.7}.visual{height:clamp(330px,64vh,620px);min-height:330px;border:1px solid #263955;border-radius:28px;background:linear-gradient(145deg,#14223aee,#0d1628f2);position:relative;overflow:hidden;display:grid;place-items:center}.visual:before{content:'';position:absolute;inset:0;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:30px 30px}.visual svg{width:100%;height:100%;display:block;position:absolute;inset:0;z-index:1}.vlabel,.caption{position:absolute;left:22px;right:22px;z-index:2;color:#8192b1;font-size:10px;letter-spacing:.15em;font-weight:900}.vlabel{top:20px}.caption{bottom:18px;display:flex;justify-content:space-between;font-weight:500}.footer{grid-area:foot;border-top:1px solid #24324a;background:#091120dd;display:flex;align-items:center;gap:18px;padding:0 24px}.progress{height:4px;flex:1;background:#1d2a41;border-radius:20px;overflow:hidden}.progress div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .3s}.footnum{color:var(--muted);font-size:12px;min-width:60px}.controls{display:flex;gap:8px}.primary{background:var(--cyan);border-color:var(--cyan);color:#061322;font-weight:900}.modal{position:fixed;inset:0;background:#020713dd;z-index:9;display:none;place-items:center;padding:18px}.modal.open{display:grid}.modalbox{width:min(700px,100%);max-height:85vh;overflow:auto;background:#101b30;border:1px solid var(--line);border-radius:24px;padding:24px}.answers{display:grid;gap:10px}.answers button{text-align:left;padding:12px 16px;border-radius:12px;background:#17253d;border:1px solid #283753}.answers button.correct{border-color:var(--lime);background:#173d28;color:#b9f27c}.answers button.wrong{border-color:var(--pink);background:#3d1722;color:#fb7185}@keyframes spin{to{transform:rotate(360deg)}}@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@media(max-width:900px){.app{grid-template-columns:1fr;grid-template-rows:60px 1fr 64px;grid-template-areas:'top' 'main' 'foot'}.sidebar{display:none}.top{padding:0 12px}.main{padding:14px}.slide{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;gap:12px}.slide.full{grid-template-columns:1fr}.copy{padding:4px}.slide h1{font-size:clamp(26px,7.5vw,40px);margin:10px 0}.points{margin:14px 0;gap:8px}.visual{height:clamp(280px,44vh,400px);min-height:280px}.footer{padding:0 10px;gap:8px}.controls button{padding:8px}.footnum{min-width:48px}}@media(max-height:700px) and (min-width:901px){.main{padding:18px}.slide{align-items:start}.visual{height:calc(100vh - 190px);min-height:300px}.points{gap:8px}}
+</style></head><body><div class="app"><aside class="sidebar"><div class="course-label">SOFTWARE ENGINEERING / CS205</div><div id="nav"></div></aside><header class="top"><div class="brand"><div class="logo">SE</div><div>SOFTWARE ENGINEERING<div style="font-size:11px;color:var(--muted);letter-spacing:.14em">LECTURE 03 · PROCESS MODELS & CBSE</div></div></div><div class="topright"><button id="contents">☷ Contents</button> <button id="quiz">✦ Quiz</button> <button id="full">⛶</button></div></header><main class="main" id="main"><div class="slide" id="slide"></div></main><footer class="footer"><div class="footnum" id="count">01 / 22</div><div class="progress"><div id="fill"></div></div><div class="controls"><button id="prev">← Previous</button><button id="next" class="primary">Next →</button></div></footer></div><div class="modal" id="modal"><div class="modalbox"><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="eyebrow">KNOWLEDGE CHECK</div><h2>Lecture 03 Quiz</h2></div><button id="close">✕</button></div><div id="quizbody"></div></div></div><script>
+const slides = [
+  {
+    "section": "START HERE",
+    "title": "Software Engineering",
+    "kicker": "CS205 · LECTURE 03",
+    "bullets": [
+      "Software Engineering · Lecture 3",
+      "Prepared by Ibrahim Shawky Farahat",
+      "Faculty of Computers and Information · Luxor University"
+    ],
+    "note": "This lecture revisits software process models, introduces Component-Based Software Engineering (CBSE/COTS), Iterative Models, and Prototyping.",
+    "kind": "hero"
+  },
+  {
+    "section": "REVISIT",
+    "title": "Software Process Model (Revisit)",
+    "kicker": "CORE CONCEPT",
+    "bullets": [
+      "Software process model provides a software process structure well suited for a class of projects.",
+      "Serves as an organized framework to plan, guide, and control development activities.",
+      "Helps development teams structure work according to project requirements and constraints."
+    ],
+    "note": "A process model adapts software engineering principles to the specific needs of a project class.",
+    "kind": "revisit"
+  },
+  {
+    "section": "OVERVIEW",
+    "title": "Software Process Models",
+    "kicker": "SEVEN KEY MODELS",
+    "bullets": [
+      "Waterfall Model",
+      "Component-Based Development Model (CBSE)",
+      "Iterative Model",
+      "Prototype Model",
+      "Agile Model",
+      "Spiral Model",
+      "Incremental Model"
+    ],
+    "note": "This lecture focuses on Component-Based Development, Iterative Models, and Prototyping.",
+    "kind": "models"
+  },
+  {
+    "section": "CBSE",
+    "title": "Component-Based Models (CBSE)",
+    "kicker": "REUSE-ORIENTED ENGINEERING",
+    "bullets": [
+      "Systems are built by assembling existing, reusable components instead of creating everything from scratch.",
+      "Developers select ready-made software parts, adapt them if needed, and integrate them to build the final system.",
+      "Based on systematic reuse using existing components or COTS (Commercial-Off-The-Shelf) systems.",
+      "COTS refers to ready-made software available for purchase and use without scratch development.",
+      "Useful when the client requires delivery on time and custom development is not possible within schedule."
+    ],
+    "note": "CBSE reduces scratch coding by leveraging COTS and reusable modules to meet tight deadlines.",
+    "kind": "cbse_def"
+  },
+  {
+    "section": "COMPONENTS",
+    "title": "Types of Software Components",
+    "kicker": "THREE MAIN TYPES",
+    "bullets": [
+      "Web Services: Developed according to service standards, available for remote invocation.",
+      "Collections of Objects: Developed as a package to be integrated with a component framework.",
+      "Stand-alone Application Systems: Configured for use in a particular environment; general-purpose systems with many features adapted for specific applications."
+    ],
+    "note": "Components range from cloud/web services to class packages and full off-the-shelf software systems.",
+    "kind": "cbse_types"
+  },
+  {
+    "section": "CBSE STAGES",
+    "title": "Reuse-Oriented Engineering Stages",
+    "kicker": "PROCESS FLOW (FIGURE 2.3)",
+    "bullets": [
+      "Requirements Specification: Brief descriptions of essential requirements and desirable features.",
+      "Software Discovery & Evaluation: Search for and evaluate candidate components against essential requirements.",
+      "Requirements Refinement: Refine requirements based on discovered reusable components.",
+      "Branch A: Application System Configuration (if a full COTS application is available).",
+      "Branch B: Component Adaptation, New Component Development, and Integration."
+    ],
+    "note": "Requirements are refined continuously to align with available off-the-shelf software and components.",
+    "kind": "cbse_stages_flow"
+  },
+  {
+    "section": "CBSE STAGES",
+    "title": "CBSE Stages (Part 1)",
+    "kicker": "SPECIFICATION & DISCOVERY",
+    "bullets": [
+      "Requirements Specification: Brief descriptions of essential requirements and desirable system features are introduced.",
+      "Software Discovery and Evaluation: A search is made for components/systems providing required functionality; candidates evaluated for essential requirements and suitability.",
+      "Requirements Refinement: Requirements are modified to reflect available components, re-defining system specifications. If impossible, discovery is re-entered."
+    ],
+    "note": "In CBSE, requirements flex to fit existing components rather than building everything custom.",
+    "kind": "cbse_stages_a"
+  },
+  {
+    "section": "CBSE STAGES",
+    "title": "CBSE Stages (Part 2)",
+    "kicker": "CONFIGURATION & INTEGRATION",
+    "bullets": [
+      "Application System Configuration: If an off-the-shelf application meeting requirements is available, it is configured for use to create the new system.",
+      "Component Adaptation and Integration: Reusable components are modified to fit the system and combined to function together.",
+      "New Component Development: Created when no suitable existing components are available."
+    ],
+    "note": "Final system delivery relies on configuring standalone COTS or integrating adapted components.",
+    "kind": "cbse_stages_b"
+  },
+  {
+    "section": "EVALUATION",
+    "title": "Advantages of CBSE Model",
+    "kicker": "KEY BENEFITS",
+    "bullets": [
+      "Reduces the amount of software to be developed from scratch.",
+      "Reduces overall development time and project costs.",
+      "Enables faster product delivery to the customer.",
+      "Increases system reliability and reduces project failure risk since components are pre-tested and proven."
+    ],
+    "note": "Reusing pre-tested software significantly reduces schedule, cost, and defect risks.",
+    "kind": "cbse_pros"
+  },
+  {
+    "section": "EVALUATION",
+    "title": "Disadvantages of CBSE Model",
+    "kicker": "LIMITATIONS & RISKS",
+    "bullets": [
+      "System may not meet real needs of users due to requirement compromise.",
+      "Limited customization options available.",
+      "Control over system evolution (maintenance) is lost as third-party vendors update components."
+    ],
+    "note": "Compromising user requirements and losing control over future maintenance are key drawbacks.",
+    "kind": "cbse_cons"
+  },
+  {
+    "section": "ITERATIVE",
+    "title": "The Iterative Model",
+    "kicker": "REPEATED CYCLES",
+    "bullets": [
+      "Built through repeated cycles (iterations) and smaller portions rather than delivering the complete system all at once.",
+      "Allows developers to incorporate user feedback early in the life cycle.",
+      "Progressively improves the system until it satisfies all requirements."
+    ],
+    "note": "Iterative development replaces single-pass builds with continuous feedback loops.",
+    "kind": "iterative"
+  },
+  {
+    "section": "ITERATIVE",
+    "title": "When to Use the Iterative Model",
+    "kicker": "USE CASES",
+    "bullets": [
+      "Projects where requirements are not fully understood at the beginning.",
+      "Systems that need frequent feedback from end users.",
+      "Large or complex systems that cannot be developed in a single pass.",
+      "Projects requiring early risk identification and mitigation."
+    ],
+    "note": "Ideal for complex systems with high requirement ambiguity or changing business goals.",
+    "kind": "iterative_when"
+  },
+  {
+    "section": "ITERATIVE",
+    "title": "Examples of Iterative Models",
+    "kicker": "MODEL CATEGORIES",
+    "bullets": [
+      "Prototype Model",
+      "Incremental Model",
+      "Spiral Model",
+      "Agile Model"
+    ],
+    "note": "Prototyping, Incremental, Spiral, and Agile processes all build software iteratively.",
+    "kind": "iterative_examples"
+  },
+  {
+    "section": "PROTOTYPE",
+    "title": "The Prototype Model",
+    "kicker": "PRELIMINARY VERSION (نسخة مبدئية)",
+    "bullets": [
+      "A preliminary version (نسخة مبدئية) built to demonstrate (عرض) core features and gather feedback.",
+      "Not the final product, but a working mockup to refine requirements before full development.",
+      "Suitable when requirements are not well understood by customers or developers.",
+      "Follows normal software stages, but not performed fully."
+    ],
+    "note": "A prototype gives stakeholders a tangible preview to clarify ambiguous requirements.",
+    "kind": "proto_def"
+  },
+  {
+    "section": "PROTOTYPE STAGES",
+    "title": "Stages of Prototyping Model",
+    "kicker": "PROTOTYPING CYCLE",
+    "bullets": [
+      "Communication",
+      "Quick Plan",
+      "Modeling Quick Design",
+      "Construction of Prototype",
+      "Deployment, Delivery & Feedback",
+      "Refinements repeat until requirements specifications document is finalized -> Design -> Code -> Test."
+    ],
+    "note": "The prototyping cycle repeats feedback until customer requirements are fully validated.",
+    "kind": "proto_stages_flow"
+  },
+  {
+    "section": "PROTOTYPE STAGES",
+    "title": "Prototyping Stages (Part 1)",
+    "kicker": "COMMUNICATE, PLAN, DESIGN",
+    "bullets": [
+      "Communication: Developer meets customer to identify known requirements.",
+      "Quick Plan: A plan for a prototype based on available requirements is created.",
+      "Modelling Quick Design: Focuses on aspects visible to the user, such as input and output interfaces."
+    ],
+    "note": "Quick Design concentrates on user interfaces and visible interactions rather than backend logic.",
+    "kind": "proto_stages_a"
+  },
+  {
+    "section": "PROTOTYPE STAGES",
+    "title": "Prototyping Stages (Part 2)",
+    "kicker": "CONSTRUCT, DELIVER, ITERATE",
+    "bullets": [
+      "Construction of Prototype: The prototype is implemented based on the quick design.",
+      "Deployment Delivery & Feedback: Prototype is delivered to the customer to evaluate and refine requirements.",
+      "Steps 1–5 are repeated one or more times until a final requirement specifications document is produced."
+    ],
+    "note": "Evaluations loop repeatedly until the final requirement specifications document is produced.",
+    "kind": "proto_stages_b"
+  },
+  {
+    "section": "PROTOTYPE TYPES",
+    "title": "Types of Prototyping Models",
+    "kicker": "THROWAWAY VS EVOLUTIONARY",
+    "bullets": [
+      "Rapid Throwaway Prototyping: Built to explore ideas and collect feedback, then discarded; not intended to become the final system; used when requirements are poorly understood.",
+      "Evolutionary Prototyping: Initial prototype is incrementally refined based on user feedback until it evolves into the final system; continuously improved, saving time and effort."
+    ],
+    "note": "Rapid Throwaway is discarded after requirements learning; Evolutionary becomes the production system.",
+    "kind": "proto_types"
+  },
+  {
+    "section": "EVALUATION",
+    "title": "Advantages of Prototyping Model",
+    "kicker": "BENEFITS",
+    "bullets": [
+      "Useful when requirements are not clear to developers.",
+      "Users get a feel for the actual system early in the development lifecycle.",
+      "Reduces project cost by minimizing major changes required in the final software."
+    ],
+    "note": "Early user feedback prevents late-stage rework and aligns user expectations.",
+    "kind": "proto_pros"
+  },
+  {
+    "section": "EVALUATION",
+    "title": "Disadvantages of Prototyping Model",
+    "kicker": "DRAWBACKS",
+    "bullets": [
+      "The process visibility is low for management.",
+      "May require several iterations before producing the requirement specifications document.",
+      "May increase overall project time and cost to produce the final software.",
+      "Resulting systems may be poorly structured due to rapid, ad-hoc iterations."
+    ],
+    "note": "Rapid iteration without proper architectural discipline can lead to poorly structured systems.",
+    "kind": "proto_cons"
+  },
+  {
+    "section": "REVIEW",
+    "title": "Questions from Lecture 3",
+    "kicker": "CHECK YOUR KNOWLEDGE",
+    "bullets": [
+      "Mention three software models?",
+      "Discuss briefly with drawing the stages of Reuse-oriented software process?",
+      "What are the advantages and disadvantages of Reuse-oriented software process?",
+      "Describe with drawing the stages of the prototype model?",
+      "What are the disadvantages and advantages of prototype model?",
+      "Distinguish between Types of Prototyping Models?"
+    ],
+    "note": "Be ready to draw both the CBSE process flow (Figure 2.3) and Prototyping feedback loop.",
+    "kind": "review"
+  },
+  {
+    "section": "COMPLETE",
+    "title": "Lecture 3 Complete", "kicker": "RECAP",
+    "bullets": [
+      "Component-Based Software Engineering (CBSE) & COTS",
+      "Types of Components & CBSE Process Flow",
+      "Iterative Development Philosophy & Use Cases",
+      "Prototyping Cycle: Communication to Feedback",
+      "Rapid Throwaway vs. Evolutionary Prototyping",
+      "Advantages and Disadvantages of CBSE & Prototyping"
+    ],
+    "note": "Next: Practice drawing CBSE and Prototyping diagrams from memory for exams.",
+    "kind": "end"
+  }
+];
+
+let current=0;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function node(x,y,w,h,label,color='#5ee7f7',fs=13){
+  return `<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="14" fill="#17253d" stroke="${color}" stroke-width="2.5"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="#f4f7ff" font-size="${fs}" font-weight="800">${label}</text>`;
+}
+function line(x1,y1,x2,y2,color='#405777',dash=''){
+  return `<path d="M${x1} ${y1} L${x2} ${y2}" fill="none" stroke="${color}" stroke-width="3" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
+}
+
+function diagram(s){
+  let k=s.kind, inner='';
+  const C=['#5ee7f7','#a78bfa','#fb7185','#b9f27c','#7aa7ff'];
+
+  if(k==='models' || k==='iterative_examples'){
+    let labs = k==='models' ? 
+      ['WATERFALL','CBSE / COTS','ITERATIVE','PROTOTYPE','AGILE','SPIRAL','INCREMENTAL'] :
+      ['PROTOTYPE','INCREMENTAL','SPIRAL','AGILE'];
+    labs.forEach((l,i)=>{
+      let x = k==='models' ? 85 + (i%3)*165 : 150 + (i%2)*200;
+      let y = k==='models' ? 120 + Math.floor(i/3)*110 : 160 + Math.floor(i/2)*120;
+      inner += node(x, y, 135, 58, l, C[i%5], 11);
+    });
+  }
+  else if(k==='cbse_def'){
+    inner += node(250, 80, 240, 54, 'EXISTING COTS / COMPONENTS', C[0], 12);
+    inner += line(250, 107, 250, 160, C[1]);
+    inner += node(250, 190, 220, 54, 'SELECT & ADAPT', C[1], 12);
+    inner += line(250, 217, 250, 270, C[2]);
+    inner += node(250, 300, 240, 58, 'INTEGRATED FINAL SYSTEM', C[3], 12);
+    inner += `<text x="250" y="375" text-anchor="middle" fill="#9daac3" font-size="12">Systematic Reuse · No Scratch Coding</text>`;
+  }
+  else if(k==='cbse_types'){
+    let labs = [
+      ['WEB SERVICES', 'Service standards & remote APIs', 'Cloud & microservices'],
+      ['OBJECT COLLECTIONS', 'Package of object components', 'Integrated via framework'],
+      ['STAND-ALONE COTS', 'General-purpose applications', 'Configured for specific use']
+    ];
+    labs.forEach((a,i)=>{
+      let y = 100 + i*105;
+      inner += node(135, y, 170, 58, a[0], C[i], 11);
+      inner += `<text x="235" y="${y-5}" fill="#f4f7ff" font-size="12" font-weight="700">${a[1]}</text>`;
+      inner += `<text x="235" y="${y+13}" fill="#9daac3" font-size="11">${a[2]}</text>`;
+    });
+  }
+  else if(k==='cbse_stages_flow'){
+    // Figure 2.3 Reuse-oriented engineering
+    inner += node(75, 100, 110, 46, 'REQUIREMENTS', C[0], 10);
+    inner += line(130, 100, 160, 75, C[1]);
+    inner += line(130, 100, 160, 125, C[1]);
+    inner += node(215, 75, 110, 40, 'DISCOVERY', C[1], 10);
+    inner += node(215, 125, 110, 40, 'EVALUATION', C[1], 10);
+    inner += line(270, 75, 300, 100, C[2]);
+    inner += line(270, 125, 300, 100, C[2]);
+    inner += node(355, 100, 110, 46, 'REFINEMENT', C[2], 10);
+    // Feedback loop back to requirements
+    inner += `<path d="M355 77 C355 35, 75 35, 75 77" fill="none" stroke="${C[4]}" stroke-width="2" stroke-dasharray="4 4"/>`;
+    inner += `<text x="215" y="28" text-anchor="middle" fill="${C[4]}" font-size="10">Alternative Search</text>`;
+    
+    // Branching
+    inner += line(355, 123, 135, 210, C[3]);
+    inner += line(355, 123, 260, 210, C[3]);
+    inner += node(135, 230, 120, 42, 'CONFIGURE COTS', C[3], 9);
+    inner += node(260, 210, 110, 38, 'ADAPT PARTS', C[3], 9);
+    inner += node(260, 255, 110, 38, 'DEVELOP NEW', C[3], 9);
+    inner += line(195, 230, 380, 315, C[0]);
+    inner += line(315, 230, 380, 315, C[0]);
+    inner += node(380, 335, 120, 48, 'INTEGRATE SYSTEM', C[0], 10);
+  }
+  else if(k==='cbse_stages_a'||k==='cbse_stages_b'){
+    let labs = k==='cbse_stages_a' ?
+      [['1. SPECIFICATION', 'Define essential requirements', 'and desirable system features'], ['2. DISCOVERY & EVALUATION', 'Search & evaluate COTS', 'candidate components'], ['3. REFINEMENT', 'Modify specifications to', 'reflect available parts']] :
+      [['4. CONFIGURATION', 'Configure off-the-shelf', 'standalone applications'], ['5. ADAPTATION & INTEGRATION', 'Adapt reusable components', 'and integrate into system']];
+    labs.forEach((a,i)=>{
+      let y = 110 + i*110;
+      inner += node(135, y, 170, 58, a[0], C[i], 10);
+      inner += `<text x="235" y="${y-6}" fill="#f4f7ff" font-size="12" font-weight="700">${a[1]}</text>`;
+      inner += `<text x="235" y="${y+12}" fill="#9daac3" font-size="11">${a[2]}</text>`;
+      if(i < labs.length-1) inner += line(135, y+29, 135, y+81, C[i]);
+    });
+  }
+  else if(k==='cbse_pros'||k==='proto_pros'){
+    let labs = k==='cbse_pros' ?
+      [['LESS CODE', 'Reduced scratch development', 'Focus on integration'], ['TIME & COST', 'Shorter schedule & lower budget', 'Cost-effective builds'], ['FAST DELIVERY', 'Quick market deployment', 'Faster client handover'], ['RELIABILITY', 'Pre-tested, proven components', 'Lower defect risks']] :
+      [['UNCLEAR SPECS', 'Helps when needs are vague', 'Clarifies requirements'], ['USER EXPERIENCE', 'Users get real feel early', 'Tangible preview'], ['COST REDUCTION', 'Minimizes late rework cost', 'Prevents major redesigns']];
+    labs.forEach((a,i)=>{
+      let y = 85 + i*82;
+      inner += node(130, y, 160, 52, a[0], C[i%5], 11);
+      inner += `<text x="225" y="${y-5}" fill="#f4f7ff" font-size="12" font-weight="700">${a[1]}</text>`;
+      inner += `<text x="225" y="${y+13}" fill="#9daac3" font-size="11">${a[2]}</text>`;
+    });
+  }
+  else if(k==='cbse_cons'||k==='proto_cons'){
+    let labs = k==='cbse_cons' ?
+      [['REQUIREMENT COMPROMISE', 'May not meet exact user needs', 'Feature trade-offs required'], ['LIMITED CUSTOMIZATION', 'Restricted feature modifications', 'Vendor constraints'], ['LOST EVOLUTION CONTROL', 'Dependent on third-party updates', 'Vendor lock-in risk']] :
+      [['LOW VISIBILITY', 'Process hard to track for management', 'Uncertain milestones'], ['MULTIPLE ITERATIONS', 'Takes time to settle specs', 'Repeated review cycles'], ['HIGHER TOTAL COST', 'Can exceed budget if uncontrolled', 'Iteration overhead'], ['POOR STRUCTURE', 'Rapid changes degrade architecture', 'Code quality risks']];
+    labs.forEach((a,i)=>{
+      let y = 80 + i*76;
+      inner += node(135, y, 170, 50, a[0], C[i%5], 9);
+      inner += `<text x="235" y="${y-5}" fill="#f4f7ff" font-size="12" font-weight="700">${a[1]}</text>`;
+      inner += `<text x="235" y="${y+12}" fill="#9daac3" font-size="11">${a[2]}</text>`;
+    });
+  }
+  else if(k==='iterative'){
+    inner += `<circle cx="250" cy="190" r="110" fill="none" stroke="${C[0]}" stroke-width="3" stroke-dasharray="8 6" style="animation:spin 20s linear infinite;transform-origin:250px 190px"/>`;
+    inner += node(250, 110, 150, 46, '1. INITIAL BUILD', C[0], 11);
+    inner += node(330, 200, 140, 46, '2. FEEDBACK', C[1], 11);
+    inner += node(250, 280, 150, 46, '3. REFINEMENT', C[2], 11);
+    inner += node(170, 200, 140, 46, '4. NEXT PASS', C[3], 11);
+    inner += node(250, 190, 110, 40, 'ITERATION', C[4], 11);
+  }
+  else if(k==='iterative_when'){
+    let labs = [
+      ['UNCLEAR REQUIREMENTS', 'Needs evolve over time'],
+      ['FREQUENT FEEDBACK', 'Continuous user involvement'],
+      ['LARGE & COMPLEX', 'Cannot build in single pass'],
+      ['RISK MITIGATION', 'Early risk identification']
+    ];
+    labs.forEach((a,i)=>{
+      let x = 120 + (i%2)*220;
+      let y = 140 + Math.floor(i/2)*120;
+      inner += node(x, y, 180, 58, a[0], C[i], 10);
+      inner += `<text x="${x}" y="${y+45}" text-anchor="middle" fill="#b7c5dd" font-size="10">${a[1]}</text>`;
+    });
+  }
+  else if(k==='proto_def'){
+    inner += node(250, 90, 220, 54, 'UNCLEAR REQUIREMENTS', C[0], 11);
+    inner += line(250, 117, 250, 165, C[1]);
+    inner += node(250, 190, 220, 54, 'BUILD PROTOTYPE (MOCKUP)', C[1], 11);
+    inner += line(250, 217, 250, 265, C[2]);
+    inner += node(250, 290, 220, 54, 'GATHER USER FEEDBACK', C[2], 11);
+    inner += `<path d="M250 317 C250 380, 420 380, 420 190 C420 120, 360 90, 360 90" fill="none" stroke="${C[3]}" stroke-width="2" stroke-dasharray="4 4"/>`;
+    inner += `<text x="390" y="250" fill="${C[3]}" font-size="10">Refine Loop</text>`;
+  }
+  else if(k==='proto_stages_flow'){
+    // Prototyping loop diagram
+    let stages = ['COMMUNICATION','QUICK PLAN','QUICK DESIGN','CONSTRUCT PROTO','DELIVERY & FEEDBACK'];
+    stages.forEach((l,i)=>{
+      let a = (i * 72 - 90) * Math.PI / 180;
+      let x = 250 + 130 * Math.cos(a);
+      let y = 190 + 115 * Math.sin(a);
+      inner += node(x, y, 125, 42, l, C[i%5], 9);
+    });
+    inner += `<circle cx="250" cy="190" r="70" fill="none" stroke="${C[0]}" stroke-width="2" stroke-dasharray="5 5"/>`;
+    inner += `<text x="250" y="194" text-anchor="middle" fill="${C[1]}" font-size="11" font-weight="800">REPEATED LOOP</text>`;
+    inner += line(250, 305, 250, 355, C[3]);
+    inner += node(250, 375, 240, 38, 'FINAL SPECS -> DESIGN -> CODE -> TEST', C[3], 9);
+  }
+  else if(k==='proto_stages_a'||k==='proto_stages_b'){
+    let labs = k==='proto_stages_a' ?
+      [['1. COMMUNICATION', 'Meet customer to gather', 'known requirements'], ['2. QUICK PLAN', 'Plan prototype based on', 'available requirements'], ['3. QUICK DESIGN', 'Focus on user-visible', 'input/output interfaces']] :
+      [['4. CONSTRUCTION', 'Implement the working', 'prototype mockup'], ['5. DELIVERY & FEEDBACK', 'Customer evaluates &', 'refines requirements'], ['6. REPEAT / FINALISE', 'Repeat until specifications', 'satisfy all customer needs']];
+    labs.forEach((a,i)=>{
+      let y = 110 + i*110;
+      inner += node(135, y, 170, 58, a[0], C[i], 10);
+      inner += `<text x="235" y="${y-6}" fill="#f4f7ff" font-size="12" font-weight="700">${a[1]}</text>`;
+      inner += `<text x="235" y="${y+12}" fill="#9daac3" font-size="11">${a[2]}</text>`;
+      if(i < labs.length-1) inner += line(135, y+29, 135, y+81, C[i]);
+    });
+  }
+  else if(k==='proto_types'){
+    inner += node(140, 110, 180, 54, 'THROW-AWAY', C[2], 11);
+    inner += `<text x="140" y="180" text-anchor="middle" fill="#c1cce0" font-size="11">Explores ideas & feedback</text>`;
+    inner += `<text x="140" y="200" text-anchor="middle" fill="${C[2]}" font-size="11">DISCARDED AFTER USE</text>`;
+
+    inner += node(360, 110, 180, 54, 'EVOLUTIONARY', C[3], 11);
+    inner += `<text x="360" y="180" text-anchor="middle" fill="#c1cce0" font-size="11">Continuously refined</text>`;
+    inner += `<text x="360" y="200" text-anchor="middle" fill="${C[3]}" font-size="11">BECOMES FINAL SYSTEM</text>`;
+    
+    inner += line(140, 220, 140, 290, C[2]);
+    inner += line(360, 220, 360, 290, C[3]);
+    inner += node(140, 320, 170, 46, 'Unclear Specs', C[2], 10);
+    inner += node(360, 320, 170, 46, 'Evolving Specs', C[3], 10);
+  }
+  else if(k==='review'){
+    inner += `<rect x="40" y="55" width="420" height="310" rx="22" fill="#14223a" stroke="#405777"/>`;
+    ['Software Models Overview', 'CBSE Stages & COTS (Fig 2.3)', 'CBSE Pros & Cons', 'Prototyping Cycle & Stages', 'Throwaway vs Evolutionary'].forEach((l,i)=>{
+      inner += `<text x="80" y="${105+i*52}" fill="${C[i%5]}" font-size="16" font-weight="800">0${i+1}</text>`;
+      inner += `<text x="130" y="${105+i*52}" fill="#f4f7ff" font-size="13">${l}</text>`;
+      if(i<4) inner += `<path d="M80 ${122+i*52} H420" stroke="#304361"/>`;
+    });
+  }
+  else {
+    inner += `<circle cx="250" cy="190" r="125" fill="#5ee7f7" opacity=".05"/>`;
+    inner += `<circle cx="250" cy="190" r="92" fill="none" stroke="#5ee7f7" stroke-dasharray="5 8" stroke-width="2" style="animation:spin 18s linear infinite;transform-origin:250px 190px"/>`;
+    inner += node(250, 180, 260, 75, k==='hero'?'SOFTWARE ENGINEERING':k==='end'?'LECTURE COMPLETE':'PROCESS MODELS', C[1], 13);
+    inner += `<text x="250" y="235" text-anchor="middle" fill="#9daac3" font-size="12">CS205 · LECTURE 03</text>`;
+  }
+
+  return `<div class="visual"><div class="vlabel">CONCEPT VISUALIZER</div><svg viewBox="0 0 500 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Concept diagram">${inner}</svg><div class="caption"><span>SOFTWARE ENGINEERING / CS205</span><span>${String(current+1).padStart(2,'0')} / ${slides.length}</span></div></div>`;
+}
+
+function renderNav(){
+  $('#nav').innerHTML = slides.map((s,i)=>`<button class="navitem ${i===current?'active':''}" data-i="${i}"><span class="num">${String(i+1).padStart(2,'0')}</span><span>${esc(s.title)}</span></button>`).join('');
+  document.querySelectorAll('.navitem').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+}
+
+function render(){
+  let s=slides[current];
+  $('#slide').className = 'slide' + (['models','iterative_examples','review','cbse_types'].includes(s.kind) ? ' full' : '');
+  $('#slide').innerHTML = `<section class="copy"><div class="eyebrow">${esc(s.kicker)}</div><h1>${esc(s.title)}</h1><ul class="points">${s.bullets.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="note"><b style="color:var(--violet)">Key idea:</b> ${esc(s.note)}</div></section>${diagram(s)}`;
+  renderNav();
+  $('#main').scrollTop=0;
+  $('#count').textContent = `${String(current+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;
+  $('#fill').style.width = ((current+1)/slides.length*100) + '%';
+  $('#prev').disabled = current===0;
+  $('#next').textContent = current===slides.length-1 ? 'Restart ↻' : 'Next →';
+}
+
+function go(n){
+  current = (n + slides.length) % slides.length;
+  render();
+}
+
+$('#prev').onclick = ()=>go(Math.max(0, current-1));
+$('#next').onclick = ()=>go(current===slides.length-1 ? 0 : current+1);
+
+document.addEventListener('keydown', e=>{
+  if(e.key==='ArrowRight' || e.key===' '){ e.preventDefault(); go(Math.min(slides.length-1, current+1)); }
+  if(e.key==='ArrowLeft') go(Math.max(0, current-1));
+  if(e.key==='Escape') $('#modal').classList.remove('open');
+});
+
+$('#full').onclick = ()=>document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+$('#contents').onclick = ()=>{
+  let side = $('.sidebar');
+  side.style.display = side.style.display==='block' ? 'none' : 'block';
+  if(innerWidth > 900) side.style.display = 'block';
+};
+
+const quiz = [
+  ['What is Commercial-Off-The-Shelf (COTS)?', ['Custom developed software from scratch', 'Ready-made software available for purchase and use', 'An open-source compiler tool', 'Hardware infrastructure'], 1],
+  ['Which CBSE stage modifies specs based on discovered software?', ['Requirements Specification', 'Requirements Refinement', 'System Testing', 'Maintenance'], 1],
+  ['What is a key disadvantage of Component-Based Software Engineering?', ['High cost of raw coding', 'Slower delivery time', 'System may not meet real needs & loss of evolution control', 'Unreliable pre-tested parts'], 2],
+  ['When is the Iterative Model most suitable?', ['When requirements are fully frozen and clear', 'When projects need frequent feedback and requirements are unclear', 'When no user feedback is allowed', 'For trivial single-day projects'], 1],
+  ['In Prototyping, which stage focuses on user-visible inputs & outputs?', ['Quick Plan', 'Modelling Quick Design', 'Construction of Prototype', 'System Maintenance'], 1],
+  ['Which prototyping type DISCARDS the prototype after gathering feedback?', ['Evolutionary Prototyping', 'Rapid Throwaway Prototyping', 'Incremental Prototyping', 'Waterfall Prototyping'], 1]
+];
+
+let qi=0, score=0;
+function showQ(){
+  if(qi >= quiz.length){
+    $('#quizbody').innerHTML = `<h3>Result: ${score} / ${quiz.length}</h3><p>Review CBSE and Prototyping models, then try again!</p><button onclick="qi=0;score=0;showQ()" style="margin-top:12px">Try again ↻</button>`;
+    return;
+  }
+  let q = quiz[qi];
+  $('#quizbody').innerHTML = `<p style="color:var(--cyan);font-weight:700">${qi+1} / ${quiz.length}</p><h3 style="margin:10px 0 18px">${q[0]}</h3><div class="answers">${q[1].map((a,i)=>`<button data-a="${i}">${a}</button>`).join('')}</div><p id="feedback" style="margin-top:14px;font-weight:700"></p><button id="qnext" style="display:none;margin-top:14px" class="primary">Next question →</button>`;
+  
+  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('[data-a]').forEach(x=>x.disabled=true);
+    let ok = +b.dataset.a === q[2];
+    if(ok) score++;
+    b.classList.add(ok?'correct':'wrong');
+    $('#feedback').textContent = ok ? '✓ Correct!' : '✗ Correct answer: ' + q[1][q[2]];
+    $('#qnext').style.display = 'inline-block';
+  });
+  
+  $('#qnext').onclick = ()=>{ qi++; showQ(); };
+}
+
+$('#quiz').onclick = ()=>{ $('#modal').classList.add('open'); qi=0; score=0; showQ(); };
+$('#close').onclick = ()=> $('#modal').classList.remove('open');
+$('#modal').onclick = e => { if(e.target.id==='modal') $('#modal').classList.remove('open'); };
+
+render();
+</script></body></html>

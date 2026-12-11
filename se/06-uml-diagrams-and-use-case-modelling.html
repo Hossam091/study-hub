@@ -1,0 +1,1600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Engineering · Lecture 06: UML Diagrams and Use Case Modelling</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#080e1c;--panel:#111a2d;--panel2:#17243b;--ink:#f4f7ff;--muted:#9daac3;--cyan:#5ee7f7;--violet:#a78bfa;--pink:#fb7185;--lime:#b9f27c;--line:#283753}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 5%,#1a2d4b 0,transparent 38%),var(--bg);color:var(--ink);font-family:Inter,sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer;color:inherit;border:1px solid var(--line);background:#15223a;border-radius:13px;padding:10px 14px;transition:.2s}button:hover{border-color:var(--cyan);transform:translateY(-1px)}button:focus-visible{outline:2px solid var(--cyan)}
+.app{height:100dvh;display:grid;grid-template-columns:260px 1fr;grid-template-rows:68px 1fr 66px;grid-template-areas:"side top" "side main" "side foot"}
+.top{grid-area:top;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid #24324a;background:#091120cc;backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#081020;font-weight:900}
+.topmeta{font-size:12px;color:var(--muted);letter-spacing:.14em}.topright{display:flex;align-items:center;gap:10px}
+.sidebar{grid-area:side;border-right:1px solid #24324a;background:#0a1222;padding:20px 14px;overflow:auto}
+.course-label{font-size:10px;color:#7484a3;letter-spacing:.2em;font-weight:800;padding:6px 10px 14px}
+.navitem{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:transparent;padding:10px;border-radius:12px;color:#9daac3;font-size:12px;margin:2px 0}
+.navitem .num{width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:#152139;font-size:10px;color:#8798b6}
+.navitem.active{background:#182743;color:#fff}.navitem.active .num{background:var(--cyan);color:#061322;font-weight:900}
+.navitem.done{color:#c5d1e8}.sidebottom{margin-top:22px;padding:14px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(140deg,#131f35,#0d1729)}
+.sidebottom strong{font-size:12px}.sidebottom p{font-size:11px;line-height:1.6;color:var(--muted)}
+.main{grid-area:main;position:relative;overflow-y:auto;overflow-x:hidden;padding:clamp(16px,3vw,42px);display:flex;align-items:flex-start;justify-content:center}
+.ambient{position:absolute;width:430px;height:430px;border-radius:50%;filter:blur(80px);opacity:.11;pointer-events:none;background:var(--violet);right:-100px;top:-130px;animation:float 9s ease-in-out infinite alternate}
+.slide{width:min(1120px,100%);min-height:min(690px,100%);height:auto;position:relative;display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(20px,4vw,56px);align-items:center;animation:enter .42s ease both}
+.slide.full{grid-template-columns:1fr}.copy{position:relative;z-index:2;min-width:0}.eyebrow{font-size:11px;letter-spacing:.22em;color:var(--cyan);font-weight:800;text-transform:uppercase;display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";height:2px;width:26px;background:var(--cyan)}
+h1{font-size:clamp(32px,4.5vw,64px);line-height:1.04;letter-spacing:-.045em;margin:18px 0 22px;font-weight:900}h1 .accent{background:linear-gradient(100deg,var(--cyan),var(--violet));-webkit-background-clip:text;color:transparent}
+.subtitle{font-size:clamp(15px,1.5vw,20px);line-height:1.6;color:#c1cce0;max-width:620px}
+ul.points{padding:0;margin:24px 0;list-style:none;display:grid;gap:12px}ul.points li{display:flex;gap:12px;align-items:flex-start;color:#dce5f7;line-height:1.55;font-size:clamp(13px,1.15vw,16px)}ul.points li:before{content:"";flex:0 0 8px;height:8px;margin-top:7px;border-radius:3px;background:var(--cyan);box-shadow:0 0 14px #5ee7f755}
+.note{margin-top:20px;padding:14px 16px;border-left:3px solid var(--violet);background:#141f34;border-radius:0 12px 12px 0;color:#aebdd7;font-size:13px;line-height:1.7}.note b{color:var(--violet)}
+.visual{height:min(530px,70vh);min-height:300px;border:1px solid #263955;border-radius:28px;background:linear-gradient(145deg,#14223aee,#0d1628f2);position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:0 30px 90px #0003}
+.visual:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:30px 30px;mask-image:linear-gradient(to bottom,black,transparent)}
+.visual .vlabel{position:absolute;top:20px;left:22px;font-size:10px;letter-spacing:.16em;color:#8192b1;font-weight:800;z-index:2}
+.visual svg{width:90%;height:84%;position:relative;z-index:1;overflow:visible}
+.caption{position:absolute;bottom:18px;left:22px;right:22px;color:#8090ad;font-size:11px;display:flex;justify-content:space-between;z-index:2}
+.pill{display:inline-flex;padding:7px 10px;border:1px solid #304363;border-radius:999px;color:#c4d1e9;font-size:11px;margin:4px 5px 0 0}
+.footer{grid-area:foot;border-top:1px solid #24324a;background:#091120dd;display:flex;align-items:center;gap:18px;padding:0 24px}
+.progress{height:4px;flex:1;background:#1d2a41;border-radius:20px;overflow:hidden}.progress>div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));width:0;transition:width .35s}
+.footnum{font-size:12px;color:var(--muted);min-width:65px}.controls{display:flex;gap:8px}.controls button{padding:9px 13px}.primary{background:var(--cyan);border-color:var(--cyan);color:#061322;font-weight:800}
+svg text{font-family:Inter,sans-serif}
+.main{scroll-behavior:smooth;scrollbar-gutter:stable}.slide{padding-bottom:8px}
+@keyframes enter{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}@keyframes float{to{transform:translate(-70px,70px) scale(1.15)}}@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}@keyframes dash{to{stroke-dashoffset:-45}}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.mobilebar{display:none}.modal{position:fixed;inset:0;background:#020713dd;z-index:10;display:none;place-items:center;padding:20px;backdrop-filter:blur(10px)}.modal.open{display:grid}.modalbox{width:min(720px,100%);max-height:85vh;overflow:auto;border:1px solid var(--line);border-radius:24px;background:#101b30;padding:24px}.modalhead{display:flex;justify-content:space-between;align-items:center}.quizq{font-size:20px;font-weight:800;line-height:1.4;margin:22px 0}.answers{display:grid;gap:10px}.answers button{text-align:left}.answers button.correct{border-color:var(--lime);background:#1b382f}.answers button.wrong{border-color:var(--pink);background:#3b202d}.quizresult{margin-top:16px;color:var(--cyan)}
+@media(max-width:900px){.sidebar.mobile-open{display:block;position:fixed;z-index:20;top:58px;bottom:64px;left:0;width:min(300px,85vw);box-shadow:20px 0 50px #0008}.app{grid-template-columns:1fr;grid-template-rows:58px 1fr 64px;grid-template-areas:"top" "main" "foot"}.sidebar{display:none}.top{padding:0 14px}.topmeta{display:none}.main{padding:16px}.slide{grid-template-columns:1fr;grid-template-rows:auto minmax(200px,auto);gap:10px;overflow:visible;align-content:start}.slide.full{grid-template-rows:auto}.copy{padding:8px 4px}.eyebrow{font-size:9px}h1{font-size:clamp(29px,8vw,46px);margin:10px 0 12px}.subtitle{font-size:14px}.points{margin:14px 0!important;gap:7px!important}.points li{font-size:12px!important}.note{font-size:11px;padding:9px 11px;margin-top:10px}.visual{min-height:190px;height:clamp(220px,40vh,360px);border-radius:20px}.visual svg{width:80%;height:80%}.footer{padding:0 12px;gap:10px}.controls button{padding:9px 10px}.footnum{min-width:52px;font-size:10px}.topright button{padding:8px 10px;font-size:11px}.mobilebar{display:inline-flex}}
+@media(max-height:700px) and (min-width:901px){.slide{height:100%;gap:28px}.visual{height:95%;min-height:250px}h1{font-size:46px}.points{gap:8px}.note{margin-top:10px}}
+</style></head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="logo">SE</div><div>SOFTWARE ENGINEERING <span style="color:var(--cyan)">/</span> <span style="color:#8090ad;font-size:12px">CS205</span></div></div><div class="topmeta">LECTURE 06 · UML &amp; USE CASE DIAGRAMS</div><div class="topright"><button class="mobilebar" id="outlineBtn">☰ Slides</button><button id="quizBtn">✦ Quick quiz</button><button id="fullBtn" title="Fullscreen">⛶</button></div></header>
+<aside class="sidebar"><div class="course-label">LECTURE CONTENTS</div><div id="nav"></div><div class="sidebottom"><strong>✦ Study mode</strong><p>Move through the concepts, explore the diagrams, then test yourself with the quick quiz.</p><div class="pill" id="pillCount">36 concepts</div><div class="pill">Interactive diagrams</div></div></aside>
+<main class="main"><div class="ambient"></div><div class="slide" id="slide"></div></main>
+<footer class="footer"><div class="footnum" id="counter">01 / 36</div><div class="progress"><div id="progressFill"></div></div><div class="controls"><button id="prev">← <span class="desktop">Prev</span></button><button id="next" class="primary"><span class="desktop">Next</span> →</button></div></footer>
+</div>
+<div class="modal" id="quizModal"><div class="modalbox"><div class="modalhead"><div><div class="eyebrow">KNOWLEDGE CHECK</div><h2 style="margin:8px 0 0">Quick quiz</h2></div><button id="closeQuiz">✕</button></div><div id="quizContent"></div></div></div>
+<script>
+const slides=[
+{
+"section": "START HERE",
+"title": "UML Diagrams",
+"kicker": "CS205 · LECTURE 06",
+"kind": "hero",
+"subtitle": "A standard visual language for describing how a system is structured and how it behaves",
+"bullets": [
+"Software Engineering (CS205)",
+"Prepared by Ibrahim Shawky Farahat",
+"Lecture 6 · UML diagrams and use case modelling"
+],
+"note": "Requirements say what the system must do. UML gives us the pictures that make those requirements checkable.",
+"ht": "UML <span class=\"accent\">Diagrams</span>",
+"hb": [
+"UML",
+"DIAGRAMS"
+],
+"hn": [
+"MODEL",
+"ACTORS",
+"USE CASE",
+"BUILD"
+]
+},
+{
+"section": "ROADMAP",
+"title": "What We Will Explore",
+"kicker": "LECTURE ROADMAP",
+"kind": "roadmap",
+"bullets": [
+"What UML is, and why the industry standardised on it",
+"Structural diagrams vs. behavioural diagrams",
+"Where UML sits in the software life cycle",
+"The tools that draw it: online, offline and code-based",
+"The use case diagram: actors, use cases, system boundary",
+"Association, include, extend and generalisation",
+"A full worked case: the online e-commerce system"
+],
+"note": "Each idea builds on the previous one - the closing quiz covers all of them."
+},
+{
+"section": "FOUNDATIONS",
+"title": "From Requirements to a Model",
+"kicker": "THE BIG IDEA",
+"kind": "flow",
+"vis": {
+"t": "flow",
+"items": [
+{
+"t": "Business need",
+"c": "violet"
+},
+{
+"t": "Requirements",
+"c": "cyan"
+},
+{
+"t": "UML model",
+"c": "lime"
+},
+{
+"t": "Design and build",
+"c": "pink"
+}
+]
+},
+"bullets": [
+"UML is a standard visual language used to represent and design systems.",
+"It uses diagrams instead of natural language to describe the system.",
+"It helps visualise how the parts of a system are structured and how they interact.",
+"UML is tightly linked with object-oriented design and analysis."
+],
+"note": "A diagram that both the customer and the programmer can read is worth a page of prose."
+},
+{
+"section": "FOUNDATIONS",
+"title": "Why the Industry Uses UML",
+"kicker": "TWO JOBS · ONE LANGUAGE",
+"kind": "split",
+"vis": {
+"t": "split",
+"left": {
+"t": "VISUALISATION",
+"c": "cyan",
+"items": [
+"Clearly represents the structure of the system.",
+"Shows the behaviour of the system.",
+"Turns an abstract idea into something a team can look at."
+]
+},
+"right": {
+"t": "STANDARDISATION",
+"c": "violet",
+"items": [
+"One common notation for every team.",
+"Simplifies understanding of the design.",
+"Communication without re-explaining symbols."
+]
+}
+},
+"bullets": [
+"Visualisation: clearly representing system structure and behaviour.",
+"Standardisation and communication: a common language that simplifies understanding and design."
+],
+"note": "Same diagram, same meaning, whoever drew it - that is the point of a standard."
+},
+{
+"section": "DIAGRAM TYPES",
+"title": "Two Families of UML Diagrams",
+"kicker": "THE CLASSIFICATION",
+"kind": "tree",
+"vis": {
+"t": "tree",
+"root": "UML diagrams",
+"items": [
+{
+"t": "Structural",
+"c": "cyan"
+},
+{
+"t": "Behavioural",
+"c": "violet"
+}
+]
+},
+"bullets": [
+"UML diagrams are divided into two main categories.",
+"Structural diagrams describe the static side of the system.",
+"Behavioural diagrams describe the dynamic side - how it reacts and interacts."
+]
+},
+{
+"section": "DIAGRAM TYPES",
+"title": "Structural vs. Behavioural",
+"kicker": "STATIC AND DYNAMIC",
+"kind": "split",
+"vis": {
+"t": "split",
+"left": {
+"t": "STRUCTURAL",
+"c": "cyan",
+"items": [
+"A clear view of the system architecture.",
+"Shows how the parts are organised and how they relate.",
+"Depicts the static aspects of the system.",
+"Examples: class diagram, component diagram."
+]
+},
+"right": {
+"t": "BEHAVIOURAL",
+"c": "violet",
+"items": [
+"Shows how the system reacts to inputs.",
+"Shows how components interact over time.",
+"Describes system workflows, communication and state changes.",
+"Examples: use case, sequence, activity, state."
+]
+}
+},
+"bullets": [
+"Structural answers: what is the system made of?",
+"Behavioural answers: what does it do, and in what order?"
+]
+},
+{
+"section": "DIAGRAM TYPES",
+"title": "Structural Diagrams",
+"kicker": "THE STATIC VIEW",
+"kind": "cards",
+"vis": {
+"t": "cards",
+"items": [
+{
+"t": "Class Diagram",
+"d": "Classes, attributes, methods and the relationships between classes.",
+"c": "cyan"
+},
+{
+"t": "Component Diagram",
+"d": "The major pieces of software and how they plug together.",
+"c": "violet"
+}
+]
+},
+"bullets": [
+"Structural UML diagrams provide a clear view of the system architecture.",
+"They are visual representations of the static aspects of a system."
+]
+},
+{
+"section": "DIAGRAM TYPES",
+"title": "Behavioural Diagrams",
+"kicker": "THE DYNAMIC VIEW",
+"kind": "cards",
+"vis": {
+"t": "cards",
+"cols": 2,
+"items": [
+{
+"t": "Use Case Diagram",
+"d": "Who uses the system, and which functions each user gets. Drawn in analysis.",
+"c": "cyan"
+},
+{
+"t": "Sequence Diagram",
+"d": "The order of messages between objects over time.",
+"c": "violet"
+},
+{
+"t": "Activity Diagram",
+"d": "The step-by-step flow of a process.",
+"c": "lime"
+},
+{
+"t": "State Diagram",
+"d": "The states an object moves through and what triggers each move.",
+"c": "pink"
+}
+]
+},
+"bullets": [
+"They show how the system reacts to inputs and how components interact over time.",
+"They make system workflows, communication between components and state changes visible."
+]
+},
+{
+"section": "LIFE CYCLE",
+"title": "Where UML Sits in Development",
+"kicker": "ANALYSIS AND DESIGN",
+"kind": "split",
+"vis": {
+"t": "split",
+"left": {
+"t": "IN ANALYSIS",
+"c": "cyan",
+"items": [
+"Focus on what the system should do.",
+"The customer can read it and agree.",
+"Main diagram: use case."
+]
+},
+"right": {
+"t": "IN DESIGN",
+"c": "violet",
+"items": [
+"Focus on how the system will be built.",
+"The team can implement from it.",
+"Main diagrams: class, sequence."
+]
+}
+},
+"bullets": [
+"Analysis: use case diagrams capture what the system does.",
+"Design: class and sequence diagrams capture how it will be built."
+]
+},
+{
+"section": "TOOLS",
+"title": "UML Tools",
+"kicker": "THREE WAYS TO DRAW",
+"kind": "cards",
+"vis": {
+"t": "cards",
+"cols": 3,
+"items": [
+{
+"t": "Online (cloud)",
+"d": "Lucidchart, draw.io, Creately, SmartDraw - nothing to install.",
+"c": "cyan"
+},
+{
+"t": "Offline (desktop)",
+"d": "Visio, Software Ideas Modeler, StarUML, ArgoUML, Visual Paradigm.",
+"c": "violet"
+},
+{
+"t": "Code-based",
+"d": "PlantUML - open source, text syntax, version-control friendly.",
+"c": "lime"
+}
+]
+},
+"bullets": [
+"UML tools fall into three classifications: online, offline and coding tools.",
+"Microsoft Visio is the professional desktop option, with rich templates for every UML diagram.",
+"PlantUML turns plain text into diagrams, so the model can live in git with the code."
+]
+},
+{
+"section": "TOOLS",
+"title": "Choosing a Tool",
+"kicker": "WHAT EACH CLASS IS GOOD AT",
+"kind": "table",
+"vis": {
+"t": "table",
+"rows": [
+[
+"Online",
+"Lucidchart, draw.io, Creately, SmartDraw - share a link, draw in the browser"
+],
+[
+"Offline",
+"Visio, StarUML, ArgoUML, Software Ideas Modeler, Visual Paradigm - installed, rich templates"
+],
+[
+"Code",
+"PlantUML - plain text syntax, diagrams generated from source, easy version control"
+]
+]
+},
+"bullets": [
+"Online tools win on sharing, offline tools on templates and full control.",
+"Code tools win when the diagram must live next to the code and be reviewed like it."
+]
+},
+{
+"section": "REQUIREMENTS LINK",
+"title": "Functional Requirements, Revisited",
+"kicker": "THE BRIDGE TO USE CASES",
+"kind": "quote",
+"vis": {
+"t": "quote",
+"quote": "Functional requirements emphasise what the system does, rather than how it does it.",
+"quoteLabel": "THE DEFINITION",
+"items": [
+{
+"t": "What",
+"d": "The services the system must provide.",
+"c": "cyan"
+},
+{
+"t": "Who",
+"d": "Which user is allowed to ask for each service.",
+"c": "violet"
+},
+{
+"t": "Where",
+"d": "Modelled in the analysis phase, with a use case diagram.",
+"c": "lime"
+}
+]
+},
+"bullets": [
+"Functional requirements are statements of what the system does.",
+"The use case diagram is the picture of exactly those statements."
+]
+},
+{
+"section": "USE CASE",
+"title": "What a Use Case Diagram Shows",
+"kicker": "THE ANALYSIS DIAGRAM",
+"kind": "usecase",
+"vis": {
+"t": "usecase",
+"bn": "ONLINE STORE",
+"b": [
+160,
+40,
+210,
+320
+],
+"a": [
+{
+"n": "Customer",
+"x": 62,
+"y": 160
+}
+],
+"cs": [
+{
+"n": "Login",
+"x": 265,
+"y": 110
+},
+{
+"n": "Place Order",
+"x": 265,
+"y": 200
+},
+{
+"n": "View Balance",
+"x": 265,
+"y": 290
+}
+],
+"as": [
+[
+0,
+0
+],
+[
+0,
+1
+],
+[
+0,
+2
+]
+],
+"z": 1.12
+},
+"bullets": [
+"It shows the users (actors) of a system and the functions (use cases) the system provides.",
+"It illustrates which functions each user gets, and the relationships between users and functions.",
+"It answers one question: what does the system do?",
+"Because of that, it is created during the analysis phase."
+],
+"note": "Actors outside the box, functions inside the box, lines for who may do what."
+},
+{
+"section": "USE CASE",
+"title": "The Four Elements",
+"kicker": "ANY USE CASE DIAGRAM CONTAINS",
+"kind": "checklist",
+"vis": {
+"t": "checklist",
+"items": [
+{
+"t": "Actor(s)",
+"d": "The people or systems outside that interact with it.",
+"c": "cyan"
+},
+{
+"t": "Use cases",
+"d": "The functions and services the system provides.",
+"c": "violet"
+},
+{
+"t": "System boundary",
+"d": "The rectangle that separates inside from outside.",
+"c": "lime"
+},
+{
+"t": "Relationships",
+"d": "The lines that link actors to use cases, and use cases to each other.",
+"c": "pink"
+}
+]
+},
+"bullets": [
+"Miss one of the four and the diagram no longer says who may do what."
+]
+},
+{
+"section": "ELEMENTS",
+"title": "Actors",
+"kicker": "WHO TALKS TO THE SYSTEM",
+"kind": "split",
+"vis": {
+"t": "split",
+"left": {
+"t": "DEFINITION",
+"c": "cyan",
+"items": [
+"An entity external to the system that participates in its story.",
+"Someone (a human) or something (another system, a device) that interacts with it.",
+"Drawn as a stick person with the name written below."
+]
+},
+"right": {
+"t": "RULES",
+"c": "violet",
+"items": [
+"Actor names are unique.",
+"A name represents the role the actor plays, not a person.",
+"Examples: cashier, customer, passenger, payment system, bank."
+]
+}
+},
+"bullets": [
+"An actor receives from the system or inputs to it.",
+"Actors can be users, other systems, or hardware devices.",
+"The same human can appear as two actors if they play two roles."
+]
+},
+{
+"section": "ELEMENTS",
+"title": "Use Cases",
+"kicker": "WHAT THE SYSTEM OFFERS",
+"kind": "usecase",
+"vis": {
+"t": "usecase",
+"bn": "BANK SYSTEM",
+"b": [
+160,
+40,
+210,
+320
+],
+"cs": [
+{
+"n": "Withdraw Money",
+"x": 265,
+"y": 110
+},
+{
+"n": "Pay Bill",
+"x": 265,
+"y": 200
+},
+{
+"n": "Transfer Funds",
+"x": 265,
+"y": 290
+}
+],
+"z": 1.12
+},
+"bullets": [
+"A use case represents a function or service provided by the system.",
+"It is drawn as an ellipse with the name written inside.",
+"The name is usually an active verb plus one or more nouns.",
+"Withdraw Money, Pay Bill, Transfer Funds - each names one service."
+]
+},
+{
+"section": "ELEMENTS",
+"title": "System Boundary",
+"kicker": "INSIDE AND OUTSIDE",
+"kind": "usecase",
+"vis": {
+"t": "usecase",
+"bn": "LIBRARY SYSTEM",
+"b": [
+170,
+50,
+200,
+300
+],
+"a": [
+{
+"n": "Member",
+"x": 70,
+"y": 120
+},
+{
+"n": "Librarian",
+"x": 70,
+"y": 260,
+"c": "lime"
+}
+],
+"cs": [
+{
+"n": "Borrow Book",
+"x": 270,
+"y": 120
+},
+{
+"n": "Return Book",
+"x": 270,
+"y": 200
+},
+{
+"n": "Add New Title",
+"x": 270,
+"y": 280,
+"c": "lime"
+}
+],
+"as": [
+[
+0,
+0
+],
+[
+0,
+1
+],
+[
+1,
+2
+]
+],
+"z": 1.12
+},
+"bullets": [
+"The boundary defines what is inside the system and what is outside.",
+"It draws a clear distinction between the elements that belong to the system and those that do not.",
+"It is drawn as a rectangle that surrounds all the use cases."
+],
+"note": "Everything inside the rectangle is the system. Actors always sit outside it."
+},
+{
+"section": "RELATIONSHIPS",
+"title": "Four Kinds of Relationship",
+"kicker": "HOW THE PIECES CONNECT",
+"kind": "tree",
+"vis": {
+"t": "tree",
+"root": "Relationships",
+"items": [
+{
+"t": "Association",
+"c": "cyan"
+},
+{
+"t": "Include",
+"c": "violet"
+},
+{
+"t": "Extend",
+"c": "pink"
+},
+{
+"t": "Generalisation",
+"c": "lime"
+}
+]
+},
+"bullets": [
+"Relationships describe how actors interact with use cases, and how use cases relate to each other.",
+"They organise system functionality and show dependencies between use cases."
+]
+},
+{
+"section": "RELATIONSHIPS",
+"title": "Association (Communication)",
+"kicker": "THE PLAIN LINE",
+"kind": "usecase",
+"vis": {
+"t": "usecase",
+"bn": "BANK SYSTEM",
+"b": [
+170,
+50,
+200,
+300
+],
+"a": [
+{
+"n": "Customer",
+"x": 70,
+"y": 200
+}
+],
+"cs": [
+{
+"n": "Transfer Funds",
+"x": 270,
+"y": 130
+},
+{
+"n": "Check Balance",
+"x": 270,
+"y": 240
+}
+],
+"as": [
+[
+0,
+0
+],
+[
+0,
+1
+]
+],
+"z": 1.12
+},
+"bullets": [
+"An association represents the interaction between an actor and a use case.",
+"It is a line with no arrowhead.",
+"One actor may be associated with one or more use cases.",
+"One use case may be associated with one or more actors."
+]
+},
+{
+"section": "RELATIONSHIPS",
+"title": "Generalisation (Inheritance)",
+"kicker": "IS-A BETWEEN ACTORS",
+"kind": "usecase",
+"vis": {
+"t": "usecase",
+"bn": "ONLINE STORE",
+"b": [
+170,
+40,
+200,
+320
+],
+"z": 1.12,
+"a": [
+{
+"n": "Customer",
+"x": 62,
+"y": 130
+},
+{
+"n": "Premium Customer",
+"x": 62,
+"y": 270,
+"c": "lime"
+}
+],
+"cs": [
+{
+"n": "Place Order",
+"x": 275,
+"y": 130
+},
+{
+"n": "Free Shipping",
+"x": 275,
+"y": 270,
+"c": "lime"
+}
+],
+"as": [
+[
+0,
+0
+],
+[
+1,
+1
+]
+],
+"ga": [
+[
+1,
+0
+]
+]
+},
+"bullets": [
+"Generalisation shows that one actor is a specialised version of another - an is-a relationship.",
+"The child inherits everything the parent can do, plus possibly more.",
+"The arrow is a solid line with a hollow arrowhead, pointing from child to parent.",
+"Premium Customer inherits Place Order and adds Free Shipping; a plain Customer only places orders."
+],
+"note": "Read the arrow as 'is a kind of': Premium Customer is a kind of Customer."
+},
+{
+"section": "RELATIONSHIPS",
+"title": "Include (<<include>>)",
+"kicker": "ALWAYS PART OF IT",
+"kind": "usecase",
+"vis": {
+"t": "usecase",
+"bn": "ONLINE STORE",
+"b": [
+160,
+40,
+210,
+320
+],
+"a": [
+{
+"n": "Customer",
+"x": 62,
+"y": 200
+}
+],
+"cs": [
+{
+"n": "Place Order",
+"x": 265,
+"y": 120
+},
+{
+"n": "Login",
+"x": 265,
+"y": 270
+}
+],
+"as": [
+[
+0,
+0
+],
+[
+0,
+1
+]
+],
+"inc": [
+[
+0,
+1
+]
+],
+"z": 1.12
+},
+"bullets": [
+"The include relationship means a use case always includes the functionality of another.",
+"The included use case is mandatory - it happens every time.",
+"It is drawn as a dashed arrow labelled <<include>>, pointing from the base use case to the included one.",
+"To place an order, the customer must be logged in - every time."
+]
+},
+{
+"section": "RELATIONSHIPS",
+"title": "Extend (<<extend>>)",
+"kicker": "ONLY SOMETIMES",
+"kind": "usecase",
+"vis": {
+"t": "usecase",
+"bn": "ONLINE STORE",
+"b": [
+160,
+40,
+210,
+320
+],
+"a": [
+{
+"n": "Customer",
+"x": 62,
+"y": 200
+}
+],
+"cs": [
+{
+"n": "Rate Service",
+"x": 265,
+"y": 120,
+"c": "pink"
+},
+{
+"n": "Place Order",
+"x": 265,
+"y": 270
+}
+],
+"as": [
+[
+0,
+1
+]
+],
+"ext": [
+[
+0,
+1
+]
+],
+"z": 1.12
+},
+"bullets": [
+"Extend represents optional behaviour that only happens under certain conditions.",
+"It extends a base use case and is not always executed.",
+"It is drawn as a dashed arrow labelled <<extend>>, pointing from the extending use case to the base.",
+"After placing an order the customer may rate the service - they may also just leave."
+],
+"note": "Include points at what must happen; extend points at what may happen."
+},
+{
+"section": "RELATIONSHIPS",
+"title": "Include vs. Extend",
+"kicker": "THE TABLE TO REMEMBER",
+"kind": "cmp",
+"vis": {
+"t": "cmp",
+"h": [
+"INCLUDE",
+"EXTEND"
+],
+"rows": [
+[
+"Definition",
+"The base use case always includes the functionality of another use case",
+"Optional behaviour that occurs only under certain conditions and extends a base use case"
+],
+[
+"Arrow",
+"Dashed arrow labelled <<include>>",
+"Dashed arrow labelled <<extend>>"
+],
+[
+"Direction",
+"From the base use case to the included one",
+"From the extending use case to the base one"
+],
+[
+"Execution",
+"Mandatory: it happens every time",
+"Not always executed"
+],
+[
+"Example",
+"Create Account includes Validate Email",
+"Place Order extended by Rate Service"
+]
+]
+},
+"bullets": [
+"Both are dashed arrows - the label and the direction are what tell them apart.",
+"Include: base points at the part that always runs. Extend: the extra points back at the base."
+]
+},
+{
+"section": "CASE STUDY",
+"title": "Online E-commerce System",
+"kicker": "THE PROBLEM DEFINITION",
+"kind": "vflow",
+"vis": {
+"t": "vflow",
+"items": [
+{
+"t": "Customer logs in first",
+"d": "No service before login",
+"c": "cyan"
+},
+{
+"t": "Search and select an item",
+"d": "Then place an order with the required details",
+"c": "violet"
+},
+{
+"t": "Fill the payment form",
+"d": "The system processes payment and confirms",
+"c": "lime"
+},
+{
+"t": "May rate the service",
+"d": "Optional, after the purchase",
+"c": "pink"
+},
+{
+"t": "Admin manages accounts",
+"d": "Create or delete user accounts",
+"c": "blue"
+}
+]
+},
+"bullets": [
+"A customer must log in before using any service.",
+"After logging in: search for items, select a product, place an order, fill the payment form, get confirmation.",
+"After the purchase the customer may rate the system - that is optional.",
+"The administrator creates and deletes user accounts."
+]
+},
+{
+"section": "CASE STUDY",
+"title": "The Use Case Diagram",
+"kicker": "SOLUTION",
+"kind": "usecase",
+"vis": {
+"t": "usecase",
+"bn": "ONLINE E-COMMERCE",
+"b": [
+150,
+20,
+230,
+360
+],
+"z": 1.0,
+"a": [
+{
+"n": "Customer",
+"x": 62,
+"y": 140
+},
+{
+"n": "Admin",
+"x": 62,
+"y": 320,
+"c": "lime"
+}
+],
+"cs": [
+{
+"n": "Login",
+"x": 265,
+"y": 66,
+"ry": 24
+},
+{
+"n": "Place Order",
+"x": 265,
+"y": 132,
+"ry": 24
+},
+{
+"n": "Rate Service",
+"x": 265,
+"y": 198,
+"ry": 24,
+"c": "pink"
+},
+{
+"n": "Search Items",
+"x": 265,
+"y": 264,
+"ry": 24
+},
+{
+"n": "Manage Accounts",
+"x": 265,
+"y": 330,
+"ry": 24,
+"c": "lime"
+}
+],
+"as": [
+[
+0,
+0
+],
+[
+0,
+1
+],
+[
+0,
+2
+],
+[
+0,
+3
+],
+[
+1,
+4
+]
+],
+"inc": [
+[
+1,
+0
+]
+],
+"ext": [
+[
+2,
+1
+]
+]
+},
+"bullets": [
+"Login, Search Items, Place Order and Rate Service all belong to the Customer.",
+"Manage Accounts belongs to the Admin only.",
+"Place Order includes Login: the login is mandatory before ordering.",
+"Rate Service extends Place Order: it is optional, after the order."
+],
+"note": "Six elements and three arrow types tell the whole story of the system."
+},
+{
+"section": "PRACTICE",
+"title": "Practice Questions",
+"kicker": "CHECK YOURSELF",
+"kind": "vflow",
+"vis": {
+"t": "vflow",
+"items": [
+{
+"t": "Describe briefly the elements of a use case diagram.",
+"c": "cyan"
+},
+{
+"t": "Distinguish between include and extend relationships.",
+"c": "violet"
+},
+{
+"t": "Distinguish between behavioural and structural UML diagrams.",
+"c": "lime"
+},
+{
+"t": "Which diagrams are drawn in analysis, and which in design?",
+"c": "pink"
+}
+]
+},
+"bullets": [
+"Try answering before you open the quiz."
+]
+},
+{
+"section": "WRAP UP",
+"title": "The Big Picture",
+"kicker": "LECTURE REVIEW",
+"kind": "summary",
+"chips": [
+{
+"t": "UML",
+"c": "violet"
+},
+{
+"t": "STRUCTURAL",
+"c": "cyan"
+},
+{
+"t": "BEHAVIOURAL",
+"c": "lime"
+},
+{
+"t": "ACTORS",
+"c": "pink"
+},
+{
+"t": "USE CASES",
+"c": "blue"
+},
+{
+"t": "RELATIONS",
+"c": "cyan"
+}
+],
+"bullets": [
+"UML is a standard visual language for structure and behaviour.",
+"Structural diagrams show what the system is made of; behavioural diagrams show what it does.",
+"A use case diagram has actors, use cases, a boundary and relationships.",
+"Association is a plain line, generalisation a hollow arrow, include and extend dashed labelled arrows."
+]
+},
+{
+"section": "FINISH",
+"title": "Lecture Complete",
+"kicker": "CS205 · UML",
+"kind": "end",
+"eb": "CS205 · UML AND USE CASES",
+"bullets": [
+"You can now read and draw a use case diagram.",
+"Next lecture: describing each use case in detail, and moving into design."
+],
+"note": "Open the quick quiz to test yourself on every notation and both relationships."
+}
+];
+
+let current=0;
+const $=s=>document.querySelector(s);
+const C={cyan:'#5ee7f7',violet:'#a78bfa',pink:'#fb7185',lime:'#b9f27c',blue:'#7aa7ff'};
+const PAL=['cyan','violet','pink','lime','blue'];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function col(c){return C[c]||C.cyan}
+function wrap(t,max){const w=String(t).split(/\s+/),out=[];let l='';for(const x of w){if(l&&(l+' '+x).length>max){out.push(l);l=x}else l=l?l+' '+x:x}if(l)out.push(l);return out}
+function txt(x,y,lines,o){o=o||{};const s=o.s||12,c=o.c||'#dce5f7',a=o.a||'start',w=o.w||600,lh=o.lh||s*1.3;
+ if(!lines||!lines.length)return '';
+ return `<text x="${x}" y="${y}" font-size="${s}" fill="${c}" font-weight="${w}" text-anchor="${a}">`+lines.map((l,i)=>`<tspan x="${x}" dy="${i?lh:0}">${esc(l)}</tspan>`).join('')+`</text>`}
+function panel(x,y,w,h,r,stroke,fill){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r||13}" fill="${fill||'#17263f'}" stroke="${stroke||'#2b3d5c'}"/>`}
+function node(x,y,label,c,r){c=col(c);r=r||26;return `<circle cx="${x}" cy="${y}" r="${r+7}" fill="${c}" opacity=".08"/><circle cx="${x}" cy="${y}" r="${r}" fill="#14233b" stroke="${c}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${r-6}" fill="${c}" opacity=".14"/><text x="${x}" y="${y+4}" fill="#f4f7ff" font-size="${r>24?11:9}" font-weight="800" text-anchor="middle">${esc(label)}</text>`}
+
+function draw(v,s){
+ const t=v&&v.t;let o='';
+ if(t==='flow'){
+   const it=v.items||[],n=it.length,gap=12,bw=(452-(n-1)*gap)/n,y=155,h=92;
+   it.forEach((x,i)=>{const bx=24+i*(bw+gap),c=col(x.c||PAL[i%5]);
+     o+=panel(bx,y,bw,h,13,c+'55');
+     o+=txt(bx+bw/2,y+30,wrap(x.t,Math.max(9,Math.floor(bw/7))).slice(0,2),{s:11.5,w:800,c:'#f4f7ff',a:'middle',lh:13});
+     if(x.d)o+=txt(bx+bw/2,y+62,wrap(x.d,Math.max(8,Math.floor(bw/5.2))).slice(0,2),{s:9,c:'#9daac3',a:'middle',lh:10.5});
+     if(i<n-1)o+=`<path d="M${bx+bw+1} ${y+h/2} l9 -4 l0 8 z" fill="#334765"/>`;});
+   o+=txt(250,330,['Digital steps, one artefact at a time'],{s:9.5,c:'#6f82a3',a:'middle'});
+   return o;
+ }
+ if(t==='vflow'){
+   const it=v.items||[],n=it.length,g=8,h=(350-(n-1)*g)/n;
+   it.forEach((x,i)=>{const y=26+i*(h+g),c=col(x.c||PAL[i%5]);
+     o+=panel(34,y,432,h,12,c+'44');
+     o+=`<circle cx="62" cy="${y+h/2}" r="15" fill="${c}" opacity=".16"/><text x="62" y="${y+h/2+4.5}" text-anchor="middle" font-size="12" font-weight="900" fill="${c}">${i+1}</text>`;
+     const tl=wrap(x.t,44).slice(0,2);
+     o+=txt(88,x.d?y+h/2-1:(tl.length>1?y+h/2-3:y+h/2+4),tl,{s:12,w:750,c:'#f4f7ff',lh:12.5});
+     if(x.d)o+=txt(88,y+h/2+14,[x.d],{s:9,c:'#8fa0bf'});
+   });
+   return o;
+ }
+ if(t==='cards'){
+   const it=v.items||[],n=it.length;
+   const cols=v.cols||(n<=2?1:(n%3===0?3:2)),rows=Math.ceil(n/cols),gx=10,gy=10;
+   const cw=(455-(cols-1)*gx)/cols,ch=Math.min(120,(352-(rows-1)*gy)/rows);
+   const y0=30+(352-(rows*ch+(rows-1)*gy))/2;
+   it.forEach((x,i)=>{const cx=22+(i%cols)*(cw+gx),cy=y0+Math.floor(i/cols)*(ch+gy),c=col(x.c||PAL[i%5]);
+     o+=panel(cx,cy,cw,ch,13,c+'55','#16253d');
+     const tl=wrap(x.t,Math.max(10,Math.floor((cw-38)/6.2))).slice(0,2);
+     const dl=x.d?wrap(x.d,Math.max(14,Math.floor((cw-26)/5.1))).slice(0,5):[];
+     const bh=tl.length*13.5+(dl.length?dl.length*11+7:0);
+     const top=cy+Math.max(12,(ch-bh)/2+2);
+     o+=`<circle cx="${cx+16}" cy="${top+5}" r="4.5" fill="${c}"/>`;
+     o+=txt(cx+27,top+10,tl,{s:12,w:800,c:'#f4f7ff',lh:13.5});
+     if(dl.length)o+=txt(cx+13,top+tl.length*13.5+13,dl,{s:9.5,c:'#9daac3',w:500,lh:11});
+   });
+   return o;
+ }
+ if(t==='split'){
+   const prep=p=>{const items=(p.items||[]).map(it=>wrap(it,32));const h=items.reduce((a,l)=>a+Math.max(1,l.length)*12+13,0);return {items,h}};
+   const L=prep(v.left),R=prep(v.right);
+   const ph=Math.min(304,Math.max(L.h,R.h)+100),py=190-ph/2;
+   const put=(p,x,pre)=>{const c=col(p.c);
+     o+=panel(x,py,215,ph,16,c+'66','#16253d');
+     o+=txt(x+107,py+36,wrap(p.t,20).slice(0,2),{s:13.5,w:900,c:c,a:'middle',lh:15.5});
+     o+=`<path d="M${x+40} ${py+52} H${x+175}" stroke="${c}" stroke-opacity=".45" stroke-width="1.5"/>`;
+     let y=py+80;
+     pre.items.forEach(lines=>{
+       o+=`<circle cx="${x+18}" cy="${y-4}" r="3" fill="${c}"/>`;
+       o+=txt(x+28,y,lines,{s:10.2,c:'#cfd9ec',lh:12});
+       y+=Math.max(1,lines.length)*12+13;});
+   };
+   put(v.left,22,L);put(v.right,263,R);
+   return o;
+ }
+ if(t==='table'){
+   const rows=v.rows||[],n=rows.length,h=Math.min(46,(358-(n-1)*5)/n);
+   rows.forEach((r,i)=>{const y=30+i*(h+5);
+     o+=`<rect x="26" y="${y}" width="448" height="${h}" rx="9" fill="${i%2?'#152238':'#17263f'}" stroke="#2b3d5c"/>`;
+     o+=txt(42,y+h/2+4,wrap(r[0],15).slice(0,1),{s:11.5,w:800,c:'#5ee7f7'});
+     o+=txt(168,y+h/2+4,wrap(r[1],44).slice(0,2),{s:9.6,c:'#cfd9ec',lh:10.8});
+   });
+   return o;
+ }
+ if(t==='checklist'){
+   const it=v.items||[],n=it.length,h=Math.min(62,(352-(n-1)*6)/n);
+   it.forEach((x,i)=>{const y=26+i*(h+6),c=col(x.c||PAL[i%5]);
+     o+=`<rect x="26" y="${y}" width="448" height="${h}" rx="11" fill="#16253d" stroke="${c}" stroke-opacity=".45"/>`;
+     o+=`<circle cx="52" cy="${y+h/2}" r="13" fill="${c}" opacity=".16"/><path d="M46 ${y+h/2} l4 5 l8 -9" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+     o+=txt(76,y+h/2+4,[x.t],{s:12,w:800,c:'#f4f7ff'});
+     const dl=wrap(x.d,40).slice(0,2);
+     o+=txt(180,dl.length>1?y+h/2-1:y+h/2+4,dl,{s:9.4,c:'#9daac3',lh:10.6});
+   });
+   return o;
+ }
+ if(t==='tree'){
+   const it=v.items||[],n=it.length;
+   o+=panel(150,40,200,58,14,'#5ee7f777');
+   o+=txt(250,76,[v.root],{s:13,w:900,c:'#f4f7ff',a:'middle'});
+   const cw=132,gap=(452-n*cw)/(n-1||1);
+   it.forEach((x,i)=>{const cx=26+i*(cw+(n>1?(452-n*cw)/(n-1):0))+cw/2,cy=265,c=col(x.c);
+     o+=`<path d="M250 98 C250 190 ${cx} 170 ${cx} 228" fill="none" stroke="${c}" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 6"/>`;
+     o+=panel(cx-cw/2,cy,cw,74,14,c+'66','#16253d');
+     o+=txt(cx,cy+34,wrap(x.t,18).slice(0,1),{s:12.5,w:800,c:'#fff',a:'middle'});
+     o+=`<circle cx="${cx}" cy="${cy+52}" r="3" fill="${c}"/>`;
+   });
+   return o;
+ }
+ if(t==='hub'){
+   const it=v.items||[],n=it.length,cx=250,cy=196,R=124;
+   it.forEach((x,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,px=cx+Math.cos(a)*R,py=cy+Math.sin(a)*R;
+     o+=`<line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="#334765" stroke-dasharray="4 6"/>`;
+     o+=node(px,py,'',PAL[i%5],30);
+     o+=txt(px,py+3,wrap(x,11).slice(0,2),{s:8.6,w:800,c:'#f4f7ff',a:'middle',lh:9.4});
+   });
+   o+=`<circle cx="${cx}" cy="${cy}" r="62" fill="#16253d" stroke="#5ee7f7" stroke-width="1.5" opacity=".95"/>`;
+   o+=txt(cx,cy-4,wrap(v.center[0],12),{s:12,w:900,c:'#5ee7f7',a:'middle'});
+   o+=txt(cx,cy+14,wrap(v.center[1],12),{s:9,w:800,c:'#9daac3',a:'middle'});
+   return o;
+ }
+ if(t==='cycle'){
+   const it=v.items||[],n=it.length,cx=250,cy=192,R=116;
+   o+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#334765" stroke-dasharray="5 8"/>`;
+   o+=`<circle cx="${cx}" cy="${cy}" r="50" fill="#16253d" stroke="#5ee7f7" stroke-opacity=".5"/>`;
+   o+=txt(cx,cy-2,['RE'],{s:15,w:900,c:'#5ee7f7',a:'middle'});
+   o+=txt(cx,cy+16,['PROCESS'],{s:8.5,w:800,c:'#9daac3',a:'middle'});
+   it.forEach((x,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,px=cx+Math.cos(a)*R,py=cy+Math.sin(a)*R,c=col(x.c||PAL[i%5]);
+     o+=`<circle cx="${px}" cy="${py}" r="34" fill="#17263f" stroke="${c}" stroke-width="1.6"/>`;
+     o+=txt(px,py-2,wrap(x.t,11).slice(0,2),{s:8.6,w:800,c:'#f4f7ff',a:'middle',lh:9.4});
+   });
+   return o;
+ }
+ if(t==='ladder'){
+   const it=v.items||[],n=it.length;
+   o+=`<path d="M96 352 V58" stroke="#334765" stroke-width="2"/><path d="M96 54 l-5 10 h10 z" fill="#334765"/>`;
+   o+=txt(74,206,['MORE','DETAIL'],{s:8,c:'#6f82a3',a:'middle',w:800,lh:10});
+   it.forEach((x,i)=>{const y=296-i*66,w=140+i*50,c=col(x.c||PAL[i%5]);
+     o+=panel(268-w/2,y,w,50,12,c+'55');
+     o+=txt(268,y+28,wrap(x.t,Math.floor(w/7)).slice(0,2),{s:10,w:800,c:'#f4f7ff',a:'middle',lh:11.5});
+   });
+   return o;
+ }
+ if(t==='quote'){
+   const it=v.items||[],cols=it.length===3?3:2;
+   o+=panel(26,30,448,152,18,'#5ee7f766','#132033');
+   o+=txt(46,56,[v.quoteLabel||'QUOTE'],{s:8.5,w:800,c:'#5ee7f7'});
+   o+=`<text x="28" y="104" font-size="32" fill="#5ee7f7" opacity=".30" font-weight="900">“</text>`;
+   o+=txt(58,104,wrap(v.quote,46).slice(0,4),{s:11.5,c:'#e6eefb',lh:15.5});
+   const gap=8,cw=(452-(cols-1)*gap)/cols,h=124,cy=210;
+   it.forEach((x,i)=>{const cx=24+i*(cw+gap),c=col(x.c||PAL[i%5]);
+     o+=panel(cx,cy,cw,h,12,c+'55');
+     o+=txt(cx+14,cy+28,[x.t],{s:11.5,w:800,c:c});
+     o+=txt(cx+14,cy+48,wrap(x.d,Math.floor((cw-28)/5)).slice(0,5),{s:9.2,c:'#9daac3',lh:10.6});
+   });
+   return o;
+ }
+}
+
+/* ===== extra figure engine: usecase / seq / act / cls ===== */
+const HOLLOW='#152239';
+function _ln(x1,y1,x2,y2,c,dash,w){return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="${w||1.8}" ${dash?`stroke-dasharray="${dash}"`:''}/>`}
+function _ah(x,y,ang,c,kind){
+  const s=8.5,a1=ang-0.44,a2=ang+0.44;
+  const p2=[x-s*Math.cos(a1),y-s*Math.sin(a1)],p3=[x-s*Math.cos(a2),y-s*Math.sin(a2)];
+  const pts=`${x.toFixed(1)},${y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)} ${p3[0].toFixed(1)},${p3[1].toFixed(1)}`;
+  if(kind==='hollow')return `<polygon points="${pts}" fill="${HOLLOW}" stroke="${c}" stroke-width="1.5"/>`;
+  return `<polygon points="${pts}" fill="${c}"/>`;
+}
+function _dia(x,y,ang,c,filled){
+  const s=8.5,w=4.6;
+  const bx=x-s*Math.cos(ang),by=y-s*Math.sin(ang);
+  const nx=-Math.sin(ang)*w,ny=Math.cos(ang)*w;
+  return `<polygon points="${x.toFixed(1)},${y.toFixed(1)} ${(bx+nx).toFixed(1)},${(by+ny).toFixed(1)} ${(x-2*s*Math.cos(ang)).toFixed(1)},${(y-2*s*Math.sin(ang)).toFixed(1)} ${(bx-nx).toFixed(1)},${(by-ny).toFixed(1)}" fill="${filled?c:HOLLOW}" stroke="${c}" stroke-width="1.4"/>`;
+}
+function _actor(x,y,c,label,sub){
+  let o=`<circle cx="${x}" cy="${y-18}" r="7" fill="none" stroke="${c}" stroke-width="2"/>`;
+  o+=_ln(x,y-11,x,y+4,c,null,2)+_ln(x-11,y-6,x+11,y-6,c,null,2)+_ln(x,y+4,x-9,y+18,c,null,2)+_ln(x,y+4,x+9,y+18,c,null,2);
+  if(label)o+=txt(x,y+34,wrap(label,13).slice(0,2),{s:9.4,w:800,c:'#dce5f7',a:'middle',lh:10.8});
+  if(sub)o+=txt(x,y+34+(wrap(label,13).slice(0,2).length>1?11:0),[sub],{s:8,c:'#8192b1',a:'middle'});
+  return o;
+}
+function _ell(cx,cy,rx,ry,c,label){
+  let o=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${HOLLOW}" stroke="${c}" stroke-width="1.8"/>`;
+  const ls=wrap(label,Math.floor(rx/3.1)).slice(0,3);
+  o+=txt(cx,cy+4-(ls.length-1)*5.6,ls,{s:9.6,w:700,c:'#eaf1fb',a:'middle',lh:11.2});
+  return o;
+}
+function _trim(f,t,rx,ry){const ang=Math.atan2(t.y-f.y,t.x-f.x);const k=Math.min(Math.abs(rx/Math.cos(ang)||1e6),Math.abs(ry/Math.sin(ang)||1e6));return {ang,sx:f.x+k*Math.cos(ang),sy:f.y+k*Math.sin(ang),ex:t.x-k*Math.cos(ang),ey:t.y-k*Math.sin(ang)}}
+
+function figUC(v){
+  const b=v.b||[170,34,200,332];
+  let o=panel(b[0],b[1],b[2],b[3],16,'#31445f','#0f1c31');
+  o+=txt(b[0]+b[2]/2,b[1]+22,[v.bn||'SYSTEM'],{s:9.6,w:800,c:'#8192b1',a:'middle'});
+  const A=v.a||[],Cs=v.cs||[];
+  (v.as||[]).forEach(p=>{const a=A[p[0]],c=Cs[p[1]];if(!a||!c)return;
+    const dx=c.x-a.x,dy=c.y-a.y,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+    o+=_ln(a.x+14*ux,a.y-2+14*uy,c.x-60*ux,c.y-30*uy,'#5b7291',null,1.6);});
+  (v.ga||[]).forEach(p=>{const ch=A[p[0]],pa=A[p[1]];if(!ch||!pa)return;
+    const ang=Math.atan2(pa.y-ch.y,pa.x-ch.x);
+    o+=_ln(ch.x+12*Math.cos(ang),ch.y+12*Math.sin(ang),pa.x-14*Math.cos(ang),pa.y-14*Math.sin(ang),'#b9f27c',null,1.6);
+    o+=_ah(pa.x-14*Math.cos(ang),pa.y-14*Math.sin(ang),ang,'#b9f27c','hollow');});
+  let labs='';
+  const rel=(p,c,kind)=>{const f=Cs[p[0]],t=Cs[p[1]];if(!f||!t)return '';
+    const g=_trim(f,t,60,30);
+    const lab=kind==='inc'?'\u00abinclude\u00bb':'\u00abextend\u00bb';
+    {const mx=(g.sx+g.ex)/2,my=(g.sy+g.ey)/2,pw=lab.length*5.4+14;
+     labs+=`<rect x="${(mx-pw/2).toFixed(1)}" y="${(my-9).toFixed(1)}" width="${pw.toFixed(1)}" height="14" rx="7" fill="#0c1626" opacity=".92" stroke="${c}" stroke-opacity=".45"/>`;
+     labs+=txt(mx,my+2,[lab],{s:10.2,w:900,c:c,a:'middle'});}
+    return _ln(g.sx,g.sy,g.ex,g.ey,c,'6 5',1.7)+_ah(g.ex,g.ey,g.ang,c,'open');};
+  (v.inc||[]).forEach(p=>o+=rel(p,'#a78bfa','inc'));
+  (v.ext||[]).forEach(p=>o+=rel(p,'#fb7185','ext'));
+  Cs.forEach(c=>{o+=_ell(c.x,c.y,c.rx||60,c.ry||30,col(c.c||'cyan'),c.n)});
+  o+=labs;
+  A.forEach(a=>{o+=_actor(a.x,a.y,col(a.c||'cyan'),a.n,a.sub)});
+  if(v.cap)o+=txt(250,388,[v.cap],{s:9,c:'#6f82a3',a:'middle'});
+  return o;
+}
+
+function figSEQ(v){
+  const P=v.p||[],n=P.length;
+  let o='';
+  const xs=P.map((p,i)=>p.x||(70+i*((400-((n-1)*0))+0)));
+  (v.fr||[]).forEach(f=>{
+    o+=`<rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" rx="6" fill="none" stroke="${col(f.c||'violet')}" stroke-opacity=".75" stroke-width="1.5"/>`;
+    o+=`<path d="M${f.x} ${f.y} v-14 h52 v14" fill="none" stroke="${col(f.c||'violet')}" stroke-width="1.5"/>`;
+    o+=txt(f.x+8,f.y-4,[f.k||'alt'],{s:8.6,w:800,c:col(f.c||'violet')});
+    if(f.l)o+=txt(f.x+f.w/2,f.y+16,[f.l],{s:8.6,c:'#9daac3',a:'middle'});
+  });
+  P.forEach((p,i)=>{const x=xs[i];
+    o+=_ln(x,86,x,372,'#3b5170','5 7',1.5);
+    if(p.k==='actor')o+=_actor(x,64,col(p.c||'cyan'),p.n);
+    else{o+=panel(x-46,46,92,30,7,col(p.c||'lime')+'99','#16253d');
+      o+=txt(x,64,wrap(p.n,13).slice(0,2),{s:8.8,w:800,c:'#f4f7ff',a:'middle',lh:9.6});}
+    if(p.act)o+=`<rect x="${x-6}" y="${p.act[0]}" width="12" height="${p.act[1]-p.act[0]}" rx="3" fill="${col(p.c||'cyan')}" opacity=".18" stroke="${col(p.c||'cyan')}" stroke-opacity=".5"/>`;
+  });
+  (v.m||[]).forEach(m=>{
+    const x1=xs[m.f],x2=xs[m.t],y=m.y,c=col(m.c||'cyan');
+    if(m.f===m.t){
+      o+=`<path d="M${x1} ${y} h40 v22 h-40" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="0"/>`;
+      o+=_ah(x1,y+22,Math.PI,c,'open');
+    }else{
+      const dir=x2>x1?1:-1;
+      o+=_ln(x1,y,x2-9*dir,y,c,m.k==='ret'?'6 5':null,1.6);
+      o+=_ah(x2,y,x2>x1?0:Math.PI,c,'open');
+    }
+    if(m.l)o+=txt(m.f===m.t?x1+46:(x1+x2)/2,y-7,wrap(m.l,34).slice(0,2),{s:9.4,c:'#dce5f7',a:m.f===m.t?'start':'middle',lh:9.6});
+  });
+  if(v.cap)o+=txt(250,390,[v.cap],{s:9,c:'#6f82a3',a:'middle'});
+  return o;
+}
+
+function figACT(v){
+  let o='';
+  (v.sw||[]).forEach((s,i)=>{o+=`<rect x="${s.x}" y="24" width="${s.w}" height="340" rx="10" fill="${col(s.c||PAL[i%5])}" opacity=".05" stroke="${col(s.c||PAL[i%5])}" stroke-opacity=".35"/>`;
+    o+=txt(s.x+s.w/2,42,[s.n],{s:9.6,w:800,c:col(s.c||PAL[i%5]),a:'middle'});});
+  const N=v.n||[];
+  const box=n=>{
+    if(n.k==='action'){const w=n.w||150,h=n.h||38;return {x:n.x-w/2,y:n.y-h/2,w:w,h:h};}
+    if(n.k==='decision'){const s=n.s||42;return {x:n.x-s,y:n.y-s,w:2*s,h:2*s};}
+    if(n.k==='start'||n.k==='end'){const s=11;return {x:n.x-s,y:n.y-s,w:2*s,h:2*s};}
+    if(n.k==='fork'){const w=n.w||110,h=7;return {x:n.x-w/2,y:n.y-h/2,w:w,h:h};}
+    if(n.k==='note'){const w=n.w||120,h=n.h||40;return {x:n.x-w/2,y:n.y-h/2,w:w,h:h};}
+    return {x:n.x-10,y:n.y-10,w:20,h:20};
+  };
+  N.forEach(n=>{const bb=box(n),c=col(n.c||'cyan');
+    if(n.k==='action'){o+=panel(bb.x,bb.y,bb.w,bb.h,11,c+'88','#16253d');
+      o+=txt(n.x,n.y+4,wrap(n.n,Math.floor((bb.w-14)/5.2)).slice(0,2),{s:9.8,w:700,c:'#eaf1fb',a:'middle',lh:10.8});}
+    else if(n.k==='decision'){o+=`<polygon points="${n.x},${bb.y} ${bb.x+bb.w},${n.y} ${n.x},${bb.y+bb.h} ${bb.x},${n.y}" fill="#16253d" stroke="${c}" stroke-width="1.6"/>`;
+      o+=txt(n.x,n.y+3.5,wrap(n.n,11).slice(0,3),{s:8.4,w:700,c:'#eaf1fb',a:'middle',lh:9.2});}
+    else if(n.k==='start'){o+=`<circle cx="${n.x}" cy="${n.y}" r="8" fill="#eaf1fb"/>`;}
+    else if(n.k==='end'){o+=`<circle cx="${n.x}" cy="${n.y}" r="10" fill="none" stroke="#eaf1fb" stroke-width="2"/><circle cx="${n.x}" cy="${n.y}" r="5.4" fill="#eaf1fb"/>`;}
+    else if(n.k==='fork'){o+=`<rect x="${bb.x}" y="${bb.y}" width="${bb.w}" height="${bb.h}" rx="3.5" fill="${c}" opacity=".9"/>`;}
+    else if(n.k==='note'){o+=`<rect x="${bb.x}" y="${bb.y}" width="${bb.w}" height="${bb.h}" rx="6" fill="#1b2b45" stroke="#4a6285" stroke-dasharray="5 4"/>`;
+      o+=txt(n.x,n.y+3,wrap(n.n,30).slice(0,3),{s:8.4,c:'#b7c5dc',a:'middle',lh:9.6});}
+  });
+  (v.e||[]).forEach(e=>{
+    const ia=N[e[0]],ib=N[e[1]],a=box(ia),b=box(ib);
+    const acx=a.x+a.w/2,bcx=b.x+b.w/2;
+    const sx=(ia.k==='fork')?bcx:acx, ex=(ib.k==='join')?acx:bcx;
+    const y1=a.y+a.h, y2=b.y;
+    let path,lx,ly,la='start';
+    if(y2<=y1){o+=_ln(acx,y1,bcx,y2,'#5b7291',null,1.6)+_ah(bcx,y2,Math.PI/2,'#7d93b3','open');return;}
+    if(Math.abs(sx-ex)<6){path=`M${sx} ${y1} V${y2}`;lx=sx+8;ly=(y1+y2)/2;la='start';}
+    else{const my=y1+(y2-y1)/2;path=`M${sx} ${y1} V${my} H${ex} V${y2}`;lx=ex+8;ly=y2-6;la='start';}
+    o+=`<path d="${path}" fill="none" stroke="#5b7291" stroke-width="1.6"/>`;
+    o+=_ah(ex,y2,Math.PI/2,'#7d93b3','open');
+    if(e[2])o+=txt(acx+(bcx>acx?10:-10),y1+14,[e[2]],{s:8.4,w:700,c:'#9daac3',a:bcx>acx?'start':'end'});
+  });
+  if(v.cap)o+=txt(250,392,[v.cap],{s:9,c:'#6f82a3',a:'middle'});
+  return o;
+}
+function _clsBox(b){
+  const w=b.w||165,at=b.at||[],op=b.op||[];
+  const ah=Math.max(1,at.length)*14+8, oh=Math.max(1,op.length)*14+8;
+  const h=26+ah+oh;
+  let o=panel(b.x,b.y,w,h,8,'#3f5878','#111d31');
+  o+=txt(b.x+w/2,b.y+18,[b.n],{s:11.6,w:800,c:'#f4f7ff',a:'middle'});
+  o+=_ln(b.x,b.y+26,b.x+w,b.y+26,'#3f5878',null,1.2);
+  let y=b.y+26+15; at.forEach(t=>{o+=txt(b.x+8,y,[t],{s:9.4,c:'#c3d2e8'});y+=14;});
+  o+=_ln(b.x,b.y+26+ah,b.x+w,b.y+26+ah,'#3f5878',null,1.2);
+  y=b.y+26+ah+15; op.forEach(t=>{o+=txt(b.x+8,y,[t],{s:9.4,c:'#c3d2e8'});y+=14;});
+  b._h=h;
+  return o;
+}
+function figCLS(v){
+  const B=v.bx||[];
+  let o=B.map(_clsBox).join('');
+  const edge=(b,tx,ty)=>{const w=b.w||150,h=b._h||60,cx=b.x+w/2,cy=b.y+h/2,dx=tx-cx,dy=ty-cy;
+    const s=Math.min(Math.abs((w/2)/(dx||1e-6)),Math.abs((h/2)/(dy||1e-6)));return {x:cx+dx*s,y:cy+dy*s};};
+  (v.lk||[]).forEach(l=>{
+    const A=B[l.f],Bt=B[l.t];if(!A||!Bt)return;
+    const ac={x:A.x+(A.w||150)/2,y:A.y+(A._h||60)/2},bc={x:Bt.x+(Bt.w||150)/2,y:Bt.y+(Bt._h||60)/2};
+    const p1=edge(A,bc.x,bc.y),p2=edge(Bt,ac.x,ac.y);
+    const c=col(l.c||'violet');
+    o+=_ln(p1.x,p1.y,p2.x,p2.y,c,null,1.6);
+    const ang=Math.atan2(p2.y-p1.y,p2.x-p1.x);
+    if(l.k==='agg')o+=_dia(p1.x,p1.y,ang+Math.PI,c,false);
+    if(l.k==='comp')o+=_dia(p1.x,p1.y,ang+Math.PI,c,true);
+    if(l.k==='gen')o+=_ah(p2.x,p2.y,ang,c,'hollow');
+    if(l.k==='dir')o+=_ah(p2.x,p2.y,ang,c,'open');
+    if(l.m){const L=Math.hypot(p2.x-p1.x,p2.y-p1.y)||1,ux=(p2.x-p1.x)/L,uy=(p2.y-p1.y)/L,px=-uy,py=ux;
+      o+=txt(p1.x+ux*26+px*9,p1.y+uy*26+py*9+3,[l.m[0]],{s:8.6,w:800,c:c});
+      o+=txt(p2.x-ux*26+px*9,p2.y-uy*26+py*9+3,[l.m[1]],{s:8.6,w:800,c:c,a:'middle'});}
+    if(l.l)o+=txt((p1.x+p2.x)/2,(p1.y+p2.y)/2-6,wrap(l.l,18).slice(0,2),{s:8.2,c:'#9daac3',a:'middle',lh:9.4});
+  });
+  if(v.cap)o+=txt(250,392,[v.cap],{s:9,c:'#6f82a3',a:'middle'});
+  return o;
+}
+
+function figCMP(v){
+  let o='';
+  const x0=24,w=452,c0=v.c0||120,c1=(w-c0)/2;
+  const head=42;
+  let y=26;
+  o+=panel(x0,y,w,head,10,'#3a5075','#152238');
+  o+=txt(x0+c0+c1/2,y+26,[v.h[0]],{s:11,w:900,c:'#5ee7f7',a:'middle'});
+  o+=txt(x0+c0+c1+c1/2,y+26,[v.h[1]],{s:11,w:900,c:'#fb7185',a:'middle'});
+  y+=head+6;
+  const lw=Math.floor((c0-24)/5.4), rw=Math.floor((c1-22)/5.0);
+  v.rows.forEach((r,i)=>{
+    const l1=wrap(r[1],rw).slice(0,4), l2=wrap(r[2],rw).slice(0,4);
+    const lines=Math.max(l1.length,l2.length,1);
+    const h=Math.max(34,lines*10.8+18);
+    o+=`<rect x="${x0}" y="${y}" width="${w}" height="${h}" rx="9" fill="${i%2?'#152238':'#17263f'}" stroke="#2b3d5c"/>`;
+    o+=`<line x1="${x0+c0}" y1="${y+6}" x2="${x0+c0}" y2="${y+h-6}" stroke="#2b3d5c"/>`;
+    o+=`<line x1="${x0+c0+c1}" y1="${y+6}" x2="${x0+c0+c1}" y2="${y+h-6}" stroke="#2b3d5c"/>`;
+    o+=txt(x0+12,y+h/2+3.5,wrap(r[0],lw).slice(0,2),{s:9.4,w:800,c:'#8fa0bf',lh:10.6});
+    o+=txt(x0+c0+c1/2,y+h/2+3.5-(l1.length-1)*5.2,l1,{s:9.2,c:'#dce5f7',a:'middle',lh:10.4});
+    o+=txt(x0+c0+c1+c1/2,y+h/2+3.5-(l2.length-1)*5.2,l2,{s:9.2,c:'#dce5f7',a:'middle',lh:10.4});
+    y+=h+5;
+  });
+  return o;
+}
+const EX={usecase:figUC,seq:figSEQ,act:figACT,cls:figCLS,cmp:figCMP};
+function extra(v,s){const f=v&&v.t&&EX[v.t];if(!f)return '';const out=f(v,s);return v.z?`<g transform="translate(250,200) scale(${v.z}) translate(-250,-200)">${out}</g>`:out}
+
+function visual(s){
+ let inner='';
+ switch(s.kind){
+  case'hero':
+   inner=`<defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#5ee7f7"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>`+
+   `<circle cx="250" cy="196" r="134" fill="none" stroke="#263956"/><circle cx="250" cy="196" r="102" fill="none" stroke="#5ee7f7" stroke-dasharray="4 10" style="animation:orbit 18s linear infinite;transform-origin:250px 196px"/><circle cx="250" cy="196" r="82" fill="url(#g)" opacity=".16"/>`+
+   `<text x="250" y="192" text-anchor="middle" font-size="19" font-weight="900" fill="#f4f7ff">${esc((s.hb&&s.hb[0])||'REQUIREMENTS')}</text><text x="250" y="214" text-anchor="middle" font-size="14" font-weight="800" fill="#5ee7f7">${esc((s.hb&&s.hb[1])||'ANALYSIS')}</text>`+
+   (s.hn||['NEED','PEOPLE','SRS','BUILD']).map((t,i)=>node([104,396,104,396][i],[96,96,300,300][i],t,['violet','pink','lime','cyan'][i],25)).join('')+
+   `<line x1="122" y1="116" x2="196" y2="158" stroke="#5ee7f7" stroke-width="2" stroke-dasharray="7 8"/><line x1="378" y1="116" x2="304" y2="158" stroke="#5ee7f7" stroke-width="2" stroke-dasharray="7 8"/><line x1="122" y1="280" x2="196" y2="238" stroke="#5ee7f7" stroke-width="2" stroke-dasharray="7 8"/><line x1="378" y1="280" x2="304" y2="238" stroke="#5ee7f7" stroke-width="2" stroke-dasharray="7 8"/>`;
+   break;
+  case'roadmap':
+   inner=`<path d="M85 40 V364" stroke="#334866" stroke-width="3" stroke-dasharray="4 8"/>`+s.bullets.map((b,j)=>{const y=48+j*45;
+     return `<circle cx="85" cy="${y}" r="7" fill="${col(PAL[j%5])}"/><rect x="108" y="${y-17}" width="360" height="34" rx="9" fill="#17263f" stroke="#304361"/><text x="124" y="${y+4}" font-size="11.5" fill="#e5edfa" font-weight="600">${esc(b)}</text>`}).join('');
+   break;
+  case'summary':
+   inner=`<path d="M40 340 H460" stroke="#334765" stroke-width="2" stroke-dasharray="5 8"/>`+s.chips.map((x,j)=>{const cw=140,gap=16,col_=j%3,row=Math.floor(j/3);
+     const cx=26+col_*(cw+gap),cy=70+row*130;
+     return `<rect x="${cx}" y="${cy}" width="${cw}" height="96" rx="14" fill="#17263f" stroke="${col(x.c)}" stroke-opacity=".6"/><text x="${cx+cw/2}" y="${cy+46}" text-anchor="middle" font-size="12.5" font-weight="900" fill="#f4f7ff">${esc(x.t)}</text><circle cx="${cx+cw/2}" cy="${cy+68}" r="4" fill="${col(x.c)}"/><text x="${cx+cw/2}" y="${cy+86}" text-anchor="middle" font-size="9" fill="#7c8dab">${j+1}</text>`}).join('')+
+   `<text x="250" y="372" text-anchor="middle" font-size="11" fill="#5ee7f7" font-weight="700">FROM WHAT PEOPLE NEED TO WHAT WE BUILD</text>`;
+   break;
+  case'wrong':
+   inner=`<circle cx="250" cy="180" r="120" fill="none" stroke="#263956" stroke-width="2"/><circle cx="250" cy="180" r="78" fill="none" stroke="#334765"/><circle cx="250" cy="180" r="38" fill="#17263f" stroke="#b9f27c" stroke-width="2"/>`+
+   `<circle cx="250" cy="180" r="9" fill="#b9f27c" opacity=".8"/>`+
+   `<path d="M60 90 L196 152" stroke="#fb7185" stroke-width="3" stroke-linecap="round"/><path d="M196 152 l-11 -1 l4 -9 z" fill="#fb7185"/>`+
+   `<path d="M60 265 L190 224" stroke="#fb7185" stroke-width="3" stroke-linecap="round"/><path d="M190 224 l-10 3 l-1 -10 z" fill="#fb7185"/>`+
+   `<text x="250" y="330" text-anchor="middle" font-size="12" font-weight="800" fill="#fb7185">AN ELEGANT SOLUTION TO THE WRONG PROBLEM</text>`+
+   `<text x="250" y="352" text-anchor="middle" font-size="10" fill="#8090ad">the target was never hit</text>`;
+   break;
+  case'doc':
+   inner=`<rect x="150" y="34" width="204" height="300" rx="10" fill="#f4f7ff" opacity=".94"/><rect x="150" y="34" width="204" height="46" rx="10" fill="#5ee7f7" opacity=".55"/>`+
+   `<text x="252" y="64" text-anchor="middle" font-size="14" font-weight="900" fill="#081020">SRS</text>`+
+   [0,1,2,3,4,5,6,7,8].map(i=>`<rect x="172" y="${100+i*24}" width="${i%3===2?100:160}" height="6" rx="3" fill="#0d1b2e" opacity="${i%3===2?.25:.16}"/>`).join('')+
+   txt(250,296,['WHAT the system does'],{s:10,w:800,c:'#0d1b2e',a:'middle'})+
+   txt(250,312,['not HOW it does it'],{s:9,w:600,c:'#41536f',a:'middle'})+
+   `<circle cx="350" cy="112" r="34" fill="#a78bfa" opacity=".14"/><text x="350" y="109" text-anchor="middle" font-size="8.5" font-weight="800" fill="#a78bfa">FUNCTIONAL</text><text x="350" y="120" text-anchor="middle" font-size="7.5" fill="#8b9ab6">requirements</text>`+
+   `<circle cx="152" cy="212" r="34" fill="#b9f27c" opacity=".14"/><text x="152" y="209" text-anchor="middle" font-size="8.5" font-weight="800" fill="#b9f27c">NON-FUNC</text><text x="152" y="220" text-anchor="middle" font-size="7.5" fill="#8b9ab6">constraints</text>`;
+   break;
+  case'curve':
+   inner=`<path d="M58 330 H452" stroke="#334765" stroke-width="2"/><path d="M58 330 V52" stroke="#334765" stroke-width="2"/><path d="M58 52 l-4 9 h8 z" fill="#334765"/>`+
+   `<path d="M58 322 C150 316 250 300 320 246 C 380 199 418 118 444 62" fill="none" stroke="#fb7185" stroke-width="4" stroke-linecap="round"/>`+
+   `<path d="M58 322 C150 316 250 300 320 246 C 380 199 418 118 444 62 L444 322 Z" fill="#fb7185" opacity=".12"/>`+
+   `<circle cx="120" cy="318" r="5" fill="#5ee7f7"/><text x="120" y="342" text-anchor="middle" font-size="9" fill="#5ee7f7">requirements</text>`+
+   `<circle cx="400" cy="140" r="5" fill="#fb7185"/><text x="400" y="130" text-anchor="middle" font-size="9" fill="#fb7185">after release</text>`+
+   txt(64,44,['COST OF CHANGE'],{s:9.5,w:800,c:'#9daac3'})+
+   txt(250,368,['the later you find it, the more it costs'],{s:9.5,c:'#6f82a3',a:'middle'});
+   break;
+  case'end':
+   inner=`<circle cx="250" cy="185" r="124" fill="#5ee7f7" opacity=".05"/><circle cx="250" cy="185" r="96" fill="none" stroke="#5ee7f7" stroke-dasharray="4 9" style="animation:orbit 20s linear infinite;transform-origin:250px 185px"/>`+
+   `<text x="250" y="172" fill="#f4f7ff" text-anchor="middle" font-size="40" font-weight="900">DONE</text>`+
+   `<text x="250" y="202" fill="#5ee7f7" text-anchor="middle" font-size="13" font-weight="800">${esc(s.eb||'CS205 · SOFTWARE ENGINEERING')}</text>`+
+   `<path d="M218 232 L240 252 L284 208" fill="none" stroke="#b9f27c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`+
+   `<text x="250" y="318" text-anchor="middle" font-size="10.5" fill="#8090ad">now test yourself with the quick quiz</text>`;
+   break;
+  default:
+   inner=extra(s.vis,s)||draw(s.vis,s)||draw({t:'flow',items:[{t:'Concept',c:'cyan'},{t:'Example',c:'violet'},{t:'Practice',c:'lime'}]},s);
+ }
+ return `<div class="visual"><div class="vlabel">${esc(s.kicker||'SOFTWARE ENGINEERING')}</div><svg viewBox="0 0 500 400" role="img" aria-label="Illustration">${inner}</svg><div class="caption"><span>INTERACTIVE CONCEPT VISUAL</span><span>${String(current+1).padStart(2,'0')} / ${slides.length}</span></div></div>`;
+}
+
+function renderNav(){let nav=$('#nav');nav.innerHTML=slides.map((s,i)=>`<button class="navitem ${i===current?'active':''} ${i<current?'done':''}" data-i="${i}"><span class="num">${String(i+1).padStart(2,'0')}</span><span>${esc(s.title)}</span></button>`).join('');nav.querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.i))}
+function go(n){current=Math.max(0,Math.min(slides.length-1,n));render();$('#progressFill').style.width=((current+1)/slides.length*100)+'%';$('#counter').textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');$('#prev').disabled=current===0;$('#next').textContent=current===slides.length-1?'↻ Restart':'Next →';try{history.replaceState(null,'','#'+(current+1))}catch(e){}}
+function render(){let s=slides[current];let slide=$('#slide');slide.className='slide'+(s.full?' full':'');let title=esc(s.title);if(current===0&&slides[0].ht)title=slides[0].ht;slide.innerHTML=`<div class="copy"><div class="eyebrow">${esc(s.kicker||s.section)}</div><h1>${title}</h1>${s.subtitle?`<div class="subtitle">${esc(s.subtitle)}</div>`:''}<ul class="points">${s.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>${s.note?`<div class="note"><b>In simple terms:</b> ${esc(s.note)}</div>`:''}</div>${visual(s)}`;renderNav();slide.scrollTop=0}
+$('#prev').onclick=()=>go(current-1);$('#next').onclick=()=>go(current===slides.length-1?0:current+1);$('#fullBtn').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};$('#outlineBtn').onclick=()=>document.querySelector('.sidebar').classList.toggle('mobile-open');
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){if(!$('#quizModal').classList.contains('open'))go(current+1)}if(e.key==='ArrowLeft'){if(!$('#quizModal').classList.contains('open'))go(current-1)}if(e.key==='Escape')$('#quizModal').classList.remove('open')});
+let touchX=0;document.querySelector('.main').addEventListener('touchstart',e=>touchX=e.changedTouches[0].screenX,{passive:true});document.querySelector('.main').addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>65)go(current+(dx<0?1:-1))},{passive:true});
+
+const questions=[{"q": "What is UML?", "a": ["A programming language for object-oriented code", "A standard visual language for representing and designing systems", "A database modelling tool", "A project management method"], "c": 1}, {"q": "UML diagrams are divided into which two main categories?", "a": ["Static and dynamic tables", "Structural and behavioural", "Online and offline", "Analysis and testing"], "c": 1}, {"q": "Which of these is a structural UML diagram?", "a": ["Use case diagram", "Sequence diagram", "Component diagram", "Activity diagram"], "c": 2}, {"q": "Which diagram is created during the analysis phase?", "a": ["Class diagram", "Sequence diagram", "Use case diagram", "Component diagram"], "c": 2}, {"q": "In a use case diagram, an actor is…", "a": ["A function the system provides", "An entity external to the system that interacts with it", "A class inside the system", "The system boundary"], "c": 1}, {"q": "How is a use case drawn?", "a": ["A rectangle with rounded corners", "A stick person", "An ellipse with the name inside", "A diamond"], "c": 2}, {"q": "What does the system boundary rectangle do?", "a": ["It lists the actors", "It separates what is inside the system from what is outside", "It shows the order of messages", "It stores the requirements"], "c": 1}, {"q": "An association between an actor and a use case is drawn as…", "a": ["A dashed arrow with a label", "A solid line with a hollow arrow", "A plain line with no arrowhead", "A filled diamond"], "c": 2}, {"q": "In an <<include>> relationship, the arrow points…", "a": ["From the included use case to the base use case", "From the base use case to the included use case", "From the actor to the use case", "In both directions"], "c": 1}, {"q": "Which statement about <<extend>> is correct?", "a": ["The extended behaviour always executes", "The extending use case is mandatory", "The extending behaviour is optional and happens under a condition", "It replaces the base use case"], "c": 2}, {"q": "Actor generalisation means…", "a": ["One actor is a specialised version of another and inherits its behaviour", "Two actors share one use case", "An actor is deleted from the system", "An actor becomes a use case"], "c": 0}, {"q": "Which tool generates UML diagrams from plain text?", "a": ["Microsoft Visio", "Lucidchart", "PlantUML", "draw.io"], "c": 2}, {"q": "Microsoft Visio belongs to which class of UML tools?", "a": ["Online cloud tools", "Offline desktop tools", "Code-based tools", "Testing tools"], "c": 1}, {"q": "In the e-commerce case study, Rate Service is related to Place Order by…", "a": ["Include, because it is mandatory", "Extend, because it is optional", "Association, because it is a plain line", "Generalisation, because it is a kind of order"], "c": 1}];
+let qi=0,score=0,answered=false;
+function showQ(){answered=false;let q=questions[qi];$('#quizContent').innerHTML=`<div style="color:#8c9bb6;font-size:12px;margin-top:22px">QUESTION ${qi+1} / ${questions.length} · SCORE ${score}</div><div class="quizq">${esc(q.q)}</div><div class="answers">${q.a.map((a,i)=>`<button data-a="${i}">${String.fromCharCode(65+i)}. ${esc(a)}</button>`).join('')}</div><div class="quizresult" id="quizResult"></div>`;$('#quizContent').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;let n=+b.dataset.a;$('#quizContent').querySelectorAll('button').forEach(x=>{if(+x.dataset.a===q.c)x.classList.add('correct')});if(n!==q.c)b.classList.add('wrong');else score++;$('#quizResult').innerHTML=(n===q.c?'✓ Correct!':'Not quite — the correct answer is highlighted.')+` <button id="quizNext" class="primary" style="float:right">${qi===questions.length-1?'See result':'Next question'} →</button>`;$('#quizNext').onclick=()=>{qi++;if(qi>=questions.length){$('#quizContent').innerHTML=`<h2 style="font-size:30px">You scored ${score}/${questions.length}</h2><p style="color:#aab9d1">Review the slides you need and try again.</p><button class="primary" id="retry">Try again ↻</button>`;$('#retry').onclick=()=>{qi=0;score=0;showQ()}}else showQ()}})}
+$('#quizBtn').onclick=()=>{$('#quizModal').classList.add('open');qi=0;score=0;showQ()};$('#closeQuiz').onclick=()=>$('#quizModal').classList.remove('open');$('#quizModal').onclick=e=>{if(e.target.id==='quizModal')$('#quizModal').classList.remove('open')};
+$('#pillCount').textContent=slides.length+' concepts';
+const hop=parseInt((location.hash||'').replace('#',''),10);
+go(isNaN(hop)||hop<1?0:Math.min(hop,slides.length)-1);
+</script></body></html>

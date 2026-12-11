@@ -1,0 +1,572 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Software Engineering · Lecture 04</title><style>
+:root{--bg:#080e1c;--panel:#111a2d;--panel2:#17243b;--ink:#f4f7ff;--muted:#9daac3;--cyan:#5ee7f7;--violet:#a78bfa;--pink:#fb7185;--lime:#b9f27c;--line:#283753}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 5%,#1a2d4b 0,transparent 38%),var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow:hidden}button{font:inherit;cursor:pointer;color:inherit;border:1px solid var(--line);background:#15223a;border-radius:13px;padding:10px 14px}.app{height:100dvh;display:grid;grid-template-columns:270px 1fr;grid-template-rows:72px 1fr 66px;grid-template-areas:'side top' 'side main' 'side foot'}.top{grid-area:top;display:flex;align-items:center;justify-content:space-between;padding:0 26px;border-bottom:1px solid #24324a;background:#091120dd}.brand{display:flex;gap:12px;align-items:center;font-weight:900}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#07101e;font-weight:900}.sidebar{grid-area:side;background:#0a1222;border-right:1px solid #24324a;padding:20px 12px;overflow:auto}.course-label{font-size:11px;color:#8192b1;letter-spacing:.18em;font-weight:900;padding:8px 10px 14px}.navitem{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:transparent;padding:10px;border-radius:12px;color:#b7c4dc;font-size:12px;margin:2px 0;cursor:pointer}.navitem.active{background:#182743;color:#fff}.num{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:#152139;color:#90a5c8;flex-shrink:0;font-weight:700}.navitem.active .num{background:var(--cyan);color:#061322;font-weight:900}.main{grid-area:main;overflow:auto;padding:clamp(14px,3vw,40px);scrollbar-gutter:stable;scroll-behavior:smooth}.slide{width:min(1250px,100%);min-height:100%;margin:auto;display:grid;grid-template-columns:minmax(280px,.85fr) minmax(380px,1.15fr);gap:clamp(18px,3vw,42px);align-items:center;animation:enter .35s ease both}.slide.full{grid-template-columns:1fr}.copy{min-width:0}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--cyan);font-weight:900}.eyebrow:before{content:'';display:inline-block;width:22px;height:2px;background:var(--cyan);vertical-align:middle;margin-right:9px}h1{font-size:clamp(28px,3.6vw,54px);line-height:1.06;letter-spacing:-.03em;margin:16px 0}.accent{background:linear-gradient(100deg,var(--cyan),var(--violet));-webkit-background-clip:text;color:transparent}.subtitle{color:#c1cce0;font-size:16px;line-height:1.6}.points{list-style:none;padding:0;display:grid;gap:12px;margin:22px 0}.points li{display:flex;gap:11px;color:#dce5f7;font-size:clamp(13px,1.05vw,16px);line-height:1.55}.points li:before{content:'';flex:0 0 8px;height:8px;margin-top:7px;border-radius:3px;background:var(--cyan);box-shadow:0 0 14px #5ee7f755}.note{margin-top:20px;padding:14px 16px;border-left:3px solid var(--violet);background:#141f34;border-radius:0 12px 12px 0;color:#b7c5dd;font-size:13px;line-height:1.7}.visual{height:clamp(330px,64vh,620px);min-height:330px;border:1px solid #263955;border-radius:28px;background:linear-gradient(145deg,#14223aee,#0d1628f2);position:relative;overflow:hidden;display:grid;place-items:center}.visual:before{content:'';position:absolute;inset:0;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:30px 30px}.visual svg{width:100%;height:100%;display:block;position:absolute;inset:0;z-index:1}.vlabel,.caption{position:absolute;left:22px;right:22px;z-index:2;color:#8192b1;font-size:10px;letter-spacing:.15em;font-weight:900}.vlabel{top:20px}.caption{bottom:18px;display:flex;justify-content:space-between;font-weight:500}.footer{grid-area:foot;border-top:1px solid #24324a;background:#091120dd;display:flex;align-items:center;gap:18px;padding:0 24px}.progress{height:4px;flex:1;background:#1d2a41;border-radius:20px;overflow:hidden}.progress div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .3s}.footnum{color:var(--muted);font-size:12px;min-width:60px}.controls{display:flex;gap:8px}.primary{background:var(--cyan);border-color:var(--cyan);color:#061322;font-weight:900}.modal{position:fixed;inset:0;background:#020713dd;z-index:9;display:none;place-items:center;padding:18px}.modal.open{display:grid}.modalbox{width:min(700px,100%);max-height:85vh;overflow:auto;background:#101b30;border:1px solid var(--line);border-radius:24px;padding:24px}.answers{display:grid;gap:10px}.answers button{text-align:left;padding:12px 16px;border-radius:12px;background:#17253d;border:1px solid #283753}.answers button.correct{border-color:var(--lime);background:#173d28;color:#b9f27c}.answers button.wrong{border-color:var(--pink);background:#3d1722;color:#fb7185}@keyframes spin{to{transform:rotate(360deg)}}@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@media(max-width:900px){.app{grid-template-columns:1fr;grid-template-rows:60px 1fr 64px;grid-template-areas:'top' 'main' 'foot'}.sidebar{display:none}.top{padding:0 12px}.main{padding:14px}.slide{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;gap:12px}.slide.full{grid-template-columns:1fr}.copy{padding:4px}.slide h1{font-size:clamp(26px,7.5vw,40px);margin:10px 0}.points{margin:14px 0;gap:8px}.visual{height:clamp(280px,44vh,400px);min-height:280px}.footer{padding:0 10px;gap:8px}.controls button{padding:8px}.footnum{min-width:48px}}@media(max-height:700px) and (min-width:901px){.main{padding:18px}.slide{align-items:start}.visual{height:calc(100vh - 190px);min-height:300px}.points{gap:8px}}
+</style></head><body><div class="app"><aside class="sidebar"><div class="course-label">SOFTWARE ENGINEERING / CS205</div><div id="nav"></div></aside><header class="top"><div class="brand"><div class="logo">SE</div><div>SOFTWARE ENGINEERING<div style="font-size:11px;color:var(--muted);letter-spacing:.14em">LECTURE 04 · INCREMENTAL, SPIRAL & AGILE</div></div></div><div class="topright"><button id="contents">☷ Contents</button> <button id="quiz">✦ Quiz</button> <button id="full">⛶</button></div></header><main class="main" id="main"><div class="slide" id="slide"></div></main><footer class="footer"><div class="footnum" id="count">01 / 25</div><div class="progress"><div id="fill"></div></div><div class="controls"><button id="prev">← Previous</button><button id="next" class="primary">Next →</button></div></footer></div><div class="modal" id="modal"><div class="modalbox"><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="eyebrow">KNOWLEDGE CHECK</div><h2>Lecture 04 Quiz</h2></div><button id="close">✕</button></div><div id="quizbody"></div></div></div><script>
+const slides = [
+  {
+    "section": "START HERE",
+    "title": "Software Engineering",
+    "kicker": "CS205 · LECTURE 04",
+    "bullets": [
+      "Software Engineering · Lecture 4",
+      "Prepared by Ibrahim Shawky Farahat",
+      "Faculty of Computers and Information · Luxor University"
+    ],
+    "note": "This lecture explores the Incremental Model, Boehm\'s Spiral Model, Risk Management, Agile Methodology, and DevOps.",
+    "kind": "hero"
+  },
+  {
+    "section": "REVISIT",
+    "title": "Software Process Models (Revisit)",
+    "kicker": "SEVEN PROCESS MODELS",
+    "bullets": [
+      "Waterfall Model",
+      "Component-Based Development Model (CBSE)",
+      "Iterative Model",
+      "Prototype Model",
+      "Incremental Model",
+      "Spiral Model",
+      "Agile Model"
+    ],
+    "note": "Each process model provides a structure well-suited for a specific class of software projects.",
+    "kind": "models"
+  },
+  {
+    "section": "REVISIT",
+    "title": "The Iterative Model (Revisit)",
+    "kicker": "BUILD VIA REPEATED CYCLES",
+    "bullets": [
+      "A software development process where the system is built through repeated cycles (iterations) and smaller portions.",
+      "Avoids trying to deliver the complete system all at once.",
+      "Allows developers to incorporate user feedback early and progressively improve the system."
+    ],
+    "note": "Iterative development breaks monolithic builds into manageable, repeatable improvement cycles.",
+    "kind": "revisit"
+  },
+  {
+    "section": "INCREMENTAL",
+    "title": "The Incremental Model",
+    "kicker": "DELIVERY IN FUNCTIONAL PARTS",
+    "bullets": [
+      "System is designed, implemented, and delivered in small parts called increments.",
+      "Each increment adds functional features to the system until the full product is developed.",
+      "User requirements are prioritized; highest priority requirements are included in early increments.",
+      "Allows parts of the system to be used and tested in real environments before the full system is finished."
+    ],
+    "note": "Early increments deliver core value first, allowing users to benefit and test early.",
+    "kind": "inc_def"
+  },
+  {
+    "section": "INCREMENTAL",
+    "title": "When to Use Incremental Model",
+    "kicker": "SUITABLE SCENARIOS",
+    "bullets": [
+      "When the user needs some project functions at a specific urgent time.",
+      "When developing the full system in one go would fail to deliver required features on schedule.",
+      "When early operational capability is required while remaining features are still under development."
+    ],
+    "note": "Ideal when clients require early partial deployments to meet urgent business deadlines.",
+    "kind": "inc_when"
+  },
+  {
+    "section": "INCREMENTAL STAGES",
+    "title": "Incremental Model Stages",
+    "kicker": "PROCESS FLOW",
+    "bullets": [
+      "Define outline requirements -> Assign requirements to increments.",
+      "Design system architecture.",
+      "Develop system increment -> Validate increment -> Integrate increment -> Validate system.",
+      "Repeat loop if system is incomplete -> Final system delivered when complete."
+    ],
+    "note": "Architecture is established upfront, followed by iterative development and integration of increments.",
+    "kind": "inc_stages"
+  },
+  {
+    "section": "EVALUATION",
+    "title": "Advantages of Incremental Model",
+    "kicker": "KEY BENEFITS",
+    "bullets": [
+      "Customer value is delivered with each increment, making functionality available earlier.",
+      "Early increments act as a prototype to help elicit requirements for later increments.",
+      "Lower risk of overall project failure compared to single-pass models.",
+      "Highest priority system services receive the most testing across multiple increments."
+    ],
+    "note": "Early value delivery and continuous testing of high-priority features minimize project risk.",
+    "kind": "inc_pros"
+  },
+  {
+    "section": "EVALUATION",
+    "title": "Disadvantages of Incremental Model",
+    "kicker": "LIMITATIONS",
+    "bullets": [
+      "Can be difficult to map customer requirements onto increments of the right size.",
+      "Each increment may require rework if requirements change significantly during development.",
+      "System architecture can degrade if new increments are added without proper refactoring."
+    ],
+    "note": "Sizing increments accurately and avoiding architectural degradation require careful management.",
+    "kind": "inc_cons"
+  },
+  {
+    "section": "RISK",
+    "title": "What is Risk?",
+    "kicker": "PROJECT RISK MANAGEMENT",
+    "bullets": [
+      "Risk: Situations or possible events that may cause a project to fail to meet its goals.",
+      "Example 1: Experienced staff leave the project mid-way.",
+      "Example 2: Hardware essential for system operation is not delivered on schedule.",
+      "Risk management involves identifying, assessing, and mitigating risks early."
+    ],
+    "note": "Unmanaged risks can lead to cost overruns, missed deadlines, or total project failure.",
+    "kind": "risk_def"
+  },
+  {
+    "section": "SPIRAL MODEL",
+    "title": "Boehm’s Spiral Model",
+    "kicker": "RISK-DRIVEN PROCESS",
+    "bullets": [
+      "A risk-driven software development process combining elements of both iterative and waterfall models.",
+      "Key idea: Develop through repeated cycles (spirals), each addressing risk analysis, development, and evaluation.",
+      "Allows early identification and active management of risks while refining the system.",
+      "No fixed phases like specification or design - loops in the spiral are chosen based on project needs."
+    ],
+    "note": "The Spiral Model explicitly puts risk assessment at the core of every development iteration.",
+    "kind": "spiral_def"
+  },
+  {
+    "section": "SPIRAL SECTORS",
+    "title": "Spiral Model Sectors (Quadrant Flow)",
+    "kicker": "FOUR QUADRANTS OF THE SPIRAL",
+    "bullets": [
+      "1. Identify Objectives: Specific goals and constraints for the phase are identified.",
+      "2. Risk Analysis (Risk Assessment & Reduction - تقييم): Risks are assessed and plans made to reduce key risks.",
+      "3. Product Development & Validation: System model chosen (generic model) and features developed & tested.",
+      "4. Evaluation (Planning): Project reviewed with stakeholders and the next spiral phase planned."
+    ],
+    "note": "Every loop passes through Objectives -> Risk Analysis -> Development -> Evaluation/Planning.",
+    "kind": "spiral_stages"
+  },
+  {
+    "section": "EVALUATION",
+    "title": "Advantages of Spiral Model",
+    "kicker": "KEY BENEFITS",
+    "bullets": [
+      "Early risk detection drastically reduces project failure risks.",
+      "Highly flexible, allowing requirement changes at any stage of development.",
+      "Particularly suitable for large, complex, or high-risk software projects."
+    ],
+    "note": "The spiral model is the gold standard for high-budget, high-risk, mission-critical systems.",
+    "kind": "spiral_pros"
+  },
+  {
+    "section": "EVALUATION",
+    "title": "Disadvantages of Spiral Model",
+    "kicker": "LIMITATIONS & CHALLENGES",
+    "bullets": [
+      "Requires highly skilled experts in risk analysis and project planning.",
+      "Requires more time and is significantly more expensive.",
+      "Budget and time estimates are harder to judge at the start because requirements evolve continuously."
+    ],
+    "note": "High cost and reliance on skilled risk analysts make it unsuitable for small, low-risk projects.",
+    "kind": "spiral_cons"
+  },
+  {
+    "section": "AGILE",
+    "title": "Agile Methodology",
+    "kicker": "FLEXIBLE & COLLABORATIVE",
+    "bullets": [
+      "A flexible, iterative approach focusing on delivering small, working software increments quickly.",
+      "Responds to changing requirements throughout the project lifecycle.",
+      "Emphasizes team collaboration and customer feedback over strict sequential processes like Waterfall.",
+      "When to use: Projects with rapidly changing requirements or where early/frequent delivery is critical.",
+      "Includes approaches such as Scrum and Extreme Programming (XP)."
+    ],
+    "note": "Agile prioritizes adaptable software delivery over rigid upfront planning.",
+    "kind": "agile_def"
+  },
+  {
+    "section": "AGILE VALUES",
+    "title": "Agile Key Principles (Values)",
+    "kicker": "THE FOUR AGILE VALUES",
+    "bullets": [
+      "1. Individuals & Interactions over Processes & Tools: Teams work closely, solving problems through open talk.",
+      "2. Working Solutions over Detailed Documentation: Prioritize building usable software over writing long reports.",
+      "3. Customer Collaboration over Contract Negotiation: Ongoing discussions with customers to adjust work.",
+      "4. Adapting to Change over Following a Strict Plan: Stay flexible to adjust to new information and priorities."
+    ],
+    "note": "These four core principles guide decision-making in all Agile development frameworks.",
+    "kind": "agile_principles"
+  },
+  {
+    "section": "AGILE CONCEPTS",
+    "title": "Core Agile Concepts",
+    "kicker": "TERMINOLOGY",
+    "bullets": [
+      "Iteration: Short development cycle (usually 2 to 4 weeks) delivering a working set of features.",
+      "Sprint (Scrum): Fixed, short time period where the team completes planned work for a usable increment.",
+      "Backlog: Prioritized list of work items.",
+      "Product Backlog: Master list of all features, improvements, and requirements for the product.",
+      "Sprint Backlog: Selected set of backlog items committed for completion during a specific Sprint."
+    ],
+    "note": "Backlogs organize requirements; Sprints/Iterations package them into time-boxed delivery cycles.",
+    "kind": "agile_concepts"
+  },
+  {
+    "section": "AGILE PROCESS",
+    "title": "Agile Iteration Process (Part 1)",
+    "kicker": "PLANNING & EXECUTION",
+    "bullets": [
+      "Iteration Planning Meeting: Team selects user stories/tasks from Product Backlog to Sprint Backlog.",
+      "Designing the Solution: Create design for the selected iteration features.",
+      "Implementing Code: Developer coding to build required functionality.",
+      "Testing Features: Verify correctness and quality standards.",
+      "Integration: Integrate new features with the existing system codebase."
+    ],
+    "note": "Each iteration encompasses full micro-SDLC activities from design to integration.",
+    "kind": "agile_process_a"
+  },
+  {
+    "section": "AGILE PROCESS",
+    "title": "Agile Iteration Process (Part 2)",
+    "kicker": "MEETINGS & REVIEWS",
+    "bullets": [
+      "Daily Stand-up Meeting: Daily short sync on accomplishments, next plans, and blocking obstacles.",
+      "Iteration Review / Sprint Review: Demonstrate completed work to stakeholders for feedback.",
+      "Retrospective Meeting: Team analyzes what went well and what to improve for the next iteration."
+    ],
+    "note": "Daily stand-ups keep momentum; reviews validate product value; retrospectives improve team efficiency.",
+    "kind": "agile_process_b"
+  },
+  {
+    "section": "EVALUATION",
+    "title": "Advantages of Agile",
+    "kicker": "KEY BENEFITS",
+    "bullets": [
+      "Delivers working software quickly and frequently.",
+      "Allows requirement changes even late in the project development.",
+      "Improves customer satisfaction through continuous involvement and feedback.",
+      "Reduces project risk via continuous testing and stakeholder reviews."
+    ],
+    "note": "Agile maximizes customer satisfaction and adapts effortlessly to market shifts.",
+    "kind": "agile_pros"
+  },
+  {
+    "section": "EVALUATION",
+    "title": "Disadvantages of Agile",
+    "kicker": "LIMITATIONS",
+    "bullets": [
+      "Less predictable in total cost and schedule compared to traditional waterfall models.",
+      "Requires experienced, disciplined, and self-organized team members.",
+      "Minimal documentation can pose challenges for long-term software maintenance."
+    ],
+    "note": "Requires high discipline and client involvement; documentation debt must be managed.",
+    "kind": "agile_cons"
+  },
+  {
+    "section": "SELECTION",
+    "title": "Which Process Model is Best?",
+    "kicker": "EVALUATION CRITERIA",
+    "bullets": [
+      "Selection depends on customer nature, project circumstances (ظروف), and system requirements.",
+      "Combinations of models are frequently used to combine advantages.",
+      "Evaluation Criteria:",
+      "• Risk management · Quality / cost control",
+      "• Visibility of progress · Early system functionality · Customer involvement"
+    ],
+    "note": "No single model fits every project; engineering decision-making selects or hybridizes models.",
+    "kind": "model_selection"
+  },
+  {
+    "section": "DEVOPS",
+    "title": "DevOps Culture & Approach",
+    "kicker": "DEVELOPMENT + OPERATIONS",
+    "bullets": [
+      "DevOps is NOT a software process model.",
+      "It is a culture and management approach bridging the gap between development and operations teams.",
+      "Enables faster, more reliable software development, testing, deployment, and monitoring.",
+      "Supports process models like Agile by enabling Continuous Integration (CI), Delivery, and Deployment (CD)."
+    ],
+    "note": "DevOps connects Agile development with automated IT operations and deployment pipelines.",
+    "kind": "devops"
+  },
+  {
+    "section": "REVIEW",
+    "title": "Questions from Lecture 4",
+    "kicker": "EXAM PREPARATION",
+    "bullets": [
+      "Show with drawing only the stages of the incremental model.",
+      "What are the advantages and disadvantages of the incremental model?",
+      "Describe with drawing the stages of Boehm\'s spiral model.",
+      "What are the advantages and disadvantages of the spiral model?",
+      "What are the key principles and values of the agile model?",
+      "What are the advantages and disadvantages of agile methodology?"
+    ],
+    "note": "Practice drawing the Incremental flow and Spiral 4-quadrant diagram from memory.",
+    "kind": "review"
+  },
+  {
+    "section": "COMPLETE",
+    "title": "Lecture 4 Complete",
+    "kicker": "RECAP",
+    "bullets": [
+      "Incremental Model & Prioritized Delivery",
+      "Risk Management & Boehm\'s Spiral Model (4 Quadrants)",
+      "Agile Methodology: 4 Core Principles & Backlogs",
+      "Agile Iteration Cycle & Sprint Meetings",
+      "Criteria for Selecting Process Models",
+      "DevOps: Culture & CI/CD Support"
+    ],
+    "note": "Congratulations! You have completed Lecture 4 of Software Engineering (CS205).",
+    "kind": "end"
+  }
+];
+
+let current=0;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function node(x,y,w,h,label,color='#5ee7f7',fs=12){
+  return `<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="14" fill="#17253d" stroke="${color}" stroke-width="2.5"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="#f4f7ff" font-size="${fs}" font-weight="800">${label}</text>`;
+}
+function line(x1,y1,x2,y2,color='#405777',dash=''){
+  return `<path d="M${x1} ${y1} L${x2} ${y2}" fill="none" stroke="${color}" stroke-width="3" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
+}
+
+function diagram(s){
+  let k=s.kind, inner='';
+  const C=['#5ee7f7','#a78bfa','#fb7185','#b9f27c','#7aa7ff'];
+
+  if(k==='models'){
+    let labs = ['WATERFALL','CBSE / COTS','ITERATIVE','PROTOTYPE','INCREMENTAL','SPIRAL','AGILE'];
+    labs.forEach((l,i)=>{
+      let x = 85 + (i%3)*165;
+      let y = 120 + Math.floor(i/3)*110;
+      inner += node(x, y, 135, 58, l, C[i%5], 11);
+    });
+  }
+  else if(k==='inc_def'||k==='inc_when'){
+    inner += node(250, 75, 220, 52, 'USER REQUIREMENTS', C[0], 11);
+    inner += line(250, 101, 250, 145, C[1]);
+    inner += node(250, 170, 240, 52, 'PRIORITIZE (HIGH PRIORITY)', C[1], 11);
+    inner += line(250, 196, 250, 240, C[2]);
+    inner += node(150, 270, 160, 52, 'INCREMENT 1 (Core)', C[2], 10);
+    inner += node(350, 270, 160, 52, 'INCREMENT 2 (Extra)', C[3], 10);
+    inner += line(250, 240, 150, 244, C[2]);
+    inner += line(250, 240, 350, 244, C[3]);
+    inner += `<text x="250" y="355" text-anchor="middle" fill="#9daac3" font-size="12">Early functional delivery to customer</text>`;
+  }
+  else if(k==='inc_stages'){
+    // Incremental Model Stages Flow
+    let steps = [
+      ['OUTLINE REQS', 'Identify scope'],
+      ['ASSIGN INCS', 'Prioritize parts'],
+      ['ARCHITECTURE', 'Design base system'],
+      ['DEVELOP INC', 'Code & build'],
+      ['VALIDATE INC', 'Test increment'],
+      ['INTEGRATE', 'Combine parts'],
+      ['VALIDATE SYS', 'System testing']
+    ];
+    steps.forEach((a,i)=>{
+      let x = 90 + (i%2)*220;
+      let y = 70 + Math.floor(i/2)*80;
+      inner += node(x, y, 140, 44, a[0], C[i%5], 10);
+      inner += `<text x="${x+80}" y="${y+4}" fill="#c1cce0" font-size="10">${a[1]}</text>`;
+    });
+    inner += line(90, 310, 250, 370, C[3]);
+    inner += node(250, 370, 200, 42, 'FINAL SYSTEM DELIVERED', C[3], 10);
+  }
+  else if(k==='inc_pros'||k==='inc_cons'||k==='spiral_pros'||k==='spiral_cons'||k==='agile_pros'||k==='agile_cons'){
+    let isPros = k.includes('pros');
+    let labs = k==='inc_pros' ?
+      [['EARLY VALUE', 'Functionality available earlier', 'Customer benefits fast'], ['PROTOTYPE EFFECT', 'Elicit requirements for future', 'Feedback-driven'], ['LOWER RISK', 'Reduced project failure risk', 'Incremental testing'], ['PRIORITY TEST', 'High priority features tested most', 'Quality focused']] :
+      k==='inc_cons' ?
+      [['REQUIREMENT MAPPING', 'Hard to map to right increment size', 'Sizing complexity'], ['REWORK RISK', 'Changes require reworking parts', 'Refactoring debt']] :
+      k==='spiral_pros' ?
+      [['EARLY RISK DETECTION', 'Drastically reduces failure rate', 'Active monitoring'], ['HIGH FLEXIBILITY', 'Allows changes at any stage', 'Evolving scope'], ['LARGE PROJECTS', 'Ideal for complex high-risk systems', 'Mission critical']] :
+      k==='spiral_cons' ?
+      [['HIGH SKILL NEEDED', 'Requires expert risk analysts', 'Resource intensive'], ['EXPENSIVE & TIME', 'Higher overall budget required', 'Cost overhead'], ['HARD ESTIMATION', 'Budget & time hard to judge early', 'Uncertain milestones']] :
+      k==='agile_pros' ?
+      [['FAST DELIVERY', 'Delivers working software quickly', 'Frequent releases'], ['LATE CHANGES', 'Allows requirement changes late', 'Adaptable scope'], ['SATISFACTION', 'High customer involvement', 'Collaborative'], ['RISK REDUCTION', 'Continuous testing & feedback', 'Early bug catches']] :
+      [['LESS PREDICTABLE', 'Cost & schedule harder to predict', 'Scope flex'], ['EXPERT TEAM', 'Needs disciplined self-organized team', 'High maturity'], ['MINIMAL DOCS', 'Minimal documentation challenges', 'Maintenance debt']];
+
+    labs.forEach((a,i)=>{
+      let y = 80 + i*76;
+      inner += node(135, y, 170, 50, a[0], isPros?C[i%5]:C[2], 9);
+      inner += `<text x="235" y="${y-5}" fill="#f4f7ff" font-size="12" font-weight="700">${a[1]}</text>`;
+      inner += `<text x="235" y="${y+12}" fill="#9daac3" font-size="11">${a[2]}</text>`;
+    });
+  }
+  else if(k==='risk_def'){
+    inner += node(250, 80, 220, 54, 'PROJECT GOALS', C[0], 12);
+    inner += line(250, 107, 250, 155, C[2], '4 4');
+    inner += node(250, 185, 240, 54, 'POSSIBLE RISK EVENT', C[2], 12);
+    inner += line(160, 212, 120, 260, C[2]);
+    inner += line(340, 212, 380, 260, C[2]);
+    inner += node(120, 290, 180, 52, 'Staff Leaving Project', C[1], 10);
+    inner += node(380, 290, 180, 52, 'Hardware Delay', C[1], 10);
+  }
+  else if(k==='spiral_def'||k==='spiral_stages'){
+    // Spiral quadrant visualizer
+    inner += line(50, 200, 450, 200, '#283753');
+    inner += line(250, 40, 250, 360, '#283753');
+    // Spiral path
+    inner += `<path d="M250 200 A 15 15 0 0 1 265 200 A 30 30 0 0 1 235 200 A 50 50 0 0 1 285 200 A 75 75 0 0 1 175 200 A 100 100 0 0 1 350 200" fill="none" stroke="${C[0]}" stroke-width="3.5" opacity=".85"/>`;
+    
+    // Sector labels
+    inner += `<text x="130" y="80" fill="${C[0]}" font-size="11" font-weight="800">1. OBJECTIVES</text>`;
+    inner += `<text x="320" y="80" fill="${C[1]}" font-size="11" font-weight="800">2. RISK ANALYSIS</text>`;
+    inner += `<text x="320" y="320" fill="${C[3]}" font-size="11" font-weight="800">3. DEVELOPMENT</text>`;
+    inner += `<text x="130" y="320" fill="${C[2]}" font-size="11" font-weight="800">4. EVALUATION</text>`;
+  }
+  else if(k==='agile_def'){
+    inner += node(250, 80, 240, 54, 'CUSTOMER FEEDBACK', C[0], 12);
+    inner += line(250, 107, 250, 160, C[1]);
+    inner += node(250, 190, 220, 54, 'SHORT ITERATIONS (2-4 WKS)', C[1], 11);
+    inner += line(250, 217, 250, 270, C[2]);
+    inner += node(250, 300, 240, 58, 'WORKING INCREMENTS', C[3], 12);
+    inner += `<text x="250" y="375" text-anchor="middle" fill="#9daac3" font-size="12">Continuous Adaptability & Collaboration</text>`;
+  }
+  else if(k==='agile_principles'){
+    let vals = [
+      ['INDIVIDUALS & TALK', 'Over processes & tools'],
+      ['WORKING SOLUTIONS', 'Over comprehensive docs'],
+      ['CUSTOMER COLLAB', 'Over contract negotiation'],
+      ['ADAPTING TO CHANGE', 'Over following strict plan']
+    ];
+    vals.forEach((a,i)=>{
+      let x = 135 + (i%2)*220;
+      let y = 120 + Math.floor(i/2)*130;
+      inner += node(x, y, 190, 58, a[0], C[i], 10);
+      inner += `<text x="${x}" y="${y+45}" text-anchor="middle" fill="#b7c5dd" font-size="10">${a[1]}</text>`;
+    });
+  }
+  else if(k==='agile_concepts'){
+    let labs = [
+      ['PRODUCT BACKLOG', 'Master list of all features', 'Prioritized by value'],
+      ['SPRINT BACKLOG', 'Selected items committed', 'For current Sprint'],
+      ['SPRINT / ITERATION', '2 to 4 weeks fixed cycle', 'Delivers working part']
+    ];
+    labs.forEach((a,i)=>{
+      let y = 100 + i*105;
+      inner += node(135, y, 170, 58, a[0], C[i], 10);
+      inner += `<text x="235" y="${y-5}" fill="#f4f7ff" font-size="12" font-weight="700">${a[1]}</text>`;
+      inner += `<text x="235" y="${y+13}" fill="#9daac3" font-size="11">${a[2]}</text>`;
+    });
+  }
+  else if(k==='agile_process_a'||k==='agile_process_b'){
+    let steps = k==='agile_process_a' ?
+      [['PLANNING', 'Select user stories to Sprint Backlog'], ['DESIGN', 'Design solution for features'], ['CODE & TEST', 'Implement code & run tests'], ['INTEGRATE', 'Merge with existing product']] :
+      [['DAILY STANDUP', 'Daily sync on progress & blockers'], ['SPRINT REVIEW', 'Demo working features to stakeholders'], ['RETROSPECTIVE', 'Analyze process & improve team productivity']];
+    steps.forEach((a,i)=>{
+      let y = 90 + i*82;
+      inner += node(135, y, 170, 52, a[0], C[i%5], 10);
+      inner += `<text x="235" y="${y+4}" fill="#c1cce0" font-size="11" font-weight="600">${a[1]}</text>`;
+      if(i < steps.length-1) inner += line(135, y+26, 135, y+56, C[i%5]);
+    });
+  }
+  else if(k==='model_selection'){
+    let crits = ['Risk Management', 'Quality & Cost Control', 'Progress Visibility', 'Early Functionality', 'Customer Involvement'];
+    inner += node(250, 70, 240, 48, 'MODEL SELECTION', C[0], 12);
+    crits.forEach((l,i)=>{
+      let y = 135 + i*52;
+      inner += node(250, y, 220, 42, l, C[(i+1)%5], 11);
+    });
+  }
+  else if(k==='devops'){
+    inner += node(150, 180, 160, 70, 'DEVELOPMENT', C[0], 12);
+    inner += node(350, 180, 160, 70, 'OPERATIONS', C[1], 12);
+    inner += line(230, 180, 270, 180, C[4]);
+    inner += `<circle cx="250" cy="180" r="30" fill="none" stroke="${C[4]}" stroke-width="3" stroke-dasharray="5 5" style="animation:spin 12s linear infinite;transform-origin:250px 180px"/>`;
+    inner += `<text x="250" y="184" text-anchor="middle" fill="${C[4]}" font-size="10" font-weight="900">CI / CD</text>`;
+    inner += `<text x="250" y="280" text-anchor="middle" fill="#c1cce0" font-size="12">Culture bridging Dev & Ops for faster deployment</text>`;
+  }
+  else if(k==='review'){
+    inner += `<rect x="40" y="55" width="420" height="310" rx="22" fill="#14223a" stroke="#405777"/>`;
+    ['Incremental Model & Flow', 'Boehm\'s Spiral 4 Quadrants', 'Risk Management Concepts', 'Agile Principles & Values', 'Agile Sprints & Backlogs', 'DevOps & CI/CD Support'].forEach((l,i)=>{
+      inner += `<text x="75" y="${95+i*45}" fill="${C[i%5]}" font-size="15" font-weight="800">0${i+1}</text>`;
+      inner += `<text x="125" y="${95+i*45}" fill="#f4f7ff" font-size="12">${l}</text>`;
+      if(i<5) inner += `<path d="M75 ${110+i*45} H420" stroke="#304361"/>`;
+    });
+  }
+  else {
+    inner += `<circle cx="250" cy="190" r="125" fill="#5ee7f7" opacity=".05"/>`;
+    inner += `<circle cx="250" cy="190" r="92" fill="none" stroke="#5ee7f7" stroke-dasharray="5 8" stroke-width="2" style="animation:spin 18s linear infinite;transform-origin:250px 190px"/>`;
+    inner += node(250, 180, 260, 75, k==='hero'?'SOFTWARE ENGINEERING':k==='end'?'LECTURE COMPLETE':'PROCESS MODELS', C[1], 13);
+    inner += `<text x="250" y="235" text-anchor="middle" fill="#9daac3" font-size="12">CS205 · LECTURE 04</text>`;
+  }
+
+  return `<div class="visual"><div class="vlabel">CONCEPT VISUALIZER</div><svg viewBox="0 0 500 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Concept diagram">${inner}</svg><div class="caption"><span>SOFTWARE ENGINEERING / CS205</span><span>${String(current+1).padStart(2,'0')} / ${slides.length}</span></div></div>`;
+}
+
+function renderNav(){
+  $('#nav').innerHTML = slides.map((s,i)=>`<button class="navitem ${i===current?'active':''}" data-i="${i}"><span class="num">${String(i+1).padStart(2,'0')}</span><span>${esc(s.title)}</span></button>`).join('');
+  document.querySelectorAll('.navitem').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+}
+
+function render(){
+  let s=slides[current];
+  $('#slide').className = 'slide' + (['models','review','agile_principles','inc_stages'].includes(s.kind) ? ' full' : '');
+  $('#slide').innerHTML = `<section class="copy"><div class="eyebrow">${esc(s.kicker)}</div><h1>${esc(s.title)}</h1><ul class="points">${s.bullets.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="note"><b style="color:var(--violet)">Key idea:</b> ${esc(s.note)}</div></section>${diagram(s)}`;
+  renderNav();
+  $('#main').scrollTop=0;
+  $('#count').textContent = `${String(current+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;
+  $('#fill').style.width = ((current+1)/slides.length*100) + '%';
+  $('#prev').disabled = current===0;
+  $('#next').textContent = current===slides.length-1 ? 'Restart ↻' : 'Next →';
+}
+
+function go(n){
+  current = (n + slides.length) % slides.length;
+  render();
+}
+
+$('#prev').onclick = ()=>go(Math.max(0, current-1));
+$('#next').onclick = ()=>go(current===slides.length-1 ? 0 : current+1);
+
+document.addEventListener('keydown', e=>{
+  if(e.key==='ArrowRight' || e.key===' '){ e.preventDefault(); go(Math.min(slides.length-1, current+1)); }
+  if(e.key==='ArrowLeft') go(Math.max(0, current-1));
+  if(e.key==='Escape') $('#modal').classList.remove('open');
+});
+
+$('#full').onclick = ()=>document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+$('#contents').onclick = ()=>{
+  let side = $('.sidebar');
+  side.style.display = side.style.display==='block' ? 'none' : 'block';
+  if(innerWidth > 900) side.style.display = 'block';
+};
+
+const quiz = [
+  ['How is software delivered in the Incremental Model?', ['All at once at the very end', 'In small functional parts called increments', 'Via physical hardware only', 'Without any system architecture design'], 1],
+  ['Which model is specifically driven by risk analysis and reduction?', ['Waterfall Model', 'Component-Based Model', 'Boehm\'s Spiral Model', 'Agile Model'], 2],
+  ['What are the four sectors of Boehm\'s Spiral Model in order?', ['Identify Objectives, Risk Analysis, Product Development, Evaluation', 'Coding, Testing, Maintenance, Planning', 'Sprint, Standup, Review, Retrospective', 'Discovery, Refinement, Adaptation, Integration'], 0],
+  ['Which Agile principle is prioritized over comprehensive documentation?', ['Contract negotiation', 'Working solutions / working software', 'Following a strict plan', 'Processes and tools'], 1],
+  ['What is the Sprint Backlog in Agile/Scrum?', ['Master list of all future company products', 'Selected set of items committed for completion during a specific Sprint', 'List of retired software features', 'Third-party COTS components list'], 1],
+  ['Is DevOps a software process model?', ['Yes, it replaces Waterfall', 'No, it is a culture/management approach bridging Dev and Ops teams', 'Yes, it is identical to Spiral', 'No, it is a hardware manufacturing process'], 1]
+];
+
+let qi=0, score=0;
+function showQ(){
+  if(qi >= quiz.length){
+    $('#quizbody').innerHTML = `<h3>Result: ${score} / ${quiz.length}</h3><p>Review Incremental, Spiral, Agile, and DevOps concepts, then try again!</p><button onclick="qi=0;score=0;showQ()" style="margin-top:12px" class="primary">Try again ↻</button>`;
+    return;
+  }
+  let q = quiz[qi];
+  $('#quizbody').innerHTML = `<p style="color:var(--cyan);font-weight:700">${qi+1} / ${quiz.length}</p><h3 style="margin:10px 0 18px">${q[0]}</h3><div class="answers">${q[1].map((a,i)=>`<button data-a="${i}">${a}</button>`).join('')}</div><p id="feedback" style="margin-top:14px;font-weight:700"></p><button id="qnext" style="display:none;margin-top:14px" class="primary">Next question →</button>`;
+  
+  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('[data-a]').forEach(x=>x.disabled=true);
+    let ok = +b.dataset.a === q[2];
+    if(ok) score++;
+    b.classList.add(ok?'correct':'wrong');
+    $('#feedback').textContent = ok ? '✓ Correct!' : '✗ Correct answer: ' + q[1][q[2]];
+    $('#qnext').style.display = 'inline-block';
+  });
+  
+  $('#qnext').onclick = ()=>{ qi++; showQ(); };
+}
+
+$('#quiz').onclick = ()=>{ $('#modal').classList.add('open'); qi=0; score=0; showQ(); };
+$('#close').onclick = ()=> $('#modal').classList.remove('open');
+$('#modal').onclick = e => { if(e.target.id==='modal') $('#modal').classList.remove('open'); };
+
+render();
+</script></body></html>

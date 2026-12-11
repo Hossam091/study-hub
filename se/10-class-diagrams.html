@@ -1,0 +1,1630 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Engineering · Lecture 10: Class Diagrams</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#080e1c;--panel:#111a2d;--panel2:#17243b;--ink:#f4f7ff;--muted:#9daac3;--cyan:#5ee7f7;--violet:#a78bfa;--pink:#fb7185;--lime:#b9f27c;--line:#283753}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 5%,#1a2d4b 0,transparent 38%),var(--bg);color:var(--ink);font-family:Inter,sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer;color:inherit;border:1px solid var(--line);background:#15223a;border-radius:13px;padding:10px 14px;transition:.2s}button:hover{border-color:var(--cyan);transform:translateY(-1px)}button:focus-visible{outline:2px solid var(--cyan)}
+.app{height:100dvh;display:grid;grid-template-columns:260px 1fr;grid-template-rows:68px 1fr 66px;grid-template-areas:"side top" "side main" "side foot"}
+.top{grid-area:top;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid #24324a;background:#091120cc;backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#081020;font-weight:900}
+.topmeta{font-size:12px;color:var(--muted);letter-spacing:.14em}.topright{display:flex;align-items:center;gap:10px}
+.sidebar{grid-area:side;border-right:1px solid #24324a;background:#0a1222;padding:20px 14px;overflow:auto}
+.course-label{font-size:10px;color:#7484a3;letter-spacing:.2em;font-weight:800;padding:6px 10px 14px}
+.navitem{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:transparent;padding:10px;border-radius:12px;color:#9daac3;font-size:12px;margin:2px 0}
+.navitem .num{width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:#152139;font-size:10px;color:#8798b6}
+.navitem.active{background:#182743;color:#fff}.navitem.active .num{background:var(--cyan);color:#061322;font-weight:900}
+.navitem.done{color:#c5d1e8}.sidebottom{margin-top:22px;padding:14px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(140deg,#131f35,#0d1729)}
+.sidebottom strong{font-size:12px}.sidebottom p{font-size:11px;line-height:1.6;color:var(--muted)}
+.main{grid-area:main;position:relative;overflow-y:auto;overflow-x:hidden;padding:clamp(16px,3vw,42px);display:flex;align-items:flex-start;justify-content:center}
+.ambient{position:absolute;width:430px;height:430px;border-radius:50%;filter:blur(80px);opacity:.11;pointer-events:none;background:var(--violet);right:-100px;top:-130px;animation:float 9s ease-in-out infinite alternate}
+.slide{width:min(1120px,100%);min-height:min(690px,100%);height:auto;position:relative;display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(20px,4vw,56px);align-items:center;animation:enter .42s ease both}
+.slide.full{grid-template-columns:1fr}.copy{position:relative;z-index:2;min-width:0}.eyebrow{font-size:11px;letter-spacing:.22em;color:var(--cyan);font-weight:800;text-transform:uppercase;display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";height:2px;width:26px;background:var(--cyan)}
+h1{font-size:clamp(32px,4.5vw,64px);line-height:1.04;letter-spacing:-.045em;margin:18px 0 22px;font-weight:900}h1 .accent{background:linear-gradient(100deg,var(--cyan),var(--violet));-webkit-background-clip:text;color:transparent}
+.subtitle{font-size:clamp(15px,1.5vw,20px);line-height:1.6;color:#c1cce0;max-width:620px}
+ul.points{padding:0;margin:24px 0;list-style:none;display:grid;gap:12px}ul.points li{display:flex;gap:12px;align-items:flex-start;color:#dce5f7;line-height:1.55;font-size:clamp(13px,1.15vw,16px)}ul.points li:before{content:"";flex:0 0 8px;height:8px;margin-top:7px;border-radius:3px;background:var(--cyan);box-shadow:0 0 14px #5ee7f755}
+.note{margin-top:20px;padding:14px 16px;border-left:3px solid var(--violet);background:#141f34;border-radius:0 12px 12px 0;color:#aebdd7;font-size:13px;line-height:1.7}.note b{color:var(--violet)}
+.visual{height:min(530px,70vh);min-height:300px;border:1px solid #263955;border-radius:28px;background:linear-gradient(145deg,#14223aee,#0d1628f2);position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:0 30px 90px #0003}
+.visual:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:30px 30px;mask-image:linear-gradient(to bottom,black,transparent)}
+.visual .vlabel{position:absolute;top:20px;left:22px;font-size:10px;letter-spacing:.16em;color:#8192b1;font-weight:800;z-index:2}
+.visual svg{width:90%;height:84%;position:relative;z-index:1;overflow:visible}
+.caption{position:absolute;bottom:18px;left:22px;right:22px;color:#8090ad;font-size:11px;display:flex;justify-content:space-between;z-index:2}
+.pill{display:inline-flex;padding:7px 10px;border:1px solid #304363;border-radius:999px;color:#c4d1e9;font-size:11px;margin:4px 5px 0 0}
+.footer{grid-area:foot;border-top:1px solid #24324a;background:#091120dd;display:flex;align-items:center;gap:18px;padding:0 24px}
+.progress{height:4px;flex:1;background:#1d2a41;border-radius:20px;overflow:hidden}.progress>div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));width:0;transition:width .35s}
+.footnum{font-size:12px;color:var(--muted);min-width:65px}.controls{display:flex;gap:8px}.controls button{padding:9px 13px}.primary{background:var(--cyan);border-color:var(--cyan);color:#061322;font-weight:800}
+svg text{font-family:Inter,sans-serif}
+.main{scroll-behavior:smooth;scrollbar-gutter:stable}.slide{padding-bottom:8px}
+@keyframes enter{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}@keyframes float{to{transform:translate(-70px,70px) scale(1.15)}}@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}@keyframes dash{to{stroke-dashoffset:-45}}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.mobilebar{display:none}.modal{position:fixed;inset:0;background:#020713dd;z-index:10;display:none;place-items:center;padding:20px;backdrop-filter:blur(10px)}.modal.open{display:grid}.modalbox{width:min(720px,100%);max-height:85vh;overflow:auto;border:1px solid var(--line);border-radius:24px;background:#101b30;padding:24px}.modalhead{display:flex;justify-content:space-between;align-items:center}.quizq{font-size:20px;font-weight:800;line-height:1.4;margin:22px 0}.answers{display:grid;gap:10px}.answers button{text-align:left}.answers button.correct{border-color:var(--lime);background:#1b382f}.answers button.wrong{border-color:var(--pink);background:#3b202d}.quizresult{margin-top:16px;color:var(--cyan)}
+@media(max-width:900px){.sidebar.mobile-open{display:block;position:fixed;z-index:20;top:58px;bottom:64px;left:0;width:min(300px,85vw);box-shadow:20px 0 50px #0008}.app{grid-template-columns:1fr;grid-template-rows:58px 1fr 64px;grid-template-areas:"top" "main" "foot"}.sidebar{display:none}.top{padding:0 14px}.topmeta{display:none}.main{padding:16px}.slide{grid-template-columns:1fr;grid-template-rows:auto minmax(200px,auto);gap:10px;overflow:visible;align-content:start}.slide.full{grid-template-rows:auto}.copy{padding:8px 4px}.eyebrow{font-size:9px}h1{font-size:clamp(29px,8vw,46px);margin:10px 0 12px}.subtitle{font-size:14px}.points{margin:14px 0!important;gap:7px!important}.points li{font-size:12px!important}.note{font-size:11px;padding:9px 11px;margin-top:10px}.visual{min-height:190px;height:clamp(220px,40vh,360px);border-radius:20px}.visual svg{width:80%;height:80%}.footer{padding:0 12px;gap:10px}.controls button{padding:9px 10px}.footnum{min-width:52px;font-size:10px}.topright button{padding:8px 10px;font-size:11px}.mobilebar{display:inline-flex}}
+@media(max-height:700px) and (min-width:901px){.slide{height:100%;gap:28px}.visual{height:95%;min-height:250px}h1{font-size:46px}.points{gap:8px}.note{margin-top:10px}}
+</style></head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="logo">SE</div><div>SOFTWARE ENGINEERING <span style="color:var(--cyan)">/</span> <span style="color:#8090ad;font-size:12px">CS205</span></div></div><div class="topmeta">LECTURE 10 · CLASS DIAGRAMS</div><div class="topright"><button class="mobilebar" id="outlineBtn">☰ Slides</button><button id="quizBtn">✦ Quick quiz</button><button id="fullBtn" title="Fullscreen">⛶</button></div></header>
+<aside class="sidebar"><div class="course-label">LECTURE CONTENTS</div><div id="nav"></div><div class="sidebottom"><strong>✦ Study mode</strong><p>Move through the concepts, explore the diagrams, then test yourself with the quick quiz.</p><div class="pill" id="pillCount">36 concepts</div><div class="pill">Interactive diagrams</div></div></aside>
+<main class="main"><div class="ambient"></div><div class="slide" id="slide"></div></main>
+<footer class="footer"><div class="footnum" id="counter">01 / 36</div><div class="progress"><div id="progressFill"></div></div><div class="controls"><button id="prev">← <span class="desktop">Prev</span></button><button id="next" class="primary"><span class="desktop">Next</span> →</button></div></footer>
+</div>
+<div class="modal" id="quizModal"><div class="modalbox"><div class="modalhead"><div><div class="eyebrow">KNOWLEDGE CHECK</div><h2 style="margin:8px 0 0">Quick quiz</h2></div><button id="closeQuiz">✕</button></div><div id="quizContent"></div></div></div>
+<script>
+const slides=[
+{
+"section": "START HERE",
+"title": "Class Diagrams",
+"kicker": "CS205 · LECTURE 10",
+"kind": "hero",
+"subtitle": "The structure behind the behaviour: classes, their members and how they relate",
+"bullets": [
+"Software Engineering (CS205)",
+"Prepared by Ibrahim Shawky Farahat",
+"Lecture 10 · class diagrams"
+],
+"note": "Every sequence and activity diagram you drew has objects behind it. The class diagram is where they are defined.",
+"ht": "Class <span class=\"accent\">Diagrams</span>",
+"hb": [
+"CLASS",
+"DIAGRAMS"
+],
+"hn": [
+"CLASS",
+"ATTRS",
+"METHODS",
+"RELATION"
+]
+},
+{
+"section": "ROADMAP",
+"title": "What We Will Explore",
+"kicker": "LECTURE ROADMAP",
+"kind": "roadmap",
+"bullets": [
+"What a class diagram shows",
+"The three compartments of a class",
+"Visibility: public, private, protected",
+"The relationship types: association, directed association",
+"Aggregation and composition",
+"Generalisation and inheritance",
+"Multiplicity and how to read it",
+"Two full worked examples: a company and a hockey league"
+],
+"note": "The closing quiz covers every notation and every relationship."
+},
+{
+"section": "FOUNDATIONS",
+"title": "What a Class Diagram Shows",
+"kicker": "DEFINITION",
+"kind": "quote",
+"vis": {
+"t": "quote",
+"quote": "A UML diagram that represents the structure of a system by displaying its classes, their attributes, their methods, and the relationships between them.",
+"quoteLabel": "DEFINITION",
+"items": [
+{
+"t": "Structure",
+"d": "It shows how the system is organised.",
+"c": "cyan"
+},
+{
+"t": "Members",
+"d": "Attributes and methods of each class.",
+"c": "violet"
+},
+{
+"t": "Relations",
+"d": "How the classes connect to each other.",
+"c": "lime"
+}
+]
+},
+"bullets": [
+"It helps the team understand how the system is organised and how components interact.",
+"Three things make up the diagram: classes, relationships and multiplicity."
+]
+},
+{
+"section": "CLASS",
+"title": "The Three Compartments",
+"kicker": "ANATOMY OF A CLASS",
+"kind": "cls",
+"vis": {
+"t": "cls",
+"z": 1.5,
+"bx": [
+{
+"n": "Member",
+"x": 125,
+"y": 95,
+"w": 250,
+"at": [
+"- memberNumber: int",
+"- firstName: String",
+"- lastName: String",
+"- telephone: String",
+"- address: String"
+],
+"op": [
+"+ checkOutVideo()",
+"+ checkInVideo()",
+"+ buyItem()"
+]
+}
+]
+},
+"bullets": [
+"A class is drawn as a rectangle divided into three parts.",
+"Top: the class name, centred and bold.",
+"Middle: the attributes - the information the class holds.",
+"Bottom: the methods (operations) - what the class can do."
+]
+},
+{
+"section": "CLASS",
+"title": "Name, Attributes, Methods",
+"kicker": "WHAT GOES WHERE",
+"kind": "checklist",
+"vis": {
+"t": "checklist",
+"items": [
+{
+"t": "Class name",
+"d": "Written in the top compartment, centred and bold.",
+"c": "cyan"
+},
+{
+"t": "Attributes",
+"d": "Properties or fields, listed in the middle compartment.",
+"c": "violet"
+},
+{
+"t": "Methods",
+"d": "Functions or operations, listed in the bottom compartment.",
+"c": "lime"
+},
+{
+"t": "Types",
+"d": "The attribute type comes after a colon; the return type ends a method.",
+"c": "pink"
+}
+]
+},
+"bullets": [
+"Attributes often include visibility and a data type: name: String.",
+"Methods include visibility, parameters and a return type: + start(): void.",
+"A class represents a group of objects that share common properties and behaviours - Student, Teacher, Bank customer."
+]
+},
+{
+"section": "CLASS",
+"title": "Visibility",
+"kicker": "WHO CAN SEE IT",
+"kind": "cards",
+"vis": {
+"t": "cards",
+"cols": 3,
+"items": [
+{
+"t": "+ public",
+"d": "Visible to all classes.",
+"c": "cyan"
+},
+{
+"t": "- private",
+"d": "Visible only within the class itself.",
+"c": "pink"
+},
+{
+"t": "# protected",
+"d": "Visible to the class and its subclasses.",
+"c": "lime"
+}
+]
+},
+"bullets": [
+"Visibility notation is written before the member name.",
+"Most attributes are private and most methods are public - the class keeps its data and exposes its behaviour."
+]
+},
+{
+"section": "CLASS",
+"title": "Example: Car",
+"kicker": "WORKED EXAMPLE",
+"kind": "cls",
+"vis": {
+"t": "cls",
+"z": 1.5,
+"bx": [
+{
+"n": "Car",
+"x": 125,
+"y": 95,
+"w": 250,
+"at": [
+"- make: String",
+"- model: String",
+"- year: int"
+],
+"op": [
+"+ start(): void",
+"+ stop(): void",
+"+ drive(): void"
+]
+}
+]
+},
+"bullets": [
+"Draw a UML class diagram for a class named Car.",
+"Attributes: make, model and year.",
+"Methods: start, stop and drive."
+]
+},
+{
+"section": "CLASS",
+"title": "Example: Student",
+"kicker": "TRY IT",
+"kind": "cls",
+"vis": {
+"t": "cls",
+"z": 1.5,
+"bx": [
+{
+"n": "Student",
+"x": 125,
+"y": 95,
+"w": 250,
+"at": [
+"- name: String",
+"- age: int",
+"- level: int",
+"- GPA: float"
+],
+"op": [
+"+ calculateGPA(): float",
+"+ register(): void"
+]
+}
+]
+},
+"bullets": [
+"Attributes: name, age, level and GPA.",
+"Methods: calculateGPA() and register().",
+"The return types are part of the notation, not decoration."
+]
+},
+{
+"section": "RELATIONSHIPS",
+"title": "Four Relationship Types",
+"kicker": "HOW CLASSES CONNECT",
+"kind": "cards",
+"vis": {
+"t": "cards",
+"cols": 2,
+"items": [
+{
+"t": "Association",
+"d": "A connection between two classes; a plain solid line.",
+"c": "cyan"
+},
+{
+"t": "Aggregation",
+"d": "A whole-part relationship; hollow diamond.",
+"c": "violet"
+},
+{
+"t": "Composition",
+"d": "A strong whole-part relationship; filled diamond.",
+"c": "pink"
+},
+{
+"t": "Generalisation",
+"d": "Inheritance, an is-a relationship; hollow arrow.",
+"c": "lime"
+}
+]
+},
+"bullets": [
+"Relationships describe how classes are connected or interact within a system.",
+"The diamond sits on the side of the whole; the arrow points at the parent."
+]
+},
+{
+"section": "RELATIONSHIPS",
+"title": "Association",
+"kicker": "A PLAIN LINE",
+"kind": "cls",
+"vis": {
+"t": "cls",
+"bx": [
+{
+"n": "Customer",
+"x": 20,
+"y": 120,
+"w": 170,
+"at": [
+"- name: String"
+],
+"op": [
+"+ order()"
+]
+},
+{
+"n": "Order",
+"x": 310,
+"y": 120,
+"w": 170,
+"at": [
+"- number: int"
+],
+"op": [
+"+ total()"
+]
+}
+],
+"lk": [
+{
+"f": 0,
+"t": 1,
+"k": "assoc",
+"m": [
+"1",
+"0..*"
+]
+}
+],
+"z": 1.25
+},
+"bullets": [
+"An association represents a bi-directional relationship between two classes.",
+"It indicates that instances of one class are connected to instances of another.",
+"It is a solid line with no arrow.",
+"A reflexive (recursive) association is one where a class is related to itself."
+]
+},
+{
+"section": "RELATIONSHIPS",
+"title": "Directed Association",
+"kicker": "ONE WAY",
+"kind": "cls",
+"vis": {
+"t": "cls",
+"bx": [
+{
+"n": "Supervisor",
+"x": 20,
+"y": 120,
+"w": 170,
+"at": [
+"- name: String"
+],
+"op": [
+"+ review()"
+]
+},
+{
+"n": "Department",
+"x": 310,
+"y": 120,
+"w": 170,
+"at": [
+"- code: int"
+],
+"op": []
+}
+],
+"lk": [
+{
+"f": 0,
+"t": 1,
+"k": "dir",
+"m": [
+"1",
+"1"
+]
+}
+],
+"z": 1.25
+},
+"bullets": [
+"A directed association shows that the relationship has a direction.",
+"One class is associated with another in a specific way.",
+"Example: a supervisor supervises a department - the arrow shows who knows whom."
+]
+},
+{
+"section": "RELATIONSHIPS",
+"title": "Aggregation",
+"kicker": "WEAK WHOLE-PART",
+"kind": "cls",
+"vis": {
+"t": "cls",
+"bx": [
+{
+"n": "Department",
+"x": 20,
+"y": 120,
+"w": 170,
+"at": [
+"- name: String"
+],
+"op": []
+},
+{
+"n": "Professor",
+"x": 310,
+"y": 120,
+"w": 170,
+"at": [
+"- name: String"
+],
+"op": [
+"+ teach()"
+]
+}
+],
+"lk": [
+{
+"f": 0,
+"t": 1,
+"k": "agg",
+"m": [
+"1",
+"1..*"
+]
+}
+],
+"z": 1.25
+},
+"bullets": [
+"Aggregation is a specialised association that represents a whole-part relationship.",
+"The diamond sits on the side of the whole class - the department.",
+"The part can exist independently of the whole: a professor still exists if the department closes.",
+"Example: a department has professors."
+]
+},
+{
+"section": "RELATIONSHIPS",
+"title": "Composition",
+"kicker": "STRONG WHOLE-PART",
+"kind": "cls",
+"vis": {
+"t": "cls",
+"bx": [
+{
+"n": "Hotel",
+"x": 20,
+"y": 120,
+"w": 170,
+"at": [
+"- name: String"
+],
+"op": []
+},
+{
+"n": "Room",
+"x": 310,
+"y": 120,
+"w": 170,
+"at": [
+"- number: int"
+],
+"op": []
+}
+],
+"lk": [
+{
+"f": 0,
+"t": 1,
+"k": "comp",
+"m": [
+"1",
+"1..*"
+]
+}
+],
+"z": 1.25
+},
+"bullets": [
+"Composition is a strong form of aggregation, with strong ownership and dependency.",
+"The part cannot exist independently of the whole.",
+"It is drawn with a filled diamond on the side of the whole class.",
+"Example: a hotel contains rooms - a room with no hotel is not a room."
+]
+},
+{
+"section": "RELATIONSHIPS",
+"title": "Aggregation vs. Composition",
+"kicker": "THE DIAMOND THAT MATTERS",
+"kind": "cmp",
+"vis": {
+"t": "cmp",
+"h": [
+"AGGREGATION",
+"COMPOSITION"
+],
+"rows": [
+[
+"Definition",
+"A weak relationship: both objects can exist independently",
+"A strong relationship: the part cannot exist without the whole"
+],
+[
+"Dependency",
+"The part can exist without the whole",
+"The part cannot exist without the whole"
+],
+[
+"UML symbol",
+"Hollow diamond",
+"Filled (black) diamond"
+],
+[
+"Example",
+"A department has teachers",
+"A hotel has rooms"
+]
+]
+},
+"bullets": [
+"Both are whole-part relationships; only the strength of the ownership differs.",
+"Hollow diamond: the part survives. Filled diamond: it does not."
+]
+},
+{
+"section": "RELATIONSHIPS",
+"title": "Generalisation (Inheritance)",
+"kicker": "IS-A",
+"kind": "cls",
+"vis": {
+"t": "cls",
+"z": 1.0,
+"bx": [
+{
+"n": "Employee",
+"x": 165,
+"y": 40,
+"w": 170,
+"at": [
+"- id: int",
+"- name: String",
+"- salary: float"
+],
+"op": [
+"+ calculateSalary()"
+]
+},
+{
+"n": "Professor",
+"x": 10,
+"y": 250,
+"w": 150,
+"at": [
+"- academicRank: String"
+],
+"op": [
+"+ superviseResearch()"
+]
+},
+{
+"n": "Lecturer",
+"x": 175,
+"y": 250,
+"w": 150,
+"at": [
+"- specialization: String"
+],
+"op": [
+"+ teachCourse()"
+]
+},
+{
+"n": "Teaching Assistant",
+"x": 340,
+"y": 250,
+"w": 150,
+"at": [
+"- department: String"
+],
+"op": [
+"+ assistStudents()"
+]
+}
+],
+"lk": [
+{
+"f": 1,
+"t": 0,
+"k": "gen"
+},
+{
+"f": 2,
+"t": 0,
+"k": "gen"
+},
+{
+"f": 3,
+"t": 0,
+"k": "gen"
+}
+]
+},
+"bullets": [
+"Inheritance represents an is-a relationship: the child inherits the properties and behaviours of the parent.",
+"It is a solid line with a closed, hollow arrowhead pointing from the subclass to the superclass.",
+"Common attributes and operations live in the parent; only the unique ones go in each child.",
+"Example: Professors, Lecturers and Teaching Assistants are all kinds of Employee."
+]
+},
+{
+"section": "RELATIONSHIPS",
+"title": "A Poor Generalisation",
+"kicker": "WHEN IS-A IS WRONG",
+"kind": "cls",
+"vis": {
+"t": "cls",
+"z": 1.0,
+"bx": [
+{
+"n": "Person",
+"x": 165,
+"y": 40,
+"w": 170,
+"at": [
+"- name: String"
+],
+"op": [
+"+ walk()"
+]
+},
+{
+"n": "Arm",
+"x": 10,
+"y": 250,
+"w": 140,
+"at": [
+"- length: float"
+],
+"op": [
+"+ bend()"
+]
+},
+{
+"n": "Leg",
+"x": 175,
+"y": 250,
+"w": 140,
+"at": [
+"- length: float"
+],
+"op": [
+"+ kick()"
+]
+},
+{
+"n": "Head",
+"x": 340,
+"y": 250,
+"w": 140,
+"at": [
+"- size: float"
+],
+"op": []
+}
+],
+"lk": [
+{
+"f": 1,
+"t": 0,
+"k": "gen"
+},
+{
+"f": 2,
+"t": 0,
+"k": "gen"
+},
+{
+"f": 3,
+"t": 0,
+"k": "gen"
+}
+]
+},
+"bullets": [
+"An arm is not a kind of person - it is a part of one.",
+"This diagram violates the is-a heuristic: read it out loud and it sounds wrong.",
+"Parts belong in composition or aggregation, not in inheritance.",
+"Generalisation is for specialisation of behaviour, not for physical pieces."
+]
+},
+{
+"section": "MULTIPLICITY",
+"title": "Multiplicity",
+"kicker": "HOW MANY OBJECTS",
+"kind": "table",
+"vis": {
+"t": "table",
+"rows": [
+[
+"1",
+"Exactly one"
+],
+[
+"0..1",
+"Zero or one"
+],
+[
+"0..*",
+"Zero or many"
+],
+[
+"1..*",
+"One or many"
+],
+[
+"m..n",
+"From a minimum of m to a maximum of n"
+]
+]
+},
+"bullets": [
+"Multiplicity shows how many objects of one class can be associated with objects of another.",
+"It defines the number of instances allowed in a relationship between two classes.",
+"It is written at each end of the association line."
+]
+},
+{
+"section": "MULTIPLICITY",
+"title": "Reading Multiplicity",
+"kicker": "EXAMPLES",
+"kind": "cls",
+"vis": {
+"t": "cls",
+"bx": [
+{
+"n": "Student",
+"x": 20,
+"y": 100,
+"w": 170,
+"at": [
+"- name: String"
+],
+"op": []
+},
+{
+"n": "Course",
+"x": 310,
+"y": 100,
+"w": 170,
+"at": [
+"- title: String"
+],
+"op": []
+},
+{
+"n": "Customer",
+"x": 20,
+"y": 270,
+"w": 170,
+"at": [
+"- name: String"
+],
+"op": []
+},
+{
+"n": "Order",
+"x": 310,
+"y": 270,
+"w": 170,
+"at": [
+"- number: int"
+],
+"op": []
+}
+],
+"lk": [
+{
+"f": 0,
+"t": 1,
+"k": "assoc",
+"m": [
+"0..*",
+"0..*"
+]
+},
+{
+"f": 2,
+"t": 3,
+"k": "assoc",
+"m": [
+"1",
+"0..*"
+]
+}
+],
+"z": 1.25
+},
+"bullets": [
+"One student can enrol in many courses, and one course can have many students: 0..* at both ends.",
+"One customer can have zero or many orders, but an order belongs to exactly one customer: 1 and 0..*.",
+"Read the diagram as sentences: a customer places many orders."
+]
+},
+{
+"section": "CASE STUDY",
+"title": "Company and Employees",
+"kicker": "THE PROBLEM",
+"kind": "vflow",
+"vis": {
+"t": "vflow",
+"items": [
+{
+"t": "Companies employ employees",
+"d": "An employee works for only one company",
+"c": "cyan"
+},
+{
+"t": "Companies have departments",
+"d": "One or more of them",
+"c": "violet"
+},
+{
+"t": "Departments have members",
+"d": "Employees are members of departments",
+"c": "lime"
+},
+{
+"t": "Departments run projects",
+"d": "One or more projects each",
+"c": "pink"
+},
+{
+"t": "Workload",
+"d": "An employee works on 1 to 3 projects; a project has 2 to 50 employees",
+"c": "blue"
+}
+]
+},
+"bullets": [
+"Companies have a name and an address; employees have an Emp# and a salary.",
+"Show attributes, multiplicities and aggregation associations - no operations needed."
+]
+},
+{
+"section": "CASE STUDY",
+"title": "Company and Employees, Solved",
+"kicker": "SOLUTION",
+"kind": "cls",
+"vis": {
+"t": "cls",
+"z": 1.0,
+"bx": [
+{
+"n": "Company",
+"x": 20,
+"y": 40,
+"w": 150,
+"at": [
+"- name: String",
+"- address: String"
+],
+"op": []
+},
+{
+"n": "Department",
+"x": 330,
+"y": 40,
+"w": 150,
+"at": [
+"- name: String"
+],
+"op": []
+},
+{
+"n": "Employee",
+"x": 20,
+"y": 250,
+"w": 150,
+"at": [
+"- empNo: int",
+"- salary: float"
+],
+"op": []
+},
+{
+"n": "Project",
+"x": 330,
+"y": 250,
+"w": 150,
+"at": [
+"- name: String"
+],
+"op": []
+}
+],
+"lk": [
+{
+"f": 0,
+"t": 1,
+"k": "comp",
+"m": [
+"1",
+"1..*"
+]
+},
+{
+"f": 0,
+"t": 2,
+"k": "agg",
+"m": [
+"1",
+"1..*"
+]
+},
+{
+"f": 2,
+"t": 1,
+"k": "assoc",
+"m": [
+"1..*",
+"1..*"
+]
+},
+{
+"f": 2,
+"t": 3,
+"k": "assoc",
+"m": [
+"1..3",
+"2..50"
+]
+}
+]
+},
+"bullets": [
+"Company is composed of departments: a department does not exist on its own.",
+"A company employs one or more employees; an employee works for one company.",
+"An employee works on 1 to 3 projects, and a project has 2 to 50 employees.",
+"Every line carries a multiplicity at both ends."
+]
+},
+{
+"section": "CASE STUDY",
+"title": "Hockey League",
+"kicker": "THE PROBLEM",
+"kind": "vflow",
+"vis": {
+"t": "vflow",
+"items": [
+{
+"t": "A league has teams",
+"d": "At least four hockey teams",
+"c": "cyan"
+},
+{
+"t": "A team has players",
+"d": "Six to twelve players per team",
+"c": "violet"
+},
+{
+"t": "Teams play games",
+"d": "Each game has a score and a location",
+"c": "lime"
+},
+{
+"t": "Teams may have a coach",
+"d": "A coach can train multiple teams",
+"c": "pink"
+},
+{
+"t": "People",
+"d": "Coaches and players are people, with names and addresses",
+"c": "blue"
+}
+]
+},
+"bullets": [
+"A team has a name and a record; players have a number and a position.",
+"A coach has a level of accreditation and years of experience.",
+"Label every association with its multiplicities."
+]
+},
+{
+"section": "CASE STUDY",
+"title": "Hockey League, Solved",
+"kicker": "SOLUTION",
+"kind": "cls",
+"vis": {
+"t": "cls",
+"z": 1.0,
+"bx": [
+{
+"n": "League",
+"x": 20,
+"y": 40,
+"w": 140,
+"at": [
+"- name: String"
+],
+"op": []
+},
+{
+"n": "Team",
+"x": 330,
+"y": 40,
+"w": 140,
+"at": [
+"- name: String",
+"- record: String"
+],
+"op": []
+},
+{
+"n": "Coach",
+"x": 20,
+"y": 250,
+"w": 140,
+"at": [
+"- accreditation: String",
+"- years: int"
+],
+"op": []
+},
+{
+"n": "Player",
+"x": 330,
+"y": 250,
+"w": 140,
+"at": [
+"- number: int",
+"- position: String"
+],
+"op": []
+}
+],
+"lk": [
+{
+"f": 0,
+"t": 1,
+"k": "agg",
+"m": [
+"1",
+"4..*"
+]
+},
+{
+"f": 1,
+"t": 3,
+"k": "comp",
+"m": [
+"1",
+"6..12"
+]
+},
+{
+"f": 2,
+"t": 1,
+"k": "assoc",
+"m": [
+"0..1",
+"0..*"
+]
+}
+]
+},
+"bullets": [
+"A league is made up of at least four teams.",
+"Each team is composed of six to twelve players - a player without a team is not a player.",
+"Teams are sometimes led by a coach, and a coach can train multiple teams.",
+"Coaches and players are people, so both inherit name and address from a Person class."
+]
+},
+{
+"section": "PRACTICE",
+"title": "Practice Questions",
+"kicker": "CHECK YOURSELF",
+"kind": "vflow",
+"vis": {
+"t": "vflow",
+"items": [
+{
+"t": "Distinguish between aggregation and composition.",
+"c": "cyan"
+},
+{
+"t": "What do +, - and # mean in front of a member?",
+"c": "violet"
+},
+{
+"t": "Read the multiplicities 1, 0..1, 0..* and m..n.",
+"c": "lime"
+},
+{
+"t": "Why is “Person is-a Arm” a poor generalisation?",
+"c": "pink"
+}
+]
+},
+"bullets": [
+"Try answering before you open the quiz."
+]
+},
+{
+"section": "WRAP UP",
+"title": "The Big Picture",
+"kicker": "LECTURE REVIEW",
+"kind": "summary",
+"chips": [
+{
+"t": "CLASS",
+"c": "cyan"
+},
+{
+"t": "MEMBERS",
+"c": "violet"
+},
+{
+"t": "ASSOCIATION",
+"c": "lime"
+},
+{
+"t": "AGGREGATION",
+"c": "pink"
+},
+{
+"t": "COMPOSITION",
+"c": "blue"
+},
+{
+"t": "INHERITANCE",
+"c": "cyan"
+}
+],
+"bullets": [
+"A class box has three compartments: name, attributes, methods.",
+"Visibility is + public, - private, # protected.",
+"A plain line is association, a hollow diamond aggregation, a filled diamond composition, a hollow arrow inheritance.",
+"Multiplicity says how many objects take part at each end."
+]
+},
+{
+"section": "FINISH",
+"title": "Lecture Complete",
+"kicker": "CS205 · CLASS",
+"kind": "end",
+"eb": "CS205 · CLASS DIAGRAMS",
+"bullets": [
+"You can now read and draw the structure behind any system.",
+"This closes the design notations: use case, sequence, activity and class."
+],
+"note": "Open the quick quiz to test yourself on every relationship and every multiplicity."
+}
+];
+
+let current=0;
+const $=s=>document.querySelector(s);
+const C={cyan:'#5ee7f7',violet:'#a78bfa',pink:'#fb7185',lime:'#b9f27c',blue:'#7aa7ff'};
+const PAL=['cyan','violet','pink','lime','blue'];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function col(c){return C[c]||C.cyan}
+function wrap(t,max){const w=String(t).split(/\s+/),out=[];let l='';for(const x of w){if(l&&(l+' '+x).length>max){out.push(l);l=x}else l=l?l+' '+x:x}if(l)out.push(l);return out}
+function txt(x,y,lines,o){o=o||{};const s=o.s||12,c=o.c||'#dce5f7',a=o.a||'start',w=o.w||600,lh=o.lh||s*1.3;
+ if(!lines||!lines.length)return '';
+ return `<text x="${x}" y="${y}" font-size="${s}" fill="${c}" font-weight="${w}" text-anchor="${a}">`+lines.map((l,i)=>`<tspan x="${x}" dy="${i?lh:0}">${esc(l)}</tspan>`).join('')+`</text>`}
+function panel(x,y,w,h,r,stroke,fill){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r||13}" fill="${fill||'#17263f'}" stroke="${stroke||'#2b3d5c'}"/>`}
+function node(x,y,label,c,r){c=col(c);r=r||26;return `<circle cx="${x}" cy="${y}" r="${r+7}" fill="${c}" opacity=".08"/><circle cx="${x}" cy="${y}" r="${r}" fill="#14233b" stroke="${c}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${r-6}" fill="${c}" opacity=".14"/><text x="${x}" y="${y+4}" fill="#f4f7ff" font-size="${r>24?11:9}" font-weight="800" text-anchor="middle">${esc(label)}</text>`}
+
+function draw(v,s){
+ const t=v&&v.t;let o='';
+ if(t==='flow'){
+   const it=v.items||[],n=it.length,gap=12,bw=(452-(n-1)*gap)/n,y=155,h=92;
+   it.forEach((x,i)=>{const bx=24+i*(bw+gap),c=col(x.c||PAL[i%5]);
+     o+=panel(bx,y,bw,h,13,c+'55');
+     o+=txt(bx+bw/2,y+30,wrap(x.t,Math.max(9,Math.floor(bw/7))).slice(0,2),{s:11.5,w:800,c:'#f4f7ff',a:'middle',lh:13});
+     if(x.d)o+=txt(bx+bw/2,y+62,wrap(x.d,Math.max(8,Math.floor(bw/5.2))).slice(0,2),{s:9,c:'#9daac3',a:'middle',lh:10.5});
+     if(i<n-1)o+=`<path d="M${bx+bw+1} ${y+h/2} l9 -4 l0 8 z" fill="#334765"/>`;});
+   o+=txt(250,330,['Digital steps, one artefact at a time'],{s:9.5,c:'#6f82a3',a:'middle'});
+   return o;
+ }
+ if(t==='vflow'){
+   const it=v.items||[],n=it.length,g=8,h=(350-(n-1)*g)/n;
+   it.forEach((x,i)=>{const y=26+i*(h+g),c=col(x.c||PAL[i%5]);
+     o+=panel(34,y,432,h,12,c+'44');
+     o+=`<circle cx="62" cy="${y+h/2}" r="15" fill="${c}" opacity=".16"/><text x="62" y="${y+h/2+4.5}" text-anchor="middle" font-size="12" font-weight="900" fill="${c}">${i+1}</text>`;
+     const tl=wrap(x.t,44).slice(0,2);
+     o+=txt(88,x.d?y+h/2-1:(tl.length>1?y+h/2-3:y+h/2+4),tl,{s:12,w:750,c:'#f4f7ff',lh:12.5});
+     if(x.d)o+=txt(88,y+h/2+14,[x.d],{s:9,c:'#8fa0bf'});
+   });
+   return o;
+ }
+ if(t==='cards'){
+   const it=v.items||[],n=it.length;
+   const cols=v.cols||(n<=2?1:(n%3===0?3:2)),rows=Math.ceil(n/cols),gx=10,gy=10;
+   const cw=(455-(cols-1)*gx)/cols,ch=Math.min(120,(352-(rows-1)*gy)/rows);
+   const y0=30+(352-(rows*ch+(rows-1)*gy))/2;
+   it.forEach((x,i)=>{const cx=22+(i%cols)*(cw+gx),cy=y0+Math.floor(i/cols)*(ch+gy),c=col(x.c||PAL[i%5]);
+     o+=panel(cx,cy,cw,ch,13,c+'55','#16253d');
+     const tl=wrap(x.t,Math.max(10,Math.floor((cw-38)/6.2))).slice(0,2);
+     const dl=x.d?wrap(x.d,Math.max(14,Math.floor((cw-26)/5.1))).slice(0,5):[];
+     const bh=tl.length*13.5+(dl.length?dl.length*11+7:0);
+     const top=cy+Math.max(12,(ch-bh)/2+2);
+     o+=`<circle cx="${cx+16}" cy="${top+5}" r="4.5" fill="${c}"/>`;
+     o+=txt(cx+27,top+10,tl,{s:12,w:800,c:'#f4f7ff',lh:13.5});
+     if(dl.length)o+=txt(cx+13,top+tl.length*13.5+13,dl,{s:9.5,c:'#9daac3',w:500,lh:11});
+   });
+   return o;
+ }
+ if(t==='split'){
+   const prep=p=>{const items=(p.items||[]).map(it=>wrap(it,32));const h=items.reduce((a,l)=>a+Math.max(1,l.length)*12+13,0);return {items,h}};
+   const L=prep(v.left),R=prep(v.right);
+   const ph=Math.min(304,Math.max(L.h,R.h)+100),py=190-ph/2;
+   const put=(p,x,pre)=>{const c=col(p.c);
+     o+=panel(x,py,215,ph,16,c+'66','#16253d');
+     o+=txt(x+107,py+36,wrap(p.t,20).slice(0,2),{s:13.5,w:900,c:c,a:'middle',lh:15.5});
+     o+=`<path d="M${x+40} ${py+52} H${x+175}" stroke="${c}" stroke-opacity=".45" stroke-width="1.5"/>`;
+     let y=py+80;
+     pre.items.forEach(lines=>{
+       o+=`<circle cx="${x+18}" cy="${y-4}" r="3" fill="${c}"/>`;
+       o+=txt(x+28,y,lines,{s:10.2,c:'#cfd9ec',lh:12});
+       y+=Math.max(1,lines.length)*12+13;});
+   };
+   put(v.left,22,L);put(v.right,263,R);
+   return o;
+ }
+ if(t==='table'){
+   const rows=v.rows||[],n=rows.length,h=Math.min(46,(358-(n-1)*5)/n);
+   rows.forEach((r,i)=>{const y=30+i*(h+5);
+     o+=`<rect x="26" y="${y}" width="448" height="${h}" rx="9" fill="${i%2?'#152238':'#17263f'}" stroke="#2b3d5c"/>`;
+     o+=txt(42,y+h/2+4,wrap(r[0],15).slice(0,1),{s:11.5,w:800,c:'#5ee7f7'});
+     o+=txt(168,y+h/2+4,wrap(r[1],44).slice(0,2),{s:9.6,c:'#cfd9ec',lh:10.8});
+   });
+   return o;
+ }
+ if(t==='checklist'){
+   const it=v.items||[],n=it.length,h=Math.min(62,(352-(n-1)*6)/n);
+   it.forEach((x,i)=>{const y=26+i*(h+6),c=col(x.c||PAL[i%5]);
+     o+=`<rect x="26" y="${y}" width="448" height="${h}" rx="11" fill="#16253d" stroke="${c}" stroke-opacity=".45"/>`;
+     o+=`<circle cx="52" cy="${y+h/2}" r="13" fill="${c}" opacity=".16"/><path d="M46 ${y+h/2} l4 5 l8 -9" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+     o+=txt(76,y+h/2+4,[x.t],{s:12,w:800,c:'#f4f7ff'});
+     const dl=wrap(x.d,40).slice(0,2);
+     o+=txt(180,dl.length>1?y+h/2-1:y+h/2+4,dl,{s:9.4,c:'#9daac3',lh:10.6});
+   });
+   return o;
+ }
+ if(t==='tree'){
+   const it=v.items||[],n=it.length;
+   o+=panel(150,40,200,58,14,'#5ee7f777');
+   o+=txt(250,76,[v.root],{s:13,w:900,c:'#f4f7ff',a:'middle'});
+   const cw=132,gap=(452-n*cw)/(n-1||1);
+   it.forEach((x,i)=>{const cx=26+i*(cw+(n>1?(452-n*cw)/(n-1):0))+cw/2,cy=265,c=col(x.c);
+     o+=`<path d="M250 98 C250 190 ${cx} 170 ${cx} 228" fill="none" stroke="${c}" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 6"/>`;
+     o+=panel(cx-cw/2,cy,cw,74,14,c+'66','#16253d');
+     o+=txt(cx,cy+34,wrap(x.t,18).slice(0,1),{s:12.5,w:800,c:'#fff',a:'middle'});
+     o+=`<circle cx="${cx}" cy="${cy+52}" r="3" fill="${c}"/>`;
+   });
+   return o;
+ }
+ if(t==='hub'){
+   const it=v.items||[],n=it.length,cx=250,cy=196,R=124;
+   it.forEach((x,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,px=cx+Math.cos(a)*R,py=cy+Math.sin(a)*R;
+     o+=`<line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="#334765" stroke-dasharray="4 6"/>`;
+     o+=node(px,py,'',PAL[i%5],30);
+     o+=txt(px,py+3,wrap(x,11).slice(0,2),{s:8.6,w:800,c:'#f4f7ff',a:'middle',lh:9.4});
+   });
+   o+=`<circle cx="${cx}" cy="${cy}" r="62" fill="#16253d" stroke="#5ee7f7" stroke-width="1.5" opacity=".95"/>`;
+   o+=txt(cx,cy-4,wrap(v.center[0],12),{s:12,w:900,c:'#5ee7f7',a:'middle'});
+   o+=txt(cx,cy+14,wrap(v.center[1],12),{s:9,w:800,c:'#9daac3',a:'middle'});
+   return o;
+ }
+ if(t==='cycle'){
+   const it=v.items||[],n=it.length,cx=250,cy=192,R=116;
+   o+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#334765" stroke-dasharray="5 8"/>`;
+   o+=`<circle cx="${cx}" cy="${cy}" r="50" fill="#16253d" stroke="#5ee7f7" stroke-opacity=".5"/>`;
+   o+=txt(cx,cy-2,['RE'],{s:15,w:900,c:'#5ee7f7',a:'middle'});
+   o+=txt(cx,cy+16,['PROCESS'],{s:8.5,w:800,c:'#9daac3',a:'middle'});
+   it.forEach((x,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,px=cx+Math.cos(a)*R,py=cy+Math.sin(a)*R,c=col(x.c||PAL[i%5]);
+     o+=`<circle cx="${px}" cy="${py}" r="34" fill="#17263f" stroke="${c}" stroke-width="1.6"/>`;
+     o+=txt(px,py-2,wrap(x.t,11).slice(0,2),{s:8.6,w:800,c:'#f4f7ff',a:'middle',lh:9.4});
+   });
+   return o;
+ }
+ if(t==='ladder'){
+   const it=v.items||[],n=it.length;
+   o+=`<path d="M96 352 V58" stroke="#334765" stroke-width="2"/><path d="M96 54 l-5 10 h10 z" fill="#334765"/>`;
+   o+=txt(74,206,['MORE','DETAIL'],{s:8,c:'#6f82a3',a:'middle',w:800,lh:10});
+   it.forEach((x,i)=>{const y=296-i*66,w=140+i*50,c=col(x.c||PAL[i%5]);
+     o+=panel(268-w/2,y,w,50,12,c+'55');
+     o+=txt(268,y+28,wrap(x.t,Math.floor(w/7)).slice(0,2),{s:10,w:800,c:'#f4f7ff',a:'middle',lh:11.5});
+   });
+   return o;
+ }
+ if(t==='quote'){
+   const it=v.items||[],cols=it.length===3?3:2;
+   o+=panel(26,30,448,152,18,'#5ee7f766','#132033');
+   o+=txt(46,56,[v.quoteLabel||'QUOTE'],{s:8.5,w:800,c:'#5ee7f7'});
+   o+=`<text x="28" y="104" font-size="32" fill="#5ee7f7" opacity=".30" font-weight="900">“</text>`;
+   o+=txt(58,104,wrap(v.quote,46).slice(0,4),{s:11.5,c:'#e6eefb',lh:15.5});
+   const gap=8,cw=(452-(cols-1)*gap)/cols,h=124,cy=210;
+   it.forEach((x,i)=>{const cx=24+i*(cw+gap),c=col(x.c||PAL[i%5]);
+     o+=panel(cx,cy,cw,h,12,c+'55');
+     o+=txt(cx+14,cy+28,[x.t],{s:11.5,w:800,c:c});
+     o+=txt(cx+14,cy+48,wrap(x.d,Math.floor((cw-28)/5)).slice(0,5),{s:9.2,c:'#9daac3',lh:10.6});
+   });
+   return o;
+ }
+}
+
+/* ===== extra figure engine: usecase / seq / act / cls ===== */
+const HOLLOW='#152239';
+function _ln(x1,y1,x2,y2,c,dash,w){return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="${w||1.8}" ${dash?`stroke-dasharray="${dash}"`:''}/>`}
+function _ah(x,y,ang,c,kind){
+  const s=8.5,a1=ang-0.44,a2=ang+0.44;
+  const p2=[x-s*Math.cos(a1),y-s*Math.sin(a1)],p3=[x-s*Math.cos(a2),y-s*Math.sin(a2)];
+  const pts=`${x.toFixed(1)},${y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)} ${p3[0].toFixed(1)},${p3[1].toFixed(1)}`;
+  if(kind==='hollow')return `<polygon points="${pts}" fill="${HOLLOW}" stroke="${c}" stroke-width="1.5"/>`;
+  return `<polygon points="${pts}" fill="${c}"/>`;
+}
+function _dia(x,y,ang,c,filled){
+  const s=8.5,w=4.6;
+  const bx=x-s*Math.cos(ang),by=y-s*Math.sin(ang);
+  const nx=-Math.sin(ang)*w,ny=Math.cos(ang)*w;
+  return `<polygon points="${x.toFixed(1)},${y.toFixed(1)} ${(bx+nx).toFixed(1)},${(by+ny).toFixed(1)} ${(x-2*s*Math.cos(ang)).toFixed(1)},${(y-2*s*Math.sin(ang)).toFixed(1)} ${(bx-nx).toFixed(1)},${(by-ny).toFixed(1)}" fill="${filled?c:HOLLOW}" stroke="${c}" stroke-width="1.4"/>`;
+}
+function _actor(x,y,c,label,sub){
+  let o=`<circle cx="${x}" cy="${y-18}" r="7" fill="none" stroke="${c}" stroke-width="2"/>`;
+  o+=_ln(x,y-11,x,y+4,c,null,2)+_ln(x-11,y-6,x+11,y-6,c,null,2)+_ln(x,y+4,x-9,y+18,c,null,2)+_ln(x,y+4,x+9,y+18,c,null,2);
+  if(label)o+=txt(x,y+34,wrap(label,13).slice(0,2),{s:9.4,w:800,c:'#dce5f7',a:'middle',lh:10.8});
+  if(sub)o+=txt(x,y+34+(wrap(label,13).slice(0,2).length>1?11:0),[sub],{s:8,c:'#8192b1',a:'middle'});
+  return o;
+}
+function _ell(cx,cy,rx,ry,c,label){
+  let o=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${HOLLOW}" stroke="${c}" stroke-width="1.8"/>`;
+  const ls=wrap(label,Math.floor(rx/3.1)).slice(0,3);
+  o+=txt(cx,cy+4-(ls.length-1)*5.6,ls,{s:9.6,w:700,c:'#eaf1fb',a:'middle',lh:11.2});
+  return o;
+}
+function _trim(f,t,rx,ry){const ang=Math.atan2(t.y-f.y,t.x-f.x);const k=Math.min(Math.abs(rx/Math.cos(ang)||1e6),Math.abs(ry/Math.sin(ang)||1e6));return {ang,sx:f.x+k*Math.cos(ang),sy:f.y+k*Math.sin(ang),ex:t.x-k*Math.cos(ang),ey:t.y-k*Math.sin(ang)}}
+
+function figUC(v){
+  const b=v.b||[170,34,200,332];
+  let o=panel(b[0],b[1],b[2],b[3],16,'#31445f','#0f1c31');
+  o+=txt(b[0]+b[2]/2,b[1]+22,[v.bn||'SYSTEM'],{s:9.6,w:800,c:'#8192b1',a:'middle'});
+  const A=v.a||[],Cs=v.cs||[];
+  (v.as||[]).forEach(p=>{const a=A[p[0]],c=Cs[p[1]];if(!a||!c)return;
+    const dx=c.x-a.x,dy=c.y-a.y,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+    o+=_ln(a.x+14*ux,a.y-2+14*uy,c.x-60*ux,c.y-30*uy,'#5b7291',null,1.6);});
+  (v.ga||[]).forEach(p=>{const ch=A[p[0]],pa=A[p[1]];if(!ch||!pa)return;
+    const ang=Math.atan2(pa.y-ch.y,pa.x-ch.x);
+    o+=_ln(ch.x+12*Math.cos(ang),ch.y+12*Math.sin(ang),pa.x-14*Math.cos(ang),pa.y-14*Math.sin(ang),'#b9f27c',null,1.6);
+    o+=_ah(pa.x-14*Math.cos(ang),pa.y-14*Math.sin(ang),ang,'#b9f27c','hollow');});
+  let labs='';
+  const rel=(p,c,kind)=>{const f=Cs[p[0]],t=Cs[p[1]];if(!f||!t)return '';
+    const g=_trim(f,t,60,30);
+    const lab=kind==='inc'?'\u00abinclude\u00bb':'\u00abextend\u00bb';
+    {const mx=(g.sx+g.ex)/2,my=(g.sy+g.ey)/2,pw=lab.length*5.4+14;
+     labs+=`<rect x="${(mx-pw/2).toFixed(1)}" y="${(my-9).toFixed(1)}" width="${pw.toFixed(1)}" height="14" rx="7" fill="#0c1626" opacity=".92" stroke="${c}" stroke-opacity=".45"/>`;
+     labs+=txt(mx,my+2,[lab],{s:10.2,w:900,c:c,a:'middle'});}
+    return _ln(g.sx,g.sy,g.ex,g.ey,c,'6 5',1.7)+_ah(g.ex,g.ey,g.ang,c,'open');};
+  (v.inc||[]).forEach(p=>o+=rel(p,'#a78bfa','inc'));
+  (v.ext||[]).forEach(p=>o+=rel(p,'#fb7185','ext'));
+  Cs.forEach(c=>{o+=_ell(c.x,c.y,c.rx||60,c.ry||30,col(c.c||'cyan'),c.n)});
+  o+=labs;
+  A.forEach(a=>{o+=_actor(a.x,a.y,col(a.c||'cyan'),a.n,a.sub)});
+  if(v.cap)o+=txt(250,388,[v.cap],{s:9,c:'#6f82a3',a:'middle'});
+  return o;
+}
+
+function figSEQ(v){
+  const P=v.p||[],n=P.length;
+  let o='';
+  const xs=P.map((p,i)=>p.x||(70+i*((400-((n-1)*0))+0)));
+  (v.fr||[]).forEach(f=>{
+    o+=`<rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" rx="6" fill="none" stroke="${col(f.c||'violet')}" stroke-opacity=".75" stroke-width="1.5"/>`;
+    o+=`<path d="M${f.x} ${f.y} v-14 h52 v14" fill="none" stroke="${col(f.c||'violet')}" stroke-width="1.5"/>`;
+    o+=txt(f.x+8,f.y-4,[f.k||'alt'],{s:8.6,w:800,c:col(f.c||'violet')});
+    if(f.l)o+=txt(f.x+f.w/2,f.y+16,[f.l],{s:8.6,c:'#9daac3',a:'middle'});
+  });
+  P.forEach((p,i)=>{const x=xs[i];
+    o+=_ln(x,86,x,372,'#3b5170','5 7',1.5);
+    if(p.k==='actor')o+=_actor(x,64,col(p.c||'cyan'),p.n);
+    else{o+=panel(x-46,46,92,30,7,col(p.c||'lime')+'99','#16253d');
+      o+=txt(x,64,wrap(p.n,13).slice(0,2),{s:8.8,w:800,c:'#f4f7ff',a:'middle',lh:9.6});}
+    if(p.act)o+=`<rect x="${x-6}" y="${p.act[0]}" width="12" height="${p.act[1]-p.act[0]}" rx="3" fill="${col(p.c||'cyan')}" opacity=".18" stroke="${col(p.c||'cyan')}" stroke-opacity=".5"/>`;
+  });
+  (v.m||[]).forEach(m=>{
+    const x1=xs[m.f],x2=xs[m.t],y=m.y,c=col(m.c||'cyan');
+    if(m.f===m.t){
+      o+=`<path d="M${x1} ${y} h40 v22 h-40" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="0"/>`;
+      o+=_ah(x1,y+22,Math.PI,c,'open');
+    }else{
+      const dir=x2>x1?1:-1;
+      o+=_ln(x1,y,x2-9*dir,y,c,m.k==='ret'?'6 5':null,1.6);
+      o+=_ah(x2,y,x2>x1?0:Math.PI,c,'open');
+    }
+    if(m.l)o+=txt(m.f===m.t?x1+46:(x1+x2)/2,y-7,wrap(m.l,34).slice(0,2),{s:9.4,c:'#dce5f7',a:m.f===m.t?'start':'middle',lh:9.6});
+  });
+  if(v.cap)o+=txt(250,390,[v.cap],{s:9,c:'#6f82a3',a:'middle'});
+  return o;
+}
+
+function figACT(v){
+  let o='';
+  (v.sw||[]).forEach((s,i)=>{o+=`<rect x="${s.x}" y="24" width="${s.w}" height="340" rx="10" fill="${col(s.c||PAL[i%5])}" opacity=".05" stroke="${col(s.c||PAL[i%5])}" stroke-opacity=".35"/>`;
+    o+=txt(s.x+s.w/2,42,[s.n],{s:9.6,w:800,c:col(s.c||PAL[i%5]),a:'middle'});});
+  const N=v.n||[];
+  const box=n=>{
+    if(n.k==='action'){const w=n.w||150,h=n.h||38;return {x:n.x-w/2,y:n.y-h/2,w:w,h:h};}
+    if(n.k==='decision'){const s=n.s||42;return {x:n.x-s,y:n.y-s,w:2*s,h:2*s};}
+    if(n.k==='start'||n.k==='end'){const s=11;return {x:n.x-s,y:n.y-s,w:2*s,h:2*s};}
+    if(n.k==='fork'){const w=n.w||110,h=7;return {x:n.x-w/2,y:n.y-h/2,w:w,h:h};}
+    if(n.k==='note'){const w=n.w||120,h=n.h||40;return {x:n.x-w/2,y:n.y-h/2,w:w,h:h};}
+    return {x:n.x-10,y:n.y-10,w:20,h:20};
+  };
+  N.forEach(n=>{const bb=box(n),c=col(n.c||'cyan');
+    if(n.k==='action'){o+=panel(bb.x,bb.y,bb.w,bb.h,11,c+'88','#16253d');
+      o+=txt(n.x,n.y+4,wrap(n.n,Math.floor((bb.w-14)/5.2)).slice(0,2),{s:9.8,w:700,c:'#eaf1fb',a:'middle',lh:10.8});}
+    else if(n.k==='decision'){o+=`<polygon points="${n.x},${bb.y} ${bb.x+bb.w},${n.y} ${n.x},${bb.y+bb.h} ${bb.x},${n.y}" fill="#16253d" stroke="${c}" stroke-width="1.6"/>`;
+      o+=txt(n.x,n.y+3.5,wrap(n.n,11).slice(0,3),{s:8.4,w:700,c:'#eaf1fb',a:'middle',lh:9.2});}
+    else if(n.k==='start'){o+=`<circle cx="${n.x}" cy="${n.y}" r="8" fill="#eaf1fb"/>`;}
+    else if(n.k==='end'){o+=`<circle cx="${n.x}" cy="${n.y}" r="10" fill="none" stroke="#eaf1fb" stroke-width="2"/><circle cx="${n.x}" cy="${n.y}" r="5.4" fill="#eaf1fb"/>`;}
+    else if(n.k==='fork'){o+=`<rect x="${bb.x}" y="${bb.y}" width="${bb.w}" height="${bb.h}" rx="3.5" fill="${c}" opacity=".9"/>`;}
+    else if(n.k==='note'){o+=`<rect x="${bb.x}" y="${bb.y}" width="${bb.w}" height="${bb.h}" rx="6" fill="#1b2b45" stroke="#4a6285" stroke-dasharray="5 4"/>`;
+      o+=txt(n.x,n.y+3,wrap(n.n,30).slice(0,3),{s:8.4,c:'#b7c5dc',a:'middle',lh:9.6});}
+  });
+  (v.e||[]).forEach(e=>{
+    const ia=N[e[0]],ib=N[e[1]],a=box(ia),b=box(ib);
+    const acx=a.x+a.w/2,bcx=b.x+b.w/2;
+    const sx=(ia.k==='fork')?bcx:acx, ex=(ib.k==='join')?acx:bcx;
+    const y1=a.y+a.h, y2=b.y;
+    let path,lx,ly,la='start';
+    if(y2<=y1){o+=_ln(acx,y1,bcx,y2,'#5b7291',null,1.6)+_ah(bcx,y2,Math.PI/2,'#7d93b3','open');return;}
+    if(Math.abs(sx-ex)<6){path=`M${sx} ${y1} V${y2}`;lx=sx+8;ly=(y1+y2)/2;la='start';}
+    else{const my=y1+(y2-y1)/2;path=`M${sx} ${y1} V${my} H${ex} V${y2}`;lx=ex+8;ly=y2-6;la='start';}
+    o+=`<path d="${path}" fill="none" stroke="#5b7291" stroke-width="1.6"/>`;
+    o+=_ah(ex,y2,Math.PI/2,'#7d93b3','open');
+    if(e[2])o+=txt(acx+(bcx>acx?10:-10),y1+14,[e[2]],{s:8.4,w:700,c:'#9daac3',a:bcx>acx?'start':'end'});
+  });
+  if(v.cap)o+=txt(250,392,[v.cap],{s:9,c:'#6f82a3',a:'middle'});
+  return o;
+}
+function _clsBox(b){
+  const w=b.w||165,at=b.at||[],op=b.op||[];
+  const ah=Math.max(1,at.length)*14+8, oh=Math.max(1,op.length)*14+8;
+  const h=26+ah+oh;
+  let o=panel(b.x,b.y,w,h,8,'#3f5878','#111d31');
+  o+=txt(b.x+w/2,b.y+18,[b.n],{s:11.6,w:800,c:'#f4f7ff',a:'middle'});
+  o+=_ln(b.x,b.y+26,b.x+w,b.y+26,'#3f5878',null,1.2);
+  let y=b.y+26+15; at.forEach(t=>{o+=txt(b.x+8,y,[t],{s:9.4,c:'#c3d2e8'});y+=14;});
+  o+=_ln(b.x,b.y+26+ah,b.x+w,b.y+26+ah,'#3f5878',null,1.2);
+  y=b.y+26+ah+15; op.forEach(t=>{o+=txt(b.x+8,y,[t],{s:9.4,c:'#c3d2e8'});y+=14;});
+  b._h=h;
+  return o;
+}
+function figCLS(v){
+  const B=v.bx||[];
+  let o=B.map(_clsBox).join('');
+  const edge=(b,tx,ty)=>{const w=b.w||150,h=b._h||60,cx=b.x+w/2,cy=b.y+h/2,dx=tx-cx,dy=ty-cy;
+    const s=Math.min(Math.abs((w/2)/(dx||1e-6)),Math.abs((h/2)/(dy||1e-6)));return {x:cx+dx*s,y:cy+dy*s};};
+  (v.lk||[]).forEach(l=>{
+    const A=B[l.f],Bt=B[l.t];if(!A||!Bt)return;
+    const ac={x:A.x+(A.w||150)/2,y:A.y+(A._h||60)/2},bc={x:Bt.x+(Bt.w||150)/2,y:Bt.y+(Bt._h||60)/2};
+    const p1=edge(A,bc.x,bc.y),p2=edge(Bt,ac.x,ac.y);
+    const c=col(l.c||'violet');
+    o+=_ln(p1.x,p1.y,p2.x,p2.y,c,null,1.6);
+    const ang=Math.atan2(p2.y-p1.y,p2.x-p1.x);
+    if(l.k==='agg')o+=_dia(p1.x,p1.y,ang+Math.PI,c,false);
+    if(l.k==='comp')o+=_dia(p1.x,p1.y,ang+Math.PI,c,true);
+    if(l.k==='gen')o+=_ah(p2.x,p2.y,ang,c,'hollow');
+    if(l.k==='dir')o+=_ah(p2.x,p2.y,ang,c,'open');
+    if(l.m){const L=Math.hypot(p2.x-p1.x,p2.y-p1.y)||1,ux=(p2.x-p1.x)/L,uy=(p2.y-p1.y)/L,px=-uy,py=ux;
+      o+=txt(p1.x+ux*26+px*9,p1.y+uy*26+py*9+3,[l.m[0]],{s:8.6,w:800,c:c});
+      o+=txt(p2.x-ux*26+px*9,p2.y-uy*26+py*9+3,[l.m[1]],{s:8.6,w:800,c:c,a:'middle'});}
+    if(l.l)o+=txt((p1.x+p2.x)/2,(p1.y+p2.y)/2-6,wrap(l.l,18).slice(0,2),{s:8.2,c:'#9daac3',a:'middle',lh:9.4});
+  });
+  if(v.cap)o+=txt(250,392,[v.cap],{s:9,c:'#6f82a3',a:'middle'});
+  return o;
+}
+
+function figCMP(v){
+  let o='';
+  const x0=24,w=452,c0=v.c0||120,c1=(w-c0)/2;
+  const head=42;
+  let y=26;
+  o+=panel(x0,y,w,head,10,'#3a5075','#152238');
+  o+=txt(x0+c0+c1/2,y+26,[v.h[0]],{s:11,w:900,c:'#5ee7f7',a:'middle'});
+  o+=txt(x0+c0+c1+c1/2,y+26,[v.h[1]],{s:11,w:900,c:'#fb7185',a:'middle'});
+  y+=head+6;
+  const lw=Math.floor((c0-24)/5.4), rw=Math.floor((c1-22)/5.0);
+  v.rows.forEach((r,i)=>{
+    const l1=wrap(r[1],rw).slice(0,4), l2=wrap(r[2],rw).slice(0,4);
+    const lines=Math.max(l1.length,l2.length,1);
+    const h=Math.max(34,lines*10.8+18);
+    o+=`<rect x="${x0}" y="${y}" width="${w}" height="${h}" rx="9" fill="${i%2?'#152238':'#17263f'}" stroke="#2b3d5c"/>`;
+    o+=`<line x1="${x0+c0}" y1="${y+6}" x2="${x0+c0}" y2="${y+h-6}" stroke="#2b3d5c"/>`;
+    o+=`<line x1="${x0+c0+c1}" y1="${y+6}" x2="${x0+c0+c1}" y2="${y+h-6}" stroke="#2b3d5c"/>`;
+    o+=txt(x0+12,y+h/2+3.5,wrap(r[0],lw).slice(0,2),{s:9.4,w:800,c:'#8fa0bf',lh:10.6});
+    o+=txt(x0+c0+c1/2,y+h/2+3.5-(l1.length-1)*5.2,l1,{s:9.2,c:'#dce5f7',a:'middle',lh:10.4});
+    o+=txt(x0+c0+c1+c1/2,y+h/2+3.5-(l2.length-1)*5.2,l2,{s:9.2,c:'#dce5f7',a:'middle',lh:10.4});
+    y+=h+5;
+  });
+  return o;
+}
+const EX={usecase:figUC,seq:figSEQ,act:figACT,cls:figCLS,cmp:figCMP};
+function extra(v,s){const f=v&&v.t&&EX[v.t];if(!f)return '';const out=f(v,s);return v.z?`<g transform="translate(250,200) scale(${v.z}) translate(-250,-200)">${out}</g>`:out}
+
+function visual(s){
+ let inner='';
+ switch(s.kind){
+  case'hero':
+   inner=`<defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#5ee7f7"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>`+
+   `<circle cx="250" cy="196" r="134" fill="none" stroke="#263956"/><circle cx="250" cy="196" r="102" fill="none" stroke="#5ee7f7" stroke-dasharray="4 10" style="animation:orbit 18s linear infinite;transform-origin:250px 196px"/><circle cx="250" cy="196" r="82" fill="url(#g)" opacity=".16"/>`+
+   `<text x="250" y="192" text-anchor="middle" font-size="19" font-weight="900" fill="#f4f7ff">${esc((s.hb&&s.hb[0])||'REQUIREMENTS')}</text><text x="250" y="214" text-anchor="middle" font-size="14" font-weight="800" fill="#5ee7f7">${esc((s.hb&&s.hb[1])||'ANALYSIS')}</text>`+
+   (s.hn||['NEED','PEOPLE','SRS','BUILD']).map((t,i)=>node([104,396,104,396][i],[96,96,300,300][i],t,['violet','pink','lime','cyan'][i],25)).join('')+
+   `<line x1="122" y1="116" x2="196" y2="158" stroke="#5ee7f7" stroke-width="2" stroke-dasharray="7 8"/><line x1="378" y1="116" x2="304" y2="158" stroke="#5ee7f7" stroke-width="2" stroke-dasharray="7 8"/><line x1="122" y1="280" x2="196" y2="238" stroke="#5ee7f7" stroke-width="2" stroke-dasharray="7 8"/><line x1="378" y1="280" x2="304" y2="238" stroke="#5ee7f7" stroke-width="2" stroke-dasharray="7 8"/>`;
+   break;
+  case'roadmap':
+   inner=`<path d="M85 40 V364" stroke="#334866" stroke-width="3" stroke-dasharray="4 8"/>`+s.bullets.map((b,j)=>{const y=48+j*45;
+     return `<circle cx="85" cy="${y}" r="7" fill="${col(PAL[j%5])}"/><rect x="108" y="${y-17}" width="360" height="34" rx="9" fill="#17263f" stroke="#304361"/><text x="124" y="${y+4}" font-size="11.5" fill="#e5edfa" font-weight="600">${esc(b)}</text>`}).join('');
+   break;
+  case'summary':
+   inner=`<path d="M40 340 H460" stroke="#334765" stroke-width="2" stroke-dasharray="5 8"/>`+s.chips.map((x,j)=>{const cw=140,gap=16,col_=j%3,row=Math.floor(j/3);
+     const cx=26+col_*(cw+gap),cy=70+row*130;
+     return `<rect x="${cx}" y="${cy}" width="${cw}" height="96" rx="14" fill="#17263f" stroke="${col(x.c)}" stroke-opacity=".6"/><text x="${cx+cw/2}" y="${cy+46}" text-anchor="middle" font-size="12.5" font-weight="900" fill="#f4f7ff">${esc(x.t)}</text><circle cx="${cx+cw/2}" cy="${cy+68}" r="4" fill="${col(x.c)}"/><text x="${cx+cw/2}" y="${cy+86}" text-anchor="middle" font-size="9" fill="#7c8dab">${j+1}</text>`}).join('')+
+   `<text x="250" y="372" text-anchor="middle" font-size="11" fill="#5ee7f7" font-weight="700">FROM WHAT PEOPLE NEED TO WHAT WE BUILD</text>`;
+   break;
+  case'wrong':
+   inner=`<circle cx="250" cy="180" r="120" fill="none" stroke="#263956" stroke-width="2"/><circle cx="250" cy="180" r="78" fill="none" stroke="#334765"/><circle cx="250" cy="180" r="38" fill="#17263f" stroke="#b9f27c" stroke-width="2"/>`+
+   `<circle cx="250" cy="180" r="9" fill="#b9f27c" opacity=".8"/>`+
+   `<path d="M60 90 L196 152" stroke="#fb7185" stroke-width="3" stroke-linecap="round"/><path d="M196 152 l-11 -1 l4 -9 z" fill="#fb7185"/>`+
+   `<path d="M60 265 L190 224" stroke="#fb7185" stroke-width="3" stroke-linecap="round"/><path d="M190 224 l-10 3 l-1 -10 z" fill="#fb7185"/>`+
+   `<text x="250" y="330" text-anchor="middle" font-size="12" font-weight="800" fill="#fb7185">AN ELEGANT SOLUTION TO THE WRONG PROBLEM</text>`+
+   `<text x="250" y="352" text-anchor="middle" font-size="10" fill="#8090ad">the target was never hit</text>`;
+   break;
+  case'doc':
+   inner=`<rect x="150" y="34" width="204" height="300" rx="10" fill="#f4f7ff" opacity=".94"/><rect x="150" y="34" width="204" height="46" rx="10" fill="#5ee7f7" opacity=".55"/>`+
+   `<text x="252" y="64" text-anchor="middle" font-size="14" font-weight="900" fill="#081020">SRS</text>`+
+   [0,1,2,3,4,5,6,7,8].map(i=>`<rect x="172" y="${100+i*24}" width="${i%3===2?100:160}" height="6" rx="3" fill="#0d1b2e" opacity="${i%3===2?.25:.16}"/>`).join('')+
+   txt(250,296,['WHAT the system does'],{s:10,w:800,c:'#0d1b2e',a:'middle'})+
+   txt(250,312,['not HOW it does it'],{s:9,w:600,c:'#41536f',a:'middle'})+
+   `<circle cx="350" cy="112" r="34" fill="#a78bfa" opacity=".14"/><text x="350" y="109" text-anchor="middle" font-size="8.5" font-weight="800" fill="#a78bfa">FUNCTIONAL</text><text x="350" y="120" text-anchor="middle" font-size="7.5" fill="#8b9ab6">requirements</text>`+
+   `<circle cx="152" cy="212" r="34" fill="#b9f27c" opacity=".14"/><text x="152" y="209" text-anchor="middle" font-size="8.5" font-weight="800" fill="#b9f27c">NON-FUNC</text><text x="152" y="220" text-anchor="middle" font-size="7.5" fill="#8b9ab6">constraints</text>`;
+   break;
+  case'curve':
+   inner=`<path d="M58 330 H452" stroke="#334765" stroke-width="2"/><path d="M58 330 V52" stroke="#334765" stroke-width="2"/><path d="M58 52 l-4 9 h8 z" fill="#334765"/>`+
+   `<path d="M58 322 C150 316 250 300 320 246 C 380 199 418 118 444 62" fill="none" stroke="#fb7185" stroke-width="4" stroke-linecap="round"/>`+
+   `<path d="M58 322 C150 316 250 300 320 246 C 380 199 418 118 444 62 L444 322 Z" fill="#fb7185" opacity=".12"/>`+
+   `<circle cx="120" cy="318" r="5" fill="#5ee7f7"/><text x="120" y="342" text-anchor="middle" font-size="9" fill="#5ee7f7">requirements</text>`+
+   `<circle cx="400" cy="140" r="5" fill="#fb7185"/><text x="400" y="130" text-anchor="middle" font-size="9" fill="#fb7185">after release</text>`+
+   txt(64,44,['COST OF CHANGE'],{s:9.5,w:800,c:'#9daac3'})+
+   txt(250,368,['the later you find it, the more it costs'],{s:9.5,c:'#6f82a3',a:'middle'});
+   break;
+  case'end':
+   inner=`<circle cx="250" cy="185" r="124" fill="#5ee7f7" opacity=".05"/><circle cx="250" cy="185" r="96" fill="none" stroke="#5ee7f7" stroke-dasharray="4 9" style="animation:orbit 20s linear infinite;transform-origin:250px 185px"/>`+
+   `<text x="250" y="172" fill="#f4f7ff" text-anchor="middle" font-size="40" font-weight="900">DONE</text>`+
+   `<text x="250" y="202" fill="#5ee7f7" text-anchor="middle" font-size="13" font-weight="800">${esc(s.eb||'CS205 · SOFTWARE ENGINEERING')}</text>`+
+   `<path d="M218 232 L240 252 L284 208" fill="none" stroke="#b9f27c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`+
+   `<text x="250" y="318" text-anchor="middle" font-size="10.5" fill="#8090ad">now test yourself with the quick quiz</text>`;
+   break;
+  default:
+   inner=extra(s.vis,s)||draw(s.vis,s)||draw({t:'flow',items:[{t:'Concept',c:'cyan'},{t:'Example',c:'violet'},{t:'Practice',c:'lime'}]},s);
+ }
+ return `<div class="visual"><div class="vlabel">${esc(s.kicker||'SOFTWARE ENGINEERING')}</div><svg viewBox="0 0 500 400" role="img" aria-label="Illustration">${inner}</svg><div class="caption"><span>INTERACTIVE CONCEPT VISUAL</span><span>${String(current+1).padStart(2,'0')} / ${slides.length}</span></div></div>`;
+}
+
+function renderNav(){let nav=$('#nav');nav.innerHTML=slides.map((s,i)=>`<button class="navitem ${i===current?'active':''} ${i<current?'done':''}" data-i="${i}"><span class="num">${String(i+1).padStart(2,'0')}</span><span>${esc(s.title)}</span></button>`).join('');nav.querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.i))}
+function go(n){current=Math.max(0,Math.min(slides.length-1,n));render();$('#progressFill').style.width=((current+1)/slides.length*100)+'%';$('#counter').textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');$('#prev').disabled=current===0;$('#next').textContent=current===slides.length-1?'↻ Restart':'Next →';try{history.replaceState(null,'','#'+(current+1))}catch(e){}}
+function render(){let s=slides[current];let slide=$('#slide');slide.className='slide'+(s.full?' full':'');let title=esc(s.title);if(current===0&&slides[0].ht)title=slides[0].ht;slide.innerHTML=`<div class="copy"><div class="eyebrow">${esc(s.kicker||s.section)}</div><h1>${title}</h1>${s.subtitle?`<div class="subtitle">${esc(s.subtitle)}</div>`:''}<ul class="points">${s.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>${s.note?`<div class="note"><b>In simple terms:</b> ${esc(s.note)}</div>`:''}</div>${visual(s)}`;renderNav();slide.scrollTop=0}
+$('#prev').onclick=()=>go(current-1);$('#next').onclick=()=>go(current===slides.length-1?0:current+1);$('#fullBtn').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};$('#outlineBtn').onclick=()=>document.querySelector('.sidebar').classList.toggle('mobile-open');
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){if(!$('#quizModal').classList.contains('open'))go(current+1)}if(e.key==='ArrowLeft'){if(!$('#quizModal').classList.contains('open'))go(current-1)}if(e.key==='Escape')$('#quizModal').classList.remove('open')});
+let touchX=0;document.querySelector('.main').addEventListener('touchstart',e=>touchX=e.changedTouches[0].screenX,{passive:true});document.querySelector('.main').addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>65)go(current+(dx<0?1:-1))},{passive:true});
+
+const questions=[{"q": "A class diagram represents…", "a": ["The flow of a process", "The structure of a system: classes, attributes, methods and relationships", "The order of messages", "The project plan"], "c": 1}, {"q": "A class is drawn as a rectangle divided into…", "a": ["Two parts", "Three parts", "Four parts", "No parts"], "c": 1}, {"q": "In the middle compartment of a class box you write…", "a": ["The class name", "The attributes", "The methods", "The multiplicities"], "c": 1}, {"q": "What does the “-” visibility symbol mean?", "a": ["Public", "Private", "Protected", "Static"], "c": 1}, {"q": "What does the “#” visibility symbol mean?", "a": ["Public", "Private", "Protected", "Abstract"], "c": 2}, {"q": "An association between two classes is drawn as…", "a": ["A solid line with no arrow", "A filled diamond", "A hollow arrow", "A dashed arrow"], "c": 0}, {"q": "Aggregation is drawn with…", "a": ["A filled diamond on the whole side", "A hollow diamond on the whole side", "A hollow arrow at the parent", "A dashed line"], "c": 1}, {"q": "In composition, the part…", "a": ["Can exist independently of the whole", "Cannot exist independently of the whole", "Is always a class with no methods", "Must be an actor"], "c": 1}, {"q": "“A hotel has rooms” is an example of…", "a": ["Aggregation", "Composition", "Generalisation", "Directed association"], "c": 1}, {"q": "Generalisation is drawn as…", "a": ["A solid line with a closed hollow arrowhead pointing from child to parent", "A dashed arrow", "A filled diamond", "A plain line"], "c": 0}, {"q": "The multiplicity “0..*” means…", "a": ["Exactly one", "Zero or one", "Zero or many", "One or many"], "c": 2}, {"q": "“One customer can have zero or many orders” is written as…", "a": ["1 at the customer end, 0..* at the order end", "0..* at both ends", "1..* at the customer end", "m..n"], "c": 0}, {"q": "Why is a generalisation from Arm to Person poor design?", "a": ["Because arms have no attributes", "Because an arm is a part of a person, not a kind of person", "Because Person has no methods", "Because generalisation needs a filled diamond"], "c": 1}, {"q": "A reflexive (recursive) association is one where…", "a": ["Two classes point at each other", "A class is related to itself", "The association has no multiplicity", "The class has no attributes"], "c": 1}, {"q": "Which relationship shows a whole-part connection where the part survives without the whole?", "a": ["Composition", "Aggregation", "Generalisation", "Directed association"], "c": 1}];
+let qi=0,score=0,answered=false;
+function showQ(){answered=false;let q=questions[qi];$('#quizContent').innerHTML=`<div style="color:#8c9bb6;font-size:12px;margin-top:22px">QUESTION ${qi+1} / ${questions.length} · SCORE ${score}</div><div class="quizq">${esc(q.q)}</div><div class="answers">${q.a.map((a,i)=>`<button data-a="${i}">${String.fromCharCode(65+i)}. ${esc(a)}</button>`).join('')}</div><div class="quizresult" id="quizResult"></div>`;$('#quizContent').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;let n=+b.dataset.a;$('#quizContent').querySelectorAll('button').forEach(x=>{if(+x.dataset.a===q.c)x.classList.add('correct')});if(n!==q.c)b.classList.add('wrong');else score++;$('#quizResult').innerHTML=(n===q.c?'✓ Correct!':'Not quite — the correct answer is highlighted.')+` <button id="quizNext" class="primary" style="float:right">${qi===questions.length-1?'See result':'Next question'} →</button>`;$('#quizNext').onclick=()=>{qi++;if(qi>=questions.length){$('#quizContent').innerHTML=`<h2 style="font-size:30px">You scored ${score}/${questions.length}</h2><p style="color:#aab9d1">Review the slides you need and try again.</p><button class="primary" id="retry">Try again ↻</button>`;$('#retry').onclick=()=>{qi=0;score=0;showQ()}}else showQ()}})}
+$('#quizBtn').onclick=()=>{$('#quizModal').classList.add('open');qi=0;score=0;showQ()};$('#closeQuiz').onclick=()=>$('#quizModal').classList.remove('open');$('#quizModal').onclick=e=>{if(e.target.id==='quizModal')$('#quizModal').classList.remove('open')};
+$('#pillCount').textContent=slides.length+' concepts';
+const hop=parseInt((location.hash||'').replace('#',''),10);
+go(isNaN(hop)||hop<1?0:Math.min(hop,slides.length)-1);
+</script></body></html>
