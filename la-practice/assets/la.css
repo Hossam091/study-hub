@@ -36,7 +36,8 @@ main.wrap{flex:1 0 auto}
 
 /* hero */
 .hero{padding:clamp(34px,6vw,72px) 0 clamp(22px,3vw,34px)}
-.eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.hero .eyebrow{margin-top:24px}
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
 .eyebrow .dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex:0 0 5px}
 .eyebrow .arx{font-family:var(--body);font-size:12px;letter-spacing:0;text-transform:none;color:var(--muted)}
 h1{font-family:var(--display);font-weight:600;font-size:clamp(38px,7vw,76px);line-height:1.02;letter-spacing:-.045em;margin:18px 0 16px;color:var(--text)}
