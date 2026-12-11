@@ -1,0 +1,170 @@
+/* Study Hub · animated edition — layers on top of ../assets/style.css.
+   Same layout, same colours, same identity; only motion is added. */
+:root{--ease-spring:cubic-bezier(.22,1.15,.36,1);--ease-out:cubic-bezier(.16,1,.3,1)}
+
+/* ---------------- page shell + animated backdrop ---------------- */
+body{
+  background:
+    radial-gradient(ellipse at 70% 5%,#16294a 0,transparent 46%),
+    radial-gradient(ellipse at 10% 92%,#1a1233 0,transparent 44%),
+    #050a14;
+}
+body:before{animation:gridpan 52s linear infinite}
+@keyframes gridpan{from{background-position:0 0,0 0}to{background-position:34px 34px,-34px 34px}}
+
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);will-change:transform;opacity:.5;mix-blend-mode:screen}
+.orb.o1{width:min(58vmax,760px);height:min(58vmax,760px);left:-14vmax;top:-18vmax;
+  background:radial-gradient(circle at 45% 45%,#5ee7f7aa,transparent 60%);animation:drift1 30s ease-in-out infinite alternate}
+.orb.o2{width:min(52vmax,660px);height:min(52vmax,660px);right:-16vmax;top:4vmax;
+  background:radial-gradient(circle at 50% 50%,#a78bfaaa,transparent 62%);animation:drift2 37s ease-in-out infinite alternate}
+.orb.o3{width:min(46vmax,560px);height:min(46vmax,560px);left:22vmax;bottom:-20vmax;
+  background:radial-gradient(circle at 50% 50%,#7aa7ff99,transparent 62%);animation:drift3 44s ease-in-out infinite alternate}
+.orb.o4{width:min(34vmax,420px);height:min(34vmax,420px);right:6vmax;bottom:-14vmax;
+  background:radial-gradient(circle at 50% 50%,#fb718566,transparent 64%);animation:drift2 33s ease-in-out -9s infinite alternate}
+@keyframes drift1{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(6vmax,4vmax,0) scale(1.12)}100%{transform:translate3d(-3vmax,7vmax,0) scale(.97)}}
+@keyframes drift2{0%{transform:translate3d(0,0,0) scale(1.05)}50%{transform:translate3d(-7vmax,5vmax,0) scale(.92)}100%{transform:translate3d(4vmax,-4vmax,0) scale(1.1)}}
+@keyframes drift3{0%{transform:translate3d(0,0,0) scale(.98)}50%{transform:translate3d(8vmax,-5vmax,0) scale(1.14)}100%{transform:translate3d(-5vmax,-2vmax,0) scale(1)}}
+
+canvas.particles{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.85}
+
+.streaks{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.streak{position:absolute;left:-42%;width:42%;height:1px;filter:blur(.4px);opacity:.5;
+  background:linear-gradient(90deg,transparent,#5ee7f7cc,transparent);animation:streak 16s linear infinite}
+.s1{top:24%}
+.s2{top:54%;background:linear-gradient(90deg,transparent,#a78bfacc,transparent);animation-duration:22s;animation-delay:-9s}
+.s3{top:80%;animation-duration:19s;animation-delay:-14s}
+@keyframes streak{from{transform:translateX(0)}to{transform:translateX(360%)}}
+
+.veil{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;transition:opacity .34s ease;
+  background:radial-gradient(circle at 50% 38%,#0b1730,#04070f 75%)}
+body.leaving .veil{opacity:1}
+body.leaving main,body.leaving .top,body.leaving footer{opacity:.22;transform:scale(.994);transition:opacity .34s ease,transform .34s ease}
+
+/* ---------------- header ---------------- */
+.top{background:#070f1dcc;transition:box-shadow .45s ease}
+.top:hover{box-shadow:0 12px 44px #0006}
+.top .wrap{transform:translateX(calc(var(--hx,0) * 1px));transition:transform .6s var(--ease-out)}
+.brand{position:relative;transition:transform .4s var(--ease-spring)}
+.brand:hover{transform:translateY(-1px)}
+.brand:after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:1.5px;border-radius:2px;
+  background:linear-gradient(90deg,var(--cyan),var(--violet));transform:scaleX(0);transform-origin:left;
+  transition:transform .4s var(--ease-spring)}
+.brand:hover:after{transform:scaleX(1)}
+.logo{position:relative;overflow:hidden;animation:logobreathe 3.8s ease-in-out infinite}
+.logo:after{content:"";position:absolute;inset:-45%;mix-blend-mode:screen;opacity:.85;
+  background:linear-gradient(115deg,transparent 36%,#ffffffdd 50%,transparent 64%);background-size:220% 100%;
+  animation:logosheen 4.4s linear infinite}
+@keyframes logobreathe{
+  0%,100%{box-shadow:0 8px 24px #5ee7f733,0 0 0 0 #5ee7f71f}
+  50%{box-shadow:0 8px 32px #5ee7f766,0 0 22px 2px #a78bfa44}}
+@keyframes logosheen{from{background-position:190% 0}to{background-position:-90% 0}}
+.topmeta{position:relative}
+.topmeta:after{content:"";position:absolute;right:0;bottom:-6px;height:1.5px;width:100%;border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan));transform:scaleX(0);transform-origin:right;
+  transition:transform .4s var(--ease-spring)}
+.top:hover .topmeta:after{transform:scaleX(1)}
+
+/* ---------------- hero ---------------- */
+.eyebrow:before{transform-origin:left;animation:linegrow .9s var(--ease-spring) .05s both}
+@keyframes linegrow{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+h1 .word{display:inline-block;opacity:0;filter:blur(8px);scale:.95;
+  animation:wordin .95s var(--ease-spring) forwards;animation-delay:calc(.12s + var(--i) * .14s)}
+@keyframes wordin{to{opacity:1;filter:blur(0);scale:1}}
+h1 .accent{background:linear-gradient(100deg,var(--cyan),var(--violet),#ffffff,var(--violet),var(--cyan));
+  background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px #5ee7f74d);
+  animation:accentshift 9s ease-in-out infinite alternate}
+@keyframes accentshift{from{background-position:0% 50%}to{background-position:100% 50%}}
+.subtitle{opacity:0;translate:0 14px;animation:risein 1s var(--ease-out) .5s forwards}
+.stats{opacity:0;translate:0 10px;animation:risein .9s var(--ease-out) .66s forwards}
+@keyframes risein{to{opacity:1;translate:0 0}}
+.pill{animation:pillglow 4.5s ease-in-out infinite}
+@keyframes pillglow{0%,100%{border-color:#304363;box-shadow:0 0 0 0 #5ee7f700}50%{border-color:#3d5a80;box-shadow:0 0 18px -6px #5ee7f7}}
+
+/* ---------------- subject cards ---------------- */
+.courses{perspective:1400px}
+.course{
+  isolation:isolate;overflow:hidden;
+  background:linear-gradient(150deg,#14203acc,#0f182ad9);
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+  opacity:0;scale:.965;
+  animation:
+    cardin .95s var(--ease-spring) forwards,
+    floaty var(--fd,9s) ease-in-out infinite;
+  animation-delay:calc(.42s + var(--i) * .1s), calc(1.35s + var(--i) * .55s);
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))
+            translate3d(var(--mgx,0px),var(--mgy,0px),0) translateY(var(--lift,0px)) scale(var(--hs,1));
+  transition:transform .38s var(--ease-spring),border-color .3s ease,box-shadow .45s ease,background .45s ease;
+  will-change:transform,opacity;
+}
+.course:hover{
+  --lift:-9px;--hs:1.025;
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))
+            translate3d(var(--mgx,0px),var(--mgy,0px),0) translateY(var(--lift,0px)) scale(var(--hs,1));
+  border-color:var(--accent);box-shadow:0 30px 70px #000a,0 0 0 1px var(--accent) inset;
+  background:linear-gradient(150deg,#182742dd,#101b2feb);
+}
+.course:active{--hs:1.005}
+@keyframes cardin{to{opacity:1;scale:1}}
+@keyframes floaty{0%,100%{translate:0 -2px}50%{translate:0 3px}}
+
+/* layers injected by animated.js */
+.course .fx{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.course .fx.edge{inset:-1px;padding:1.5px;z-index:3;overflow:hidden;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude}
+.course .fx.edge i{position:absolute;left:50%;top:50%;width:175%;aspect-ratio:1;translate:-50% -50%;
+  rotate:0deg;opacity:.9;
+  background:conic-gradient(from 0deg,transparent 0deg 262deg,var(--accent) 318deg,#ffffff 344deg,var(--accent) 352deg,transparent 360deg);
+  animation:edgespin 6.5s linear infinite}
+.course .fx.edge i.b{animation-duration:12s;animation-direction:reverse;opacity:.4;filter:blur(3px)}
+@keyframes edgespin{to{rotate:360deg}}
+
+.course .fx.spot{z-index:2;opacity:0;mix-blend-mode:screen;transition:opacity .4s ease;
+  background:radial-gradient(210px circle at var(--mx,50%) var(--my,50%),var(--accent),transparent 62%)}
+.course:hover .fx.spot{opacity:.17}
+
+.course .fx.breathe{z-index:0;opacity:.1;box-shadow:inset 0 0 44px -10px var(--accent);
+  animation:breathe var(--bd,6.5s) ease-in-out infinite;animation-delay:calc(var(--i) * .7s)}
+@keyframes breathe{0%,100%{opacity:.07}50%{opacity:.26}}
+
+.course > :not(.fx):not(.glow){position:relative;z-index:4}
+.course .count{animation:countpulse 3.4s ease-in-out infinite;animation-delay:calc(var(--i) * .4s)}
+@keyframes countpulse{0%,100%{opacity:.72;text-shadow:0 0 0 transparent}50%{opacity:1;text-shadow:0 0 12px var(--accent)}}
+.course:hover .arrow{animation:orbit 2.4s linear infinite;background:var(--accent);color:#061322;border-color:transparent}
+@keyframes orbit{0%{translate:0 0}25%{translate:2px -2px}50%{translate:0 -3px}75%{translate:-2px -2px}100%{translate:0 0}}
+
+.ripple{position:absolute;border-radius:50%;pointer-events:none;z-index:5;opacity:.5;
+  background:radial-gradient(circle,var(--accent),transparent 70%);
+  transform:scale(0);animation:ripple .7s ease-out forwards}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+
+/* ---------------- footer ---------------- */
+footer{opacity:0;animation:risein .9s var(--ease-out) .95s forwards}
+footer:before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,#5ee7f7cc 45%,#a78bfa 55%,transparent);
+  transform:translateX(-100%);animation:lineglide 9s linear infinite}
+@keyframes lineglide{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
+
+/* ---------------- touch / small screens ---------------- */
+@media (hover:none){
+  .course{--rx:0deg;--ry:0deg;--mgx:0px;--mgy:0px}
+  .course .fx.spot{opacity:.12;animation:spotsweep 9s ease-in-out infinite alternate}
+  .course:hover{--lift:0px;--hs:1}
+}
+@keyframes spotsweep{from{translate:-14% -8%}to{translate:14% 10%}}
+@media (max-width:520px){
+  .orb{filter:blur(56px);opacity:.42}
+  .streaks{display:none}
+  canvas.particles{opacity:.6}
+}
+@media (prefers-reduced-motion:reduce){
+  .course{opacity:1!important;scale:1!important;transform:none!important}
+  .subtitle,.stats,footer,.eyebrow:before{opacity:1!important;translate:0!important}
+  h1 .word{opacity:1!important;filter:none!important;scale:1!important}
+  .course .fx.edge,.course .fx.spot,.course .fx.breathe,.bg,.streaks,canvas.particles{display:none}
+  footer:before{display:none}
+}
