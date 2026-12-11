@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e1c">
+<meta name="description" content="Linear Algebra section 2 (Dr. Manar): solving 2x2 and 3x3 systems by the elimination method, with back-substitution.">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Solving Systems by Elimination &middot; Linear Algebra &middot; Study Hub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235ee7f7'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23081020'%3E%CE%B1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="assets/la.css">
+</head>
+<body>
+<div class="amb a"></div><div class="amb b"></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="logo">&alpha;</span><span>Study <span class="sl">Hub</span> <span class="cc">&middot; ALPHA</span></span><span class="cc">FCI LUXOR</span></a>
+  <div class="topmeta">CS &middot; LEVEL 2<br>LUXOR UNIVERSITY</div>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <a class="backlink" href="sections.html">&#8592; Sections</a>
+    <div class="eyebrow" style="margin-top:18px">سكاشن · Sheet 2 <span class="sep">&middot;</span> <span class="arx">الجبر الخطي</span></div>
+    <h1>The <span class="accent">elimination</span> method</h1>
+    <p class="subtitle">Adding two equations so that one variable cancels, then back-substituting to find the rest. Two variables first, then three.</p>
+    <div class="stats"><span class="pill"><i class="dot"></i>Sheet 2</span><span class="pill"><i class="dot"></i>2×2 systems</span><span class="pill"><i class="dot"></i>3×3 systems</span><span class="pill"><i class="dot"></i>Back-substitution</span></div>
+  </section>
+  <article class="lesson">
+<p>Elimination (also called the addition method) solves a system by combining equations so that one variable cancels, leaving an equation with fewer variables. Repeat until one variable is left, solve it, then work backwards.</p>
+<div class="box def"><p class="bt">The three ideas it rests on</p>
+<ul><li><b>Standard form:</b> line the equations up as <span class="m">ax + by = c</span> for two variables, or <span class="m">ax + by + cz = d</span> for three.</li>
+<li><b>Opposite coefficients:</b> multiply one or both equations by a non-zero number so that the coefficients of the variable you are removing become additive inverses, such as <span class="m">+3</span> and <span class="m">&minus;3</span>.</li>
+<li><b>Back-substitution:</b> once one variable is known, put it into an easier equation to get the next one.</li></ul></div>
+
+<h2><span class="n">2.1</span>Systems with two variables</h2>
+<ol><li>Write both equations in standard form <span class="m">ax + by = c</span>.</li>
+<li>Choose the variable to eliminate.</li>
+<li>Multiply one or both equations so the coefficients of that variable are opposites.</li>
+<li>Add the two equations; the chosen variable disappears.</li>
+<li>Solve the single-variable equation that is left.</li>
+<li>Substitute that value into either original equation to find the other variable.</li>
+<li>Write the answer as an ordered pair <span class="m">(x, y)</span> and check it in both equations.</li></ol>
+
+<div class="ex"><div class="exh"><span class="tag2">EX 1</span><b>Opposite coefficients already</b></div>
+<p>Solve <span class="m">2x + 3y = 12</span> &nbsp;(1) and &nbsp;<span class="m">4x &minus; 3y = 6</span> &nbsp;(2).</p>
+<p><b>Step 1.</b> The coefficients of <span class="m">y</span> are already <span class="m">+3</span> and <span class="m">&minus;3</span>, so add the equations straight away:</p>
+<div class="eq">(2x + 3y) + (4x &minus; 3y) = 12 + 6</div>
+<div class="eq">6x = 18 <span class="op">&rarr;</span> x = 3</div>
+<p><b>Step 2.</b> Back-substitute <span class="m">x = 3</span> into (1):</p>
+<div class="eq">2(3) + 3y = 12 <span class="op">&rarr;</span> 6 + 3y = 12 <span class="op">&rarr;</span> 3y = 6 <span class="op">&rarr;</span> y = 2</div>
+<p class="res">(x, y) = (3, 2)</p></div>
+
+<div class="ex"><div class="exh"><span class="tag2">EX 2</span><b>Multiplication needed first</b></div>
+<p>Solve <span class="m">3x + 2y = 11</span> &nbsp;(1) and &nbsp;<span class="m">2x + 5y = 11</span> &nbsp;(2).</p>
+<p><b>Step 1.</b> To eliminate <span class="m">x</span>, multiply (1) by 2 and (2) by <span class="m">&minus;3</span>:</p>
+<div class="eq"><span class="lbl">(3)</span>2(3x + 2y) = 2(11) <span class="op">&rarr;</span> 6x + 4y = 22</div>
+<div class="eq"><span class="lbl">(4)</span>&minus;3(2x + 5y) = &minus;3(11) <span class="op">&rarr;</span> &minus;6x &minus; 15y = &minus;33</div>
+<p><b>Step 2.</b> Add (3) and (4):</p>
+<div class="eq">(6x &minus; 6x) + (4y &minus; 15y) = 22 &minus; 33 <span class="op">&rarr;</span> &minus;11y = &minus;11 <span class="op">&rarr;</span> y = 1</div>
+<p><b>Step 3.</b> Back-substitute <span class="m">y = 1</span> into (1):</p>
+<div class="eq">3x + 2(1) = 11 <span class="op">&rarr;</span> 3x = 9 <span class="op">&rarr;</span> x = 3</div>
+<p class="res">(x, y) = (3, 1)</p></div>
+
+<h2><span class="n">2.2</span>Systems with three variables</h2>
+<p>With <span class="m">x, y, z</span> the goal is to bring the 3&times;3 system down to a 2&times;2 system: remove one variable using two different pairs of equations, solve the pair, then back-substitute twice.</p>
+<ol><li>Pick one variable and eliminate it from two different pairs, for example (1) with (2), then (1) with (3).</li>
+<li>Solve the resulting 2&times;2 system for the two remaining variables.</li>
+<li>Put both values into any original equation to get the third variable.</li></ol>
+
+<div class="ex"><div class="exh"><span class="tag2">EX 3</span><b>A full 3&times;3 system</b></div>
+<p>Solve</p>
+<div class="eq"><span class="lbl">(1)</span>x + 2y &minus; z = 3</div>
+<div class="eq"><span class="lbl">(2)</span>2x + y + z = 10</div>
+<div class="eq"><span class="lbl">(3)</span>3x &minus; y + 2z = 13</div>
+<p><b>Step 1.</b> Eliminate <span class="m">z</span> from (1) and (2). The coefficients are already <span class="m">&minus;1</span> and <span class="m">+1</span>, so add:</p>
+<div class="eq">(x + 2y &minus; z) + (2x + y + z) = 3 + 10 <span class="op">&rarr;</span> 3x + 3y = 13 &nbsp;(4)</div>
+<p><b>Step 2.</b> Eliminate <span class="m">z</span> again, this time from (1) and (3). Multiply (1) by 2:</p>
+<div class="eq"><span class="lbl">(5)</span>2(x + 2y &minus; z) = 2(3) <span class="op">&rarr;</span> 2x + 4y &minus; 2z = 6</div>
+<div class="eq">(5) + (3): &nbsp;(2x + 4y &minus; 2z) + (3x &minus; y + 2z) = 6 + 13 <span class="op">&rarr;</span> 5x + 3y = 19 &nbsp;(6)</div>
+<p><b>Step 3.</b> Solve (4) and (6). Subtract (4) from (6):</p>
+<div class="eq">(5x &minus; 3x) + (3y &minus; 3y) = 19 &minus; 13 <span class="op">&rarr;</span> 2x = 6 <span class="op">&rarr;</span> x = 3</div>
+<p><b>Step 4.</b> Put <span class="m">x = 3</span> into (4):</p>
+<div class="eq">3(3) + 3y = 13 <span class="op">&rarr;</span> 9 + 3y = 13 <span class="op">&rarr;</span> 3y = 4 <span class="op">&rarr;</span> y = <span class="frac"><span class="n">4</span><span class="d">3</span></span></div>
+<p><b>Step 5.</b> Put <span class="m">x = 3</span> and <span class="m">y = 4/3</span> into (2):</p>
+<div class="eq">2(3) + <span class="frac"><span class="n">4</span><span class="d">3</span></span> + z = 10 <span class="op">&rarr;</span> 6 + <span class="frac"><span class="n">4</span><span class="d">3</span></span> + z = 10 <span class="op">&rarr;</span> <span class="frac"><span class="n">22</span><span class="d">3</span></span> + z = 10</div>
+<div class="eq">z = 10 &minus; <span class="frac"><span class="n">22</span><span class="d">3</span></span> = <span class="frac"><span class="n">30</span><span class="d">3</span></span> &minus; <span class="frac"><span class="n">22</span><span class="d">3</span></span> = <span class="frac"><span class="n">8</span><span class="d">3</span></span></div>
+<p class="res">(x, y, z) = (3, <span class="frac"><span class="n">4</span><span class="d">3</span></span>, <span class="frac"><span class="n">8</span><span class="d">3</span></span>)</p>
+<p class="note">The fractions are correct, not a mistake: substitute back into (3) and it gives <span class="m">9 &minus; <span class="frac"><span class="n">4</span><span class="d">3</span></span> + <span class="frac"><span class="n">16</span><span class="d">3</span></span> = 9 + <span class="frac"><span class="n">12</span><span class="d">3</span></span> = 13</span>, which matches.</p></div>
+
+<div class="box thm"><p class="bt">Choosing what to eliminate</p>
+<p>Look for a variable whose coefficients are already opposites or equal in two equations: that pair needs no multiplication. If none exists, pick the variable with the smallest coefficients, since smaller multipliers mean fewer arithmetic slips.</p></div>
+  </article>
+  <nav class="secnav"><a href="section-1.html">&#8592; Section 1</a><span class="sp"></span><a href="section-3.html">Section 3 &#8594;</a></nav>
+</main>
+<footer><div class="wrap"><span>Study Hub &middot; ALPHA &middot; <b>FCI Luxor University</b></span><span>Linear Algebra &middot; Section 2</span></div></footer>
+</body>
+</html>

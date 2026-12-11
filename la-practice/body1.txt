@@ -1,0 +1,114 @@
+<div class="box def"><p class="bt">By the end of this sheet</p>
+<ul><li>Define a linear equation and spot a non-linear term from the equation itself.</li>
+<li>Decide how many solutions a linear system has: one, infinitely many, or none.</li>
+<li>Classify matrices: square, diagonal, identity, zero, row, column.</li>
+<li>Multiply matrices step by step, row by column, and test whether <span class="m">AB = BA</span>.</li></ul></div>
+
+<h2><span class="n">Section 1</span>What makes an equation linear</h2>
+<p>An equation is <b>linear</b> in the variables <span class="m"><i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, &hellip;, <i>x</i><sub><i>n</i></sub></span> when it can be written in standard form, with every variable on the left and a single number on the right.</p>
+<div class="box def"><p class="bt">Standard form</p>
+<p class="m" style="font-size:16px">a<sub>1</sub>x<sub>1</sub> + a<sub>2</sub>x<sub>2</sub> + &hellip; + a<sub><i>n</i></sub>x<sub><i>n</i></sub> = b</p>
+<p>where <span class="m">a<sub>1</sub>, &hellip;, a<sub><i>n</i></sub></span> are real constants (the coefficients) and <span class="m">b</span> is a constant term. Nothing else is allowed: no powers, no products, no functions of a variable.</p></div>
+<p>Three tests settle almost every case:</p>
+<ul>
+<li><b>Power:</b> every variable is to the first power only (degree 1).</li>
+<li><b>Product:</b> no product or quotient of two variables (<span class="m">xy</span> and <span class="m">x/y</span> are both non-linear).</li>
+<li><b>Function:</b> no variable inside a non-linear function such as <span class="m">sin x</span>, <span class="m">cos x</span>, <span class="m">e<sup>x</sup></span>, <span class="m">ln x</span> or <span class="m">&radic;x</span>.</li></ul>
+<p>Constants are free to be anything, including expressions such as <span class="m">2&pi;</span> or <span class="m">cos(&pi;/4)</span>: they do not involve the variables, so they do not make an equation non-linear.</p>
+<table class="tbl"><thead><tr><th>Equation</th><th>Type</th><th>Why</th></tr></thead><tbody>
+<tr><td class="m">3x<sub>1</sub> &minus; 4x<sub>2</sub> + 5x<sub>3</sub> = 10</td><td>Linear</td><td>Every variable is degree 1 with a constant coefficient.</td></tr>
+<tr><td class="m">y = 2x &minus; 7</td><td>Linear</td><td>Rearranges to <span class="m">2x &minus; y = 7</span>, which is standard form.</td></tr>
+<tr><td class="m">x<sup>2</sup> + 3y = 4</td><td>Non-linear</td><td><span class="m">x</span> is squared.</td></tr>
+<tr><td class="m">2x + 5xy &minus; z = 0</td><td>Non-linear</td><td>Contains the product <span class="m">xy</span>.</td></tr>
+<tr><td class="m">sin x + 4y = 9</td><td>Non-linear</td><td>A trigonometric function is applied to a variable.</td></tr>
+</tbody></table>
+
+<h2><span class="n">Section 2</span>Systems of linear equations and the three solution states</h2>
+<p>A system is two or more linear equations in the same variables, and a solution must satisfy all of them at once. Every linear system lands in exactly one of three states.</p>
+<div class="figure"><svg viewBox="0 0 720 176" role="img" aria-label="Three graphs: two lines crossing at one point, two coincident lines, two parallel lines">
+<g transform="translate(6,8)">
+<rect width="214" height="160" rx="10" fill="#0d1728" stroke="#24324a"/>
+<line x1="22" y1="138" x2="198" y2="138" stroke="#2b3f5f"/><line x1="22" y1="138" x2="22" y2="18" stroke="#2b3f5f"/>
+<line x1="32" y1="40" x2="186" y2="128" stroke="#5ee7f7" stroke-width="2.4"/>
+<line x1="32" y1="128" x2="186" y2="36" stroke="#a78bfa" stroke-width="2.4"/>
+<circle cx="109" cy="84" r="4.5" fill="#fff"/>
+<text x="22" y="14" fill="#cfe0f5" font-size="11.5" font-family="Inter">Unique solution</text>
+<text x="118" y="80" fill="#9fb0cc" font-size="10" font-family="Inter">one point</text>
+</g>
+<g transform="translate(238,8)">
+<rect width="214" height="160" rx="10" fill="#0d1728" stroke="#24324a"/>
+<line x1="22" y1="138" x2="198" y2="138" stroke="#2b3f5f"/><line x1="22" y1="138" x2="22" y2="18" stroke="#2b3f5f"/>
+<line x1="34" y1="126" x2="188" y2="34" stroke="#5ee7f7" stroke-width="5" opacity=".45"/>
+<line x1="34" y1="126" x2="188" y2="34" stroke="#a78bfa" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="22" y="14" fill="#cfe0f5" font-size="11.5" font-family="Inter">Infinitely many</text>
+<text x="52" y="152" fill="#9fb0cc" font-size="10" font-family="Inter">same line, drawn twice</text>
+</g>
+<g transform="translate(470,8)">
+<rect width="214" height="160" rx="10" fill="#0d1728" stroke="#24324a"/>
+<line x1="22" y1="138" x2="198" y2="138" stroke="#2b3f5f"/><line x1="22" y1="138" x2="22" y2="18" stroke="#2b3f5f"/>
+<line x1="32" y1="52" x2="186" y2="118" stroke="#5ee7f7" stroke-width="2.4"/>
+<line x1="32" y1="24" x2="186" y2="90" stroke="#a78bfa" stroke-width="2.4"/>
+<text x="22" y="14" fill="#cfe0f5" font-size="11.5" font-family="Inter">No solution</text>
+<text x="52" y="152" fill="#9fb0cc" font-size="10" font-family="Inter">parallel, never meet</text>
+</g>
+</svg><p class="cap">The three solution states of a 2&times;2 system, seen geometrically.</p></div>
+<table class="tbl"><thead><tr><th>State</th><th>Graph</th><th>What the algebra does</th><th>Example</th></tr></thead><tbody>
+<tr><td>Unique</td><td>The lines cross at exactly one point.</td><td>Reaches exact values for the variables.</td><td class="m">x + y = 3<br>x &minus; y = 1</td></tr>
+<tr><td>Infinitely many</td><td>The lines are coincident (one on top of the other).</td><td>Reaches a true identity such as <span class="m">0 = 0</span>.</td><td class="m">x + y = 3<br>2x + 2y = 6</td></tr>
+<tr><td>None</td><td>The lines are parallel and distinct.</td><td>Reaches a contradiction such as <span class="m">0 = 2</span>.</td><td class="m">x + y = 3<br>x + y = 5</td></tr>
+</tbody></table>
+
+<h2><span class="n">Section 3</span>Matrices and the types worth naming</h2>
+<p>A matrix is a rectangular array of numbers with <span class="m"><i>m</i></span> rows and <span class="m"><i>n</i></span> columns. Its size, or order, is written <span class="m"><i>m</i> &times; <i>n</i></span> (rows first, always).</p>
+<ul>
+<li><b>Square:</b> the same number of rows and columns (<span class="m">m = n</span>).</li>
+<li><b>Row matrix:</b> a single row, order <span class="m">1 &times; n</span>.</li>
+<li><b>Column matrix:</b> a single column, order <span class="m">m &times; 1</span>.</li>
+<li><b>Zero matrix <span class="m">O</span>:</b> every entry is 0.</li>
+<li><b>Diagonal:</b> square, and every entry off the main diagonal is 0.</li>
+<li><b>Identity <span class="m">I</span>:</b> diagonal, with every entry on the main diagonal equal to 1.</li></ul>
+<p>For example, with <span class="m">A = [[M:1 2 3;4 5 6]]</span> the order is <span class="m">2 &times; 3</span>; <span class="m">B = [[M:2 0;0 2]]</span> is square and diagonal; <span class="m">I<sub>2</sub> = [[M:1 0;0 1]]</span> is the identity of order 2; <span class="m">O = [[M:0 0;0 0]]</span> is the zero matrix.</p>
+
+<h2><span class="n">Section 4</span>Multiplying matrices, row by column</h2>
+<p>The product <span class="m">AB</span> exists only when the number of columns of <span class="m">A</span> equals the number of rows of <span class="m">B</span>. If <span class="m">A</span> is <span class="m"><i>m</i> &times; <i>n</i></span> and <span class="m">B</span> is <span class="m"><i>n</i> &times; <i>p</i></span>, then <span class="m">AB</span> is <span class="m"><i>m</i> &times; <i>p</i></span>: the two inner numbers must match and they disappear, the two outer numbers give the size of the answer.</p>
+<div class="figure"><svg viewBox="0 0 700 190" role="img" aria-label="The row of A and the column of B combine to give one entry of AB">
+<text x="8" y="16" fill="#9fb0cc" font-size="11" font-family="Inter">A (2&times;2)</text>
+<g transform="translate(8,26)">
+<rect x="0" y="0" width="120" height="52" fill="#0d1728" stroke="#24324a" rx="6"/>
+<rect x="1" y="1" width="118" height="24" fill="#5ee7f71f"/>
+<text x="30" y="18" fill="#eaf0ff" font-size="15" font-family="Cambria">1</text><text x="85" y="18" fill="#eaf0ff" font-size="15" font-family="Cambria">2</text>
+<text x="30" y="45" fill="#7d8ca8" font-size="15" font-family="Cambria">0</text><text x="85" y="45" fill="#7d8ca8" font-size="15" font-family="Cambria">1</text>
+</g>
+<text x="70" y="96" fill="#5ee7f7" font-size="10.5" font-family="Inter" text-anchor="middle">row 1</text>
+<text x="172" y="66" fill="#7d8ca8" font-size="20" font-family="Inter">&times;</text>
+<text x="200" y="16" fill="#9fb0cc" font-size="11" font-family="Inter">B (2&times;2)</text>
+<g transform="translate(200,26)">
+<rect x="0" y="0" width="120" height="52" fill="#0d1728" stroke="#24324a" rx="6"/>
+<rect x="1" y="1" width="58" height="50" fill="#a78bfa24"/>
+<text x="30" y="18" fill="#eaf0ff" font-size="15" font-family="Cambria">2</text><text x="85" y="18" fill="#7d8ca8" font-size="15" font-family="Cambria">0</text>
+<text x="30" y="45" fill="#eaf0ff" font-size="15" font-family="Cambria">1</text><text x="85" y="45" fill="#7d8ca8" font-size="15" font-family="Cambria">3</text>
+</g>
+<text x="228" y="96" fill="#a78bfa" font-size="10.5" font-family="Inter" text-anchor="middle">column 1</text>
+<text x="344" y="66" fill="#7d8ca8" font-size="20" font-family="Inter">=</text>
+<text x="372" y="16" fill="#9fb0cc" font-size="11" font-family="Inter">AB (2&times;2)</text>
+<g transform="translate(372,26)">
+<rect x="0" y="0" width="120" height="52" fill="#0d1728" stroke="#24324a" rx="6"/>
+<rect x="1" y="1" width="58" height="24" fill="#3ddc9733" stroke="#3ddc97"/>
+<text x="30" y="18" fill="#c9ffe6" font-size="15" font-family="Cambria">4</text><text x="85" y="18" fill="#7d8ca8" font-size="15" font-family="Cambria">6</text>
+<text x="30" y="45" fill="#7d8ca8" font-size="15" font-family="Cambria">1</text><text x="85" y="45" fill="#7d8ca8" font-size="15" font-family="Cambria">3</text>
+</g>
+<text x="500" y="120" fill="#9fb0cc" font-size="11" font-family="Inter">Every entry of AB is one row of A</text>
+<text x="500" y="138" fill="#9fb0cc" font-size="11" font-family="Inter">times one column of B, added up.</text>
+</svg><p class="cap">Entry <span class="m">c<sub>11</sub></span> comes from row 1 of A and column 1 of B.</p></div>
+<p>Take <span class="m">A = [[M:1 2;0 1]]</span> and <span class="m">B = [[M:2 0;1 3]]</span>. Entry <span class="m">c<sub>ij</sub></span> of the product is row <span class="m">i</span> of A dotted with column <span class="m">j</span> of B:</p>
+<div class="eq"><span class="lbl">c<sub>11</sub></span>(1)(2) + (2)(1) = 2 + 2 = 4</div>
+<div class="eq"><span class="lbl">c<sub>12</sub></span>(1)(0) + (2)(3) = 0 + 6 = 6</div>
+<div class="eq"><span class="lbl">c<sub>21</sub></span>(0)(2) + (1)(1) = 0 + 1 = 1</div>
+<div class="eq"><span class="lbl">c<sub>22</sub></span>(0)(0) + (1)(3) = 0 + 3 = 3</div>
+<p>So <span class="m">AB = [[M:4 6;1 3]]</span>.</p>
+
+<h2><span class="n">Section 5</span>Multiplication is not commutative</h2>
+<p>In general <span class="m">AB &ne; BA</span>. With the same two matrices, multiplying the other way round gives a different answer:</p>
+<div class="eq"><span class="lbl">BA</span>[[M:2 0;1 3]] [[M:1 2;0 1]] = [[M:2 4;1 5]]</div>
+<p>and <span class="m">[[M:4 6;1 3]] &ne; [[M:2 4;1 5]]</span>, which proves <span class="m">AB &ne; BA</span> for this pair. The order of multiplication matters, so always keep the matrices in the order the question gives them.</p>
+<div class="box warn"><p class="bt">Watch out</p><p><span class="m">AB = O</span> does not mean <span class="m">A = O</span> or <span class="m">B = O</span>: two non-zero matrices can multiply to the zero matrix. And <span class="m">AB = AC</span> does not let you cancel <span class="m">A</span> unless <span class="m">A</span> is invertible.</p></div>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e1c">
+<meta name="description" content="Linear Algebra section 3 (Dr. Manar): elementary row operations, augmented matrices, REF and RREF, and classifying the solutions of a linear system.">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Row Operations, Echelon Forms & Solutions (1.4-1.7) &middot; Linear Algebra &middot; Study Hub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235ee7f7'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23081020'%3E%CE%B1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="assets/la.css">
+</head>
+<body>
+<div class="amb a"></div><div class="amb b"></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="logo">&alpha;</span><span>Study <span class="sl">Hub</span> <span class="cc">&middot; ALPHA</span></span><span class="cc">FCI LUXOR</span></a>
+  <div class="topmeta">CS &middot; LEVEL 2<br>LUXOR UNIVERSITY</div>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <a class="backlink" href="sections.html">&#8592; Sections</a>
+    <div class="eyebrow" style="margin-top:18px">سكاشن · Sheet 3 <span class="sep">&middot;</span> <span class="arx">الجبر الخطي</span></div>
+    <h1>Row <span class="accent">operations</span> &amp; echelon forms</h1>
+    <p class="subtitle">From the three legal moves on a matrix, to the target shapes REF and RREF, to reading off whether a system has one solution, infinitely many, or none.</p>
+    <div class="stats"><span class="pill"><i class="dot"></i>Sheet 3</span><span class="pill"><i class="dot"></i>1.4 – 1.7</span><span class="pill"><i class="dot"></i>REF / RREF</span><span class="pill"><i class="dot"></i>Classifying solutions</span></div>
+  </section>
+  <article class="lesson">
+<p>This sheet joins four ideas in a chain: row operations are the moves you are allowed to make, the augmented matrix is what you make them on, echelon form is where you stop, and the shape of that final matrix tells you what the solutions are.</p>
+
+<h2><span class="n">1.4</span>Elementary row operations</h2>
+<p>An elementary row operation changes a matrix without changing the solution set of the system behind it. There are exactly three.</p>
+<ol>
+<li><b>Replacement (row addition):</b> replace a row by itself plus a multiple of another row, <span class="m">R<sub>i</sub> &rarr; R<sub>i</sub> + kR<sub>j</sub></span>.</li>
+<li><b>Interchange (swap):</b> exchange two rows, <span class="m">R<sub>i</sub> &harr; R<sub>j</sub></span>.</li>
+<li><b>Scaling:</b> multiply a row by a non-zero constant, <span class="m">R<sub>i</sub> &rarr; cR<sub>i</sub></span>, <span class="m">c &ne; 0</span>.</li></ol>
+<div class="ex"><div class="exh"><span class="tag2">EX 1</span><b>One replacement</b></div>
+<p>Start from <span class="m">A = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(3,auto)"><span>1</span><span>2</span><span>3</span><span>2</span><span>7</span><span>10</span></span><span class="br r"></span></span></span> and apply <span class="m">R<sub>2</sub> &rarr; R<sub>2</sub> &minus; 2R<sub>1</sub></span>.</p>
+<p>Row 1 is untouched: <span class="m">[1&nbsp; 2&nbsp; 3]</span>. Row 2 becomes</p>
+<div class="eq">[2 &minus; 2(1), &nbsp;7 &minus; 2(2), &nbsp;10 &minus; 2(3)] = [0, 3, 4]</div>
+<p class="res">A = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(3,auto)"><span>1</span><span>2</span><span>3</span><span>0</span><span>3</span><span>4</span></span><span class="br r"></span></span></p></div>
+
+<h2><span class="n">1.5</span>Solving a system with an augmented matrix</h2>
+<p>Instead of carrying the variable names along, write the coefficients and the constants as one matrix: the <b>augmented matrix</b> <span class="m">[A | b]</span>, with the coefficient matrix on the left and the constant column on the right. The bar stands in for the equals sign.</p>
+<div class="ex"><div class="exh"><span class="tag2">EX 2</span><b>Two equations, two unknowns</b></div>
+<p>Solve <span class="m">x + 2y = 5</span> and <span class="m">2x + 5y = 12</span>. The augmented matrix is</p>
+<div class="eq"><span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>2</span><span>2</span><span>5</span></span><span class="br" style="width:0;flex:0 0 0;border:0;border-left:1.4px solid #55688a"></span><span class="g" style="grid-template-columns:repeat(1,auto)"><span>5</span><span>12</span></span><span class="br r"></span></span></div>
+<p><b>Step 1.</b> <span class="m">R<sub>2</sub> &rarr; R<sub>2</sub> &minus; 2R<sub>1</sub></span> removes <span class="m">x</span> from row 2:</p>
+<div class="eq"><span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>2</span><span>0</span><span>1</span></span><span class="br" style="width:0;flex:0 0 0;border:0;border-left:1.4px solid #55688a"></span><span class="g" style="grid-template-columns:repeat(1,auto)"><span>5</span><span>2</span></span><span class="br r"></span></span> <span class="op">&rarr;</span> y = 2</div>
+<p><b>Step 2.</b> Remove <span class="m">y</span> from row 1 with <span class="m">R<sub>1</sub> &rarr; R<sub>1</sub> &minus; 2R<sub>2</sub></span>:</p>
+<div class="eq"><span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>1</span></span><span class="br" style="width:0;flex:0 0 0;border:0;border-left:1.4px solid #55688a"></span><span class="g" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>2</span></span><span class="br r"></span></span> <span class="op">&rarr;</span> x = 1, &nbsp;y = 2</div>
+<p class="res">(x, y) = (1, 2)</p></div>
+
+<h2><span class="n">1.6</span>Row echelon form and reduced row echelon form</h2>
+<p>A matrix is in <b>row echelon form</b> (REF) when three conditions hold:</p>
+<ol><li>Every non-zero row is above every row of all zeros.</li>
+<li>Each leading entry (pivot) is in a column to the right of the pivot of the row above it.</li>
+<li>Everything below a pivot is zero.</li></ol>
+<p>It is in <b>reduced</b> row echelon form (RREF) when, in addition:</p>
+<ol start="4"><li>Every pivot equals 1.</li>
+<li>Every pivot is the only non-zero entry in its column, so there is nothing above a pivot either.</li></ol>
+<div class="ex"><div class="exh"><span class="tag2">EX 3</span><b>REF first, then RREF</b></div>
+<p>Take <span class="m">M = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(3,auto)"><span>1</span><span>3</span><span>1</span><span>2</span><span>6</span><span>5</span></span><span class="br r"></span></span></span>.</p>
+<p><b>Step 1 (REF).</b> <span class="m">R<sub>2</sub> &rarr; R<sub>2</sub> &minus; 2R<sub>1</sub></span>:</p>
+<div class="eq"><span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(3,auto)"><span>1</span><span>3</span><span>1</span><span>0</span><span>0</span><span>3</span></span><span class="br r"></span></span></div>
+<p>This is already in REF. The pivots sit in columns 1 and 3.</p>
+<p><b>Step 2 (RREF).</b> Scale row 2 so its pivot is 1: <span class="m">R<sub>2</sub> &rarr; (1/3)R<sub>2</sub></span>:</p>
+<div class="eq"><span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(3,auto)"><span>1</span><span>3</span><span>1</span><span>0</span><span>0</span><span>1</span></span><span class="br r"></span></span></div>
+<p>Then clear the entry above that pivot with <span class="m">R<sub>1</sub> &rarr; R<sub>1</sub> &minus; R<sub>2</sub></span>:</p>
+<div class="eq"><span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(3,auto)"><span>1</span><span>3</span><span>0</span><span>0</span><span>0</span><span>1</span></span><span class="br r"></span></span></div>
+<p class="res">RREF = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(3,auto)"><span>1</span><span>3</span><span>0</span><span>0</span><span>0</span><span>1</span></span><span class="br r"></span></span></p></div>
+
+<h2><span class="n">1.7</span>Reading the solutions off the echelon form</h2>
+<div class="box thm"><p class="bt">The classification rule</p>
+<ul><li><b>Inconsistent (no solution):</b> some row reads <span class="m">[0 &nbsp;0 &nbsp;&hellip; &nbsp;0 | b]</span> with <span class="m">b &ne; 0</span>, that is <span class="m">0 = b</span>.</li>
+<li><b>Consistent, unique solution:</b> no contradiction, and every variable column contains a pivot, so there are no free variables.</li>
+<li><b>Consistent, infinitely many:</b> no contradiction, and at least one variable column has no pivot. That variable is free, and the solutions are written with a parameter.</li></ul></div>
+<div class="ex"><div class="exh"><span class="tag2">EX 4</span><b>A free variable</b></div>
+<p>The augmented matrix is already in RREF:</p>
+<div class="eq"><span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(3,auto)"><span>1</span><span>2</span><span>0</span><span>0</span><span>0</span><span>1</span></span><span class="br" style="width:0;flex:0 0 0;border:0;border-left:1.4px solid #55688a"></span><span class="g" style="grid-template-columns:repeat(1,auto)"><span>4</span><span>3</span></span><span class="br r"></span></span></div>
+<p>Pivot columns are 1 and 3, so <span class="m">x<sub>1</sub></span> and <span class="m">x<sub>3</sub></span> are basic and column 2 is free: <span class="m">x<sub>2</sub> = t</span>.</p>
+<div class="eq">x<sub>3</sub> = 3 &nbsp;and&nbsp; x<sub>1</sub> + 2x<sub>2</sub> = 4 <span class="op">&rarr;</span> x<sub>1</sub> = 4 &minus; 2t</div>
+<p class="res">(x<sub>1</sub>, x<sub>2</sub>, x<sub>3</sub>) = (4 &minus; 2t, &nbsp;t, &nbsp;3), &nbsp; t &isin; &#8477;</p>
+<p class="note">Every real value of <span class="m">t</span> gives a solution, which is exactly what "infinitely many" means here.</p></div>
+<div class="box warn"><p class="bt">The order that matters</p>
+<p>A free variable only means infinitely many solutions if the system is consistent. Check for a contradiction row first; if one exists, the system has no solution whatever the pivots look like.</p></div>
+  </article>
+  <nav class="secnav"><a href="section-2.html">&#8592; Section 2</a><span class="sp"></span><a href="section-4.html">Section 4 &#8594;</a></nav>
+</main>
+<footer><div class="wrap"><span>Study Hub &middot; ALPHA &middot; <b>FCI Luxor University</b></span><span>Linear Algebra &middot; Section 3</span></div></footer>
+</body>
+</html>

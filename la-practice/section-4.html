@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e1c">
+<meta name="description" content="Linear Algebra section 4 (Dr. Manar): matrix operations, multiplication properties, inverses, elementary matrices and the Gauss-Jordan algorithm.">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Chapter 2: Matrices (2.1-2.5) &middot; Linear Algebra &middot; Study Hub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235ee7f7'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23081020'%3E%CE%B1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="assets/la.css">
+</head>
+<body>
+<div class="amb a"></div><div class="amb b"></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="logo">&alpha;</span><span>Study <span class="sl">Hub</span> <span class="cc">&middot; ALPHA</span></span><span class="cc">FCI LUXOR</span></a>
+  <div class="topmeta">CS &middot; LEVEL 2<br>LUXOR UNIVERSITY</div>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <a class="backlink" href="sections.html">&#8592; Sections</a>
+    <div class="eyebrow" style="margin-top:18px">سكاشن · Sheet 4 <span class="sep">&middot;</span> <span class="arx">الجبر الخطي</span></div>
+    <h1>Chapter 2: <span class="accent">matrices</span></h1>
+    <p class="subtitle">Order, addition, transpose and multiplication; when a matrix can be inverted and how to find the inverse; elementary matrices and the [A | I] algorithm.</p>
+    <div class="stats"><span class="pill"><i class="dot"></i>Sheet 4</span><span class="pill"><i class="dot"></i>2.1 – 2.5</span><span class="pill"><i class="dot"></i>Inverses</span><span class="pill"><i class="dot"></i>Gauss–Jordan</span></div>
+  </section>
+  <article class="lesson">
+<div class="box def"><p class="bt">By the end of this sheet</p>
+<ul><li>Read the order of a matrix and carry out the basic operations.</li>
+<li>Multiply matrices and use the properties of multiplication.</li>
+<li>Decide whether a 2&times;2 matrix is invertible, and compute its inverse.</li>
+<li>Build elementary matrices and say which row operation each one performs.</li>
+<li>Find <span class="m">A<sup>&minus;1</sup></span> with the augmented-matrix algorithm <span class="m">[A | I] &rarr; [I | A<sup>&minus;1</sup>]</span>.</li></ul></div>
+
+<h2><span class="n">2.1</span>Matrices and matrix operations</h2>
+<ul>
+<li>The <b>order</b> of a matrix is rows &times; columns.</li>
+<li>Addition and subtraction need two matrices of the <b>same order</b>; entries are combined one by one.</li>
+<li><b>Scalar multiplication</b> multiplies every entry by the scalar.</li>
+<li><span class="m">AB</span> is defined only when the number of columns of <span class="m">A</span> equals the number of rows of <span class="m">B</span>.</li>
+<li>The <b>transpose</b> <span class="m">A<sup>T</sup></span> turns rows into columns.</li></ul>
+<div class="ex"><div class="exh"><span class="tag2">EX 1</span><b>Addition, scalar multiple, transpose</b></div>
+<p>With <span class="m">A = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>2</span><span>3</span><span>0</span></span><span class="br r"></span></span></span> and <span class="m">B = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>4</span><span>1</span><span>2</span><span>5</span></span><span class="br r"></span></span></span>, both <span class="m">2 &times; 2</span>:</p>
+<div class="eq">A + B = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>5</span><span>3</span><span>5</span><span>5</span></span><span class="br r"></span></span> <span class="op">&nbsp;&nbsp;</span> 2A = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>2</span><span>4</span><span>6</span><span>0</span></span><span class="br r"></span></span> <span class="op">&nbsp;&nbsp;</span> A<sup>T</sup> = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>3</span><span>2</span><span>0</span></span><span class="br r"></span></span></div></div>
+<div class="ex"><div class="exh"><span class="tag2">EX 2</span><b>Multiplying two 2&times;2 matrices</b></div>
+<p>With <span class="m">A = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>2</span><span>3</span><span>4</span></span><span class="br r"></span></span></span> and <span class="m">B = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>2</span><span>0</span><span>1</span><span>3</span></span><span class="br r"></span></span></span>, multiply each row of A by each column of B:</p>
+<div class="eq">AB = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>1(2)+2(1)</span><span>1(0)+2(3)</span><span>3(2)+4(1)</span><span>3(0)+4(3)</span></span><span class="br r"></span></span> = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>4</span><span>6</span><span>10</span><span>12</span></span><span class="br r"></span></span></div></div>
+
+<h2><span class="n">2.2</span>Properties of matrix multiplication</h2>
+<ul>
+<li><b>Associative:</b> <span class="m">(AB)C = A(BC)</span>, whenever the products are defined.</li>
+<li><b>Distributive:</b> <span class="m">A(B + C) = AB + AC</span> and <span class="m">(A + B)C = AC + BC</span>.</li>
+<li><b>Identity:</b> <span class="m">AI = IA = A</span>, with <span class="m">I</span> the identity of the right order.</li>
+<li><b>Not commutative:</b> in general <span class="m">AB &ne; BA</span>.</li>
+<li>Two non-zero matrices can multiply to the zero matrix.</li></ul>
+<div class="ex"><div class="exh"><span class="tag2">EX 3</span><b>Same two matrices, both orders</b></div>
+<p><span class="m">A = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>2</span><span>0</span><span>1</span></span><span class="br r"></span></span></span>, <span class="m">B = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>3</span><span>1</span></span><span class="br r"></span></span></span>.</p>
+<div class="eq">AB = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>7</span><span>2</span><span>3</span><span>1</span></span><span class="br r"></span></span> <span class="op">&nbsp;&nbsp;&nbsp;</span> BA = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>2</span><span>3</span><span>7</span></span><span class="br r"></span></span></div>
+<p class="res">AB &ne; BA</p>
+<p class="note">The products are both defined and both <span class="m">2 &times; 2</span>, yet they differ: order of multiplication matters.</p></div>
+
+<h2><span class="n">2.3</span>The inverse of a square matrix</h2>
+<p><span class="m">A<sup>&minus;1</sup></span> is the inverse of <span class="m">A</span> when <span class="m">AA<sup>&minus;1</sup> = A<sup>&minus;1</sup>A = I</span>. Only a square matrix can have a two-sided inverse.</p>
+<div class="box def"><p class="bt">The 2&times;2 formula</p>
+<p>For <span class="m">A = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(3,auto)"><span>a</span><span>b;c</span><span>d</span></span><span class="br r"></span></span></span>, the determinant is <span class="m">det(A) = ad &minus; bc</span>. If <span class="m">det(A) &ne; 0</span> then</p>
+<p class="m" style="font-size:15.5px">A<sup>&minus;1</sup> = <span class="frac"><span class="n">1</span><span class="d">ad &minus; bc</span></span> <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(3,auto)"><span>d</span><span>&minus;b;&minus;c</span><span>a</span></span><span class="br r"></span></span></p>
+<p>If <span class="m">det(A) = 0</span> the matrix is <b>singular</b> and has no inverse.</p></div>
+<div class="ex"><div class="exh"><span class="tag2">EX 4</span><b>Invertible, and a singular matrix</b></div>
+<p>For <span class="m">A = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>2</span><span>1</span><span>5</span><span>3</span></span><span class="br r"></span></span></span>: <span class="m">det(A) = (2)(3) &minus; (1)(5) = 1 &ne; 0</span>, so</p>
+<div class="eq">A<sup>&minus;1</sup> = <span class="frac"><span class="n">1</span><span class="d">1</span></span> <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>3</span><span>&minus;1</span><span>&minus;5</span><span>2</span></span><span class="br r"></span></span> = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>3</span><span>&minus;1</span><span>&minus;5</span><span>2</span></span><span class="br r"></span></span></div>
+<p>For <span class="m">C = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>2</span><span>2</span><span>4</span></span><span class="br r"></span></span></span>: <span class="m">det(C) = (1)(4) &minus; (2)(2) = 0</span>, so <span class="m">C</span> has no inverse.</p>
+<p class="note">Check by multiplying: <span class="m">AA<sup>&minus;1</sup> = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>2</span><span>1</span><span>5</span><span>3</span></span><span class="br r"></span></span><span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>3</span><span>&minus;1</span><span>&minus;5</span><span>2</span></span><span class="br r"></span></span> = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>1</span></span><span class="br r"></span></span> = I<sub>2</sub></span>.</p></div>
+<p>A property worth remembering: if <span class="m">A</span> and <span class="m">B</span> are both invertible then <span class="m">(AB)<sup>&minus;1</sup> = B<sup>&minus;1</sup>A<sup>&minus;1</sup></span>. The order reverses, exactly as the order of the shoes and socks reverses when you undo getting dressed.</p>
+
+<h2><span class="n">2.4</span>Elementary matrices</h2>
+<p>An <b>elementary matrix</b> is what you get by applying exactly one elementary row operation to an identity matrix. Multiplying a matrix by it on the left performs that same row operation.</p>
+<table class="tbl"><thead><tr><th>Row operation</th><th>Elementary matrix (2&times;2)</th></tr></thead><tbody>
+<tr><td>Interchange <span class="m">R<sub>1</sub> &harr; R<sub>2</sub></span></td><td class="m"><span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>1</span><span>1</span><span>0</span></span><span class="br r"></span></span></td></tr>
+<tr><td>Scale <span class="m">R<sub>2</sub> &rarr; 3R<sub>2</sub></span></td><td class="m"><span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>3</span></span><span class="br r"></span></span></td></tr>
+<tr><td>Add a multiple <span class="m">R<sub>2</sub> &rarr; R<sub>2</sub> + 2R<sub>1</sub></span></td><td class="m"><span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>2</span><span>1</span></span><span class="br r"></span></span></td></tr>
+</tbody></table>
+<div class="ex"><div class="exh"><span class="tag2">EX 5</span><b>Left multiplication performs the operation</b></div>
+<p>With <span class="m">A = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>2</span><span>3</span><span>4</span></span><span class="br r"></span></span></span> and <span class="m">E = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>2</span><span>1</span></span><span class="br r"></span></span></span>:</p>
+<div class="eq">EA = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>2</span><span>5</span><span>8</span></span><span class="br r"></span></span></div>
+<p>which is exactly <span class="m">A</span> after <span class="m">R<sub>2</sub> &rarr; R<sub>2</sub> + 2R<sub>1</sub></span>: row 2 went from <span class="m">[3&nbsp; 4]</span> to <span class="m">[3 + 2(1),&nbsp; 4 + 2(2)] = [5, 8]</span>.</p></div>
+
+<h2><span class="n">2.5</span>The algorithm for finding <span class="m">A<sup>&minus;1</sup></span></h2>
+<ol>
+<li>Write the augmented matrix <span class="m">[A | I]</span>.</li>
+<li>Use elementary row operations to turn the left side into <span class="m">I</span>.</li>
+<li>Apply every operation to the whole augmented matrix, both sides.</li>
+<li>If the result is <span class="m">[I | B]</span>, then <span class="m">B = A<sup>&minus;1</sup></span>.</li>
+<li>If the left side cannot be reduced to <span class="m">I</span>, then <span class="m">A</span> is not invertible.</li></ol>
+<div class="ex"><div class="exh"><span class="tag2">EX 6</span><b>Gauss&ndash;Jordan on a 2&times;2</b></div>
+<p>Find the inverse of <span class="m">A = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>2</span><span>3</span><span>4</span></span><span class="br r"></span></span></span>. Start from</p>
+<div class="eq"><span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>2</span><span>3</span><span>4</span></span><span class="br" style="width:0;flex:0 0 0;border:0;border-left:1.4px solid #55688a"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>1</span></span><span class="br r"></span></span></div>
+<p><b>Step 1.</b> <span class="m">R<sub>2</sub> &rarr; R<sub>2</sub> &minus; 3R<sub>1</sub></span>:</p>
+<div class="eq"><span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>2</span><span>0</span><span>&minus;2</span></span><span class="br" style="width:0;flex:0 0 0;border:0;border-left:1.4px solid #55688a"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>&minus;3</span><span>1</span></span><span class="br r"></span></span></div>
+<p><b>Step 2.</b> <span class="m">R<sub>2</sub> &rarr; &minus;<span class="frac"><span class="n">1</span><span class="d">2</span></span>R<sub>2</sub></span>:</p>
+<div class="eq"><span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>2</span><span>0</span><span>1</span></span><span class="br" style="width:0;flex:0 0 0;border:0;border-left:1.4px solid #55688a"></span><span class="g" style="grid-template-columns:repeat(8,auto)"><span>1</span><span>0</span><span><span</span><span>class="frac"><span</span><span>class="n">3</span><span</span><span>class="d">2</span></span></span><span>&minus;<span</span><span>class="frac"><span</span><span>class="n">1</span><span</span><span>class="d">2</span></span></span></span><span class="br r"></span></span></div>
+<p><b>Step 3.</b> <span class="m">R<sub>1</sub> &rarr; R<sub>1</sub> &minus; 2R<sub>2</sub></span>:</p>
+<div class="eq"><span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>1</span></span><span class="br" style="width:0;flex:0 0 0;border:0;border-left:1.4px solid #55688a"></span><span class="g" style="grid-template-columns:repeat(8,auto)"><span>&minus;2</span><span>1</span><span><span</span><span>class="frac"><span</span><span>class="n">3</span><span</span><span>class="d">2</span></span></span><span>&minus;<span</span><span>class="frac"><span</span><span>class="n">1</span><span</span><span>class="d">2</span></span></span></span><span class="br r"></span></span></div>
+<p class="res">A<sup>&minus;1</sup> = <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(8,auto)"><span>&minus;2</span><span>1</span><span><span</span><span>class="frac"><span</span><span>class="n">3</span><span</span><span>class="d">2</span></span></span><span>&minus;<span</span><span>class="frac"><span</span><span>class="n">1</span><span</span><span>class="d">2</span></span></span></span><span class="br r"></span></span></p>
+<p class="note">Same answer as the 2&times;2 formula would give: <span class="m">det(A) = &minus;2</span> and <span class="m"><span class="frac"><span class="n">1</span><span class="d">&minus;2</span></span> <span class="mat"><span class="br l"></span><span class="g" style="grid-template-columns:repeat(2,auto)"><span>4</span><span>&minus;2</span><span>&minus;3</span><span>1</span></span><span class="br r"></span></span></span> is the matrix above.</p></div>
+  </article>
+  <nav class="secnav"><a href="section-3.html">&#8592; Section 3</a><span class="sp"></span><a href="section-5.html">Section 5 &#8594;</a></nav>
+</main>
+<footer><div class="wrap"><span>Study Hub &middot; ALPHA &middot; <b>FCI Luxor University</b></span><span>Linear Algebra &middot; Section 4</span></div></footer>
+</body>
+</html>

@@ -1,0 +1,162 @@
+/* Linear Algebra practice - built on assets/style.css tokens */
+.pcard-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));padding-bottom:34px}
+.pcard{position:relative;display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--line);border-radius:22px;
+  padding:24px 22px 20px;background:linear-gradient(150deg,#14203a,#0f182a);overflow:hidden;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.pcard:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent 70%)}
+.pcard .glow{position:absolute;width:210px;height:210px;border-radius:50%;background:var(--accent);filter:blur(74px);opacity:.10;right:-80px;top:-90px;transition:opacity .25s}
+.pcard:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 26px 60px #0007}
+.pcard:hover .glow{opacity:.2}
+.pcard .ar{font-size:clamp(21px,4vw,26px);font-weight:900;letter-spacing:-.02em;margin:0;direction:rtl;text-align:right;line-height:1.35}
+.pcard .en{margin:8px 0 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);font-weight:800}
+.pcard p.d{margin:14px 0 0;font-size:13px;color:var(--muted);line-height:1.75;direction:rtl;text-align:right}
+.pcard .go{margin-top:auto;padding-top:18px;display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:#8fa0bd;font-weight:700;border-top:1px solid #1e2c44;margin-top:18px}
+.pcard .arrow{width:32px;height:32px;flex:0 0 32px;border-radius:50%;border:1px solid #2b3f5f;display:grid;place-items:center;color:var(--accent);font-size:14px;background:#0e1829;transition:.2s}
+.pcard:hover .arrow{background:var(--accent);color:#061322;border-color:transparent}
+
+/* picker + score */
+.picker{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 14px}
+.picker button{flex:0 0 auto;cursor:pointer;font:inherit;font-size:12px;font-weight:700;color:#b9c8e2;background:#0f1a2d;
+  border:1px solid #2b3f5f;border-radius:999px;padding:9px 14px;transition:.16s;white-space:nowrap}
+.picker button:hover{border-color:#3d5880;color:#fff}
+.picker button[aria-pressed="true"]{background:linear-gradient(135deg,var(--cyan),#4cc9dd);color:#06121f;border-color:transparent;box-shadow:0 8px 22px #5ee7f733}
+@media (max-width:640px){.picker{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}}
+.scorebar{position:sticky;top:62px;z-index:15;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:10px 14px;margin:0 0 18px;border:1px solid var(--line);border-radius:14px;
+  background:#0b1524ee;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.scorebar .s{font-size:12px;font-weight:800;color:#cfe0f5}
+.scorebar .s b{color:var(--cyan)}
+.scorebar .bar{flex:1;min-width:90px;height:6px;border-radius:999px;background:#1a2942;overflow:hidden}
+.scorebar .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),#a78bfa);transition:width .25s}
+
+/* questions */
+.qlist{display:grid;gap:14px;padding-bottom:30px}
+.qcard{border:1px solid var(--line);border-radius:18px;background:linear-gradient(150deg,#131f35,#0e1729);padding:18px 18px 16px}
+.qcard .qh{display:flex;gap:10px;align-items:baseline;margin:0 0 12px}
+.qcard .qn{flex:0 0 auto;font-size:10.5px;font-weight:900;letter-spacing:.1em;color:var(--cyan);border:1px solid #2b3f5f;
+  border-radius:8px;padding:4px 8px;background:#0d1728}
+.qcard .qt{margin:0;font-size:14.5px;line-height:1.6;color:#eaf0ff;font-weight:600}
+.qcard .qsub{margin:8px 0 0;font-size:11px;color:#7d8ca8;letter-spacing:.04em}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;cursor:pointer;font:inherit;font-size:13.5px;
+  line-height:1.5;color:#d7e0f2;background:#0d1728;border:1px solid #24324a;border-radius:12px;padding:11px 13px;transition:.15s}
+.opt:hover:not(:disabled){border-color:#3d5880;background:#122036}
+.opt:disabled{cursor:default}
+.opt .k{flex:0 0 20px;height:20px;border-radius:6px;background:#1a2942;color:#9fb0cc;display:grid;place-items:center;
+  font-size:10.5px;font-weight:900;margin-top:1px}
+.opt.is-right{border-color:#3ddc97;background:#0f2a22}
+.opt.is-right .k{background:#3ddc97;color:#04231a}
+.opt.is-wrong{border-color:#fb7185;background:#2a1218}
+.opt.is-wrong .k{background:#fb7185;color:#2a0a10}
+.opt.is-dim{opacity:.55}
+.why{margin:12px 0 0;font-size:12.5px;line-height:1.65;color:#b9c8e2;border-left:2px solid #2f4668;padding:2px 0 2px 12px}
+.why b{color:#eaf0ff}
+.tag{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;border-radius:7px;padding:3px 7px;margin-left:8px;vertical-align:middle}
+.tag.ok{background:#0f2a22;color:#7ff0c0;border:1px solid #2c6b53}
+.tag.no{background:#2a1218;color:#ffb3bf;border:1px solid #6b2c38}
+.btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:inherit;font-size:12.5px;font-weight:800;letter-spacing:.02em;
+  color:#06121f;background:linear-gradient(135deg,var(--cyan),#4cc9dd);border:0;border-radius:11px;padding:11px 16px;transition:.16s}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn.ghost{background:#0f1a2d;color:#cfe0f5;border:1px solid #2b3f5f}
+.btn.ghost:hover{border-color:var(--cyan);color:#fff;transform:none;filter:none}
+.sol{margin-top:12px;border:1px solid #24324a;border-radius:14px;background:#0b1424;padding:14px 16px}
+.sol[hidden]{display:none}
+.sol h4{margin:0 0 10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);font-weight:900}
+.sol p{margin:0 0 10px;font-size:13px;line-height:1.75;color:#cfd9ea}
+.sol p:last-child{margin-bottom:0}
+.sol .step{display:grid;grid-template-columns:auto 1fr;gap:10px;margin:0 0 9px;align-items:start}
+.sol .step .n{font-size:10.5px;font-weight:900;color:#8fa0bd;border:1px solid #2b3f5f;border-radius:6px;padding:2px 6px;height:20px}
+.sol .ans{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#0f2a22;border:1px solid #2c6b53;color:#c9ffe6;font-weight:800;font-size:13px}
+.sol .note{margin:10px 0 0;font-size:12px;color:#9daac3;font-style:normal}
+.dochead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:6px 0 16px}
+.dochead h2{margin:0;font-size:clamp(18px,3.4vw,23px);font-weight:900;letter-spacing:-.02em}
+.dochead .meta{font-size:11px;color:#8090ad;letter-spacing:.1em;font-weight:800;text-transform:uppercase}
+.sechead{display:flex;align-items:center;gap:10px;margin:22px 0 12px}
+.sechead h3{margin:0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#9fb0cc;font-weight:900}
+.sechead .line{flex:1;height:1px;background:linear-gradient(90deg,#24324a,transparent)}
+
+/* ---------- maths ---------- */
+.m{font-family:"Cambria Math","Latin Modern Math",Cambria,"Times New Roman",serif;font-size:1.06em;letter-spacing:.01em;white-space:nowrap}
+.m i{font-style:italic}
+.mtext{font-family:Inter,system-ui,sans-serif;font-style:normal;font-size:.86em;color:#b9c8e2}
+.frac{display:inline-flex;flex-direction:column;vertical-align:-.55em;text-align:center;margin:0 .18em;line-height:1.18}
+.frac>.n{padding:0 .28em;border-bottom:1.3px solid currentColor}
+.frac>.d{padding:0 .28em}
+.mat{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 .22em;gap:2px}
+.mat .br{width:7px;border:1.4px solid currentColor;flex:0 0 7px}
+.mat .br.l{border-right:0}
+.mat .br.r{border-left:0}
+.mat .br.bar{border:0;border-left:1.4px solid currentColor;width:0;flex:0 0 0}
+.mat .br.bar2{border:0;border-right:1.4px solid currentColor;width:0;flex:0 0 0}
+.mat .g{display:grid;gap:2px 14px;padding:5px 8px;align-items:center;justify-items:center;font-family:"Cambria Math",Cambria,"Times New Roman",serif}
+.mat .g>span{padding:0 1px}
+.mat .g .sep{width:1px;background:#4b5f80;align-self:stretch;justify-self:center}
+.mvec{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 .15em}
+.mblock{overflow-x:auto;overflow-y:hidden;padding:2px 0 6px;margin:8px 0}
+.eq{display:block;text-align:left;font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-size:15px;line-height:2.05;color:#e7eefc}
+.eq .lbl{display:inline-block;min-width:2.6em;color:#7d8ca8;font-size:12px;font-family:Inter,system-ui,sans-serif}
+.eq .op{color:#9fb0cc;padding:0 .35em}
+
+/* ---------- lesson pages ---------- */
+.lesson{padding-bottom:40px;max-width:900px}
+.lesson h2{font-size:clamp(18px,3vw,23px);font-weight:900;letter-spacing:-.02em;margin:34px 0 12px;padding-top:8px;border-top:1px solid #1e2c44}
+.lesson h2:first-of-type{border-top:0;padding-top:0;margin-top:8px}
+.lesson h2 .n{color:var(--cyan);font-size:12px;letter-spacing:.16em;display:block;margin-bottom:6px;text-transform:uppercase}
+.lesson h3{font-size:15px;font-weight:800;margin:22px 0 8px;color:#eaf0ff}
+.lesson p{font-size:14px;line-height:1.8;color:#c8d4e8;margin:0 0 12px}
+.lesson ul,.lesson ol{margin:0 0 14px;padding-left:22px;color:#c8d4e8;font-size:14px;line-height:1.8}
+.lesson li{margin:4px 0}
+.lesson b,.lesson strong{color:#fff}
+.box{border:1px solid #24324a;border-radius:14px;padding:15px 16px;margin:14px 0;background:#0d1728}
+.box .bt{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:900;color:var(--cyan);margin:0 0 8px}
+.box.def{border-left:3px solid var(--cyan)}
+.box.thm{border-left:3px solid var(--violet)}
+.box.warn{border-left:3px solid var(--pink)}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.ex{border:1px solid #2a3b57;border-radius:14px;background:linear-gradient(150deg,#121e33,#0c1526);padding:16px;margin:16px 0}
+.ex .exh{display:flex;gap:9px;align-items:baseline;margin:0 0 10px}
+.ex .exh .tag2{flex:0 0 auto;font-size:10px;font-weight:900;letter-spacing:.1em;color:#06121f;background:var(--cyan);border-radius:6px;padding:3px 7px}
+.ex .exh b{font-size:13.5px;color:#fff}
+.ex p{font-size:13.5px;margin:0 0 9px}
+.ex p:last-child{margin-bottom:0}
+.ex .res{margin:12px 0 0;padding:9px 12px;border-radius:10px;background:#0f2a22;border:1px solid #2c6b53;color:#c9ffe6;font-weight:800;font-size:13px}
+.figure{margin:16px 0;border:1px solid #24324a;border-radius:14px;padding:12px;background:#0b1424}
+.figure svg{display:block;width:100%;height:auto}
+.figure .cap{margin:8px 0 0;font-size:11.5px;color:#7d8ca8;text-align:center}
+.seclist{display:grid;gap:10px;padding-bottom:30px}
+.scard{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-decoration:none;
+  padding:15px 16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(150deg,#131f35,#0e1729);transition:.18s}
+.scard:hover{border-color:var(--accent);transform:translateY(-2px);background:linear-gradient(150deg,#16243d,#101a2d)}
+.scard .num{width:44px;height:44px;flex:0 0 44px;border-radius:13px;display:grid;place-items:center;font-weight:900;font-size:15px;
+  background:#152139;border:1px solid #23344f;color:#cfe0f7;transition:.18s}
+.scard:hover .num{background:var(--accent);color:#061322;border-color:transparent}
+.scard .t b{display:block;font-size:14.5px;font-weight:800;line-height:1.35}
+.scard .t span{display:block;font-size:11.5px;color:#8fa0bd;margin-top:4px;line-height:1.5}
+.scard .go{color:#5f7090;font-size:16px}
+.scard:hover .go{color:var(--accent)}
+.secnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 0 30px;border-top:1px solid #1e2c44;margin-top:10px}
+.secnav a{text-decoration:none;color:#b9c8e2;font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:#111c30}
+.secnav a:hover{border-color:var(--cyan);color:#fff}
+.secnav .sp{flex:1}
+@media (max-width:640px){
+  .scorebar{top:56px;gap:8px;padding:9px 11px}
+  .scorebar .s{font-size:11px}
+  .qcard{padding:15px 14px 14px;border-radius:16px}
+  .qcard .qt{font-size:13.5px}
+  .opt{font-size:12.8px;padding:10px 11px}
+  .pcard{padding:20px 18px 18px}
+  .lesson p,.lesson ul,.lesson ol{font-size:13.5px}
+  .eq{font-size:13.5px}
+  .scard{grid-template-columns:auto 1fr;padding:13px 14px;gap:12px}
+  .scard .go{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .pcard:hover,.scard:hover{transform:none}
+}
+
+/* tables inside lessons */
+.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;display:block;overflow-x:auto}
+.tbl th,.tbl td{border:1px solid #24324a;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.6}
+.tbl th{background:#111c30;color:#9fb0cc;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.tbl td{color:#c8d4e8}
