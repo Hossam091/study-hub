@@ -1,0 +1,15 @@
+/* Practice landing cards - built on assets/style.css tokens (same block as se.css) */
+.pcard-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));padding-bottom:34px}
+.pcard{position:relative;display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--line);border-radius:22px;
+  padding:24px 22px 20px;background:linear-gradient(150deg,#14203a,#0f182a);overflow:hidden;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.pcard:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent 70%)}
+.pcard .glow{position:absolute;width:210px;height:210px;border-radius:50%;background:var(--accent);filter:blur(74px);opacity:.10;right:-80px;top:-90px;transition:opacity .25s}
+.pcard:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 26px 60px #0007}
+.pcard:hover .glow{opacity:.2}
+.pcard .ar{font-size:clamp(21px,4vw,26px);font-weight:900;letter-spacing:-.02em;margin:0;direction:rtl;text-align:right;line-height:1.35}
+.pcard .en{margin:8px 0 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);font-weight:800}
+.pcard p.d{margin:14px 0 0;font-size:13px;color:var(--muted);line-height:1.75;direction:rtl;text-align:right}
+.pcard .go{margin-top:auto;padding-top:18px;display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:#8fa0bd;font-weight:700;border-top:1px solid #1e2c44;margin-top:18px}
+.pcard .arrow{width:32px;height:32px;flex:0 0 32px;border-radius:50%;border:1px solid #2b3f5f;display:grid;place-items:center;color:var(--accent);font-size:14px;background:#0e1829;transition:.2s}
+.pcard:hover .arrow{background:var(--accent);color:#061322;border-color:transparent}
