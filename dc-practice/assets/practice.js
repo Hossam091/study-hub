@@ -162,6 +162,11 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
+  window.addEventListener("hashchange", function () {
+    var id = (location.hash || "").replace("#", "");
+    if (id && (!current || id !== current.id) && DOCS.some(function (d) { return d.id === id; })) render(id);
+  });
+
   var start = (location.hash || "").replace("#", "");
   render(DOCS.some(function (d) { return d.id === start; }) ? start : DOCS[0].id);
 })();
