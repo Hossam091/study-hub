@@ -51,14 +51,14 @@ body.leaving main,body.leaving .top,body.leaving footer{opacity:.22;transform:sc
   background:linear-gradient(90deg,var(--cyan),var(--violet));transform:scaleX(0);transform-origin:left;
   transition:transform .4s var(--ease-spring)}
 .brand:hover:after{transform:scaleX(1)}
-.logo{position:relative;overflow:hidden;animation:logobreathe 3.8s ease-in-out infinite}
-.logo:after{content:"";position:absolute;inset:-45%;mix-blend-mode:screen;opacity:.5;
-  background:linear-gradient(115deg,transparent 42%,#ffffffcc 50%,transparent 58%);background-size:220% 100%;
-  animation:logosheen 4.4s linear infinite}
+.logo{position:relative;overflow:hidden;
+  background:linear-gradient(120deg,var(--cyan),#7aa7ff,var(--violet),var(--cyan));
+  background-size:260% 100%;
+  animation:logobreathe 3.8s ease-in-out infinite,logoshift 7.5s ease-in-out infinite alternate}
+@keyframes logoshift{from{background-position:0% 50%}to{background-position:100% 50%}}
 @keyframes logobreathe{
   0%,100%{box-shadow:0 8px 24px #5ee7f733,0 0 0 0 #5ee7f71f}
   50%{box-shadow:0 8px 32px #5ee7f766,0 0 22px 2px #a78bfa44}}
-@keyframes logosheen{from{background-position:190% 0}to{background-position:-90% 0}}
 .topmeta{position:relative}
 .topmeta:after{content:"";position:absolute;right:0;bottom:-6px;height:1.5px;width:100%;border-radius:2px;
   background:linear-gradient(90deg,transparent,var(--cyan));transform:scaleX(0);transform-origin:right;
