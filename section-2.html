@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4efec">
+<title>خطة المذاكرة · سكشن ٢ · من ١٦ ديسمبر لـ ١٧ يناير</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --ground: #f4efec;
+    --page: #ffffff;
+    --ink: #251f21;
+    --ink-2: #585254;
+    --ink-3: #9a9495;
+    --line: #eae9ea;
+    --teal: #73a89a;
+    --teal-deep: #3f7266;
+    --sand: #f0e8e3;
+    --red: #d8454f;
+    --radius: 24px;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", "Noto Kufi Arabic", "Noto Naskh Arabic", "Geeza Pro", Tahoma, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; color-scheme: light; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, p, ul, li { margin: 0; padding: 0; }
+  button { font-family: inherit; }
+
+  /* sticky progress */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 0;
+    background: rgba(244, 239, 236, 0.93);
+    -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid rgba(37, 31, 33, 0.07);
+  }
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 11px 18px 12px;
+  }
+  .topbar-title { font-size: 13.5px; font-weight: 700; letter-spacing: 0; }
+  .topbar-pct {
+    margin-inline-start: auto;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--teal-deep);
+    font-variant-numeric: tabular-nums;
+  }
+  .topbar-bar {
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 2px;
+    background: transparent;
+    display: block;
+  }
+  .topbar-fill {
+    display: block;
+    height: 2px;
+    width: 0;
+    background: var(--teal);
+    transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 16px 14px 48px; }
+
+  /* hero */
+  .hero {
+    background: var(--page);
+    border-radius: var(--radius);
+    padding: 24px 20px 20px;
+    box-shadow: 0 1px 2px rgba(37, 31, 33, 0.05), 0 18px 40px -28px rgba(37, 31, 33, 0.4);
+  }
+  .kicker {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-3);
+    letter-spacing: 0.01em;
+  }
+  h1 {
+    font-size: clamp(27px, 7.6vw, 38px);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    margin: 6px 0 10px;
+  }
+  .lede { font-size: 14.5px; line-height: 1.75; color: var(--ink-2); }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 20px 0 16px;
+  }
+  .stat {
+    background: var(--sand);
+    border-radius: 16px;
+    padding: 12px 6px 11px;
+    text-align: center;
+  }
+  .stat-num {
+    display: block;
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .stat-num.is-word { font-size: 16px; padding: 4px 0 1px; }
+  .stat-label { display: block; font-size: 11.5px; color: var(--ink-2); margin-top: 3px; line-height: 1.4; }
+
+  .bar { height: 10px; border-radius: 99px; background: #eeeceb; overflow: hidden; }
+  .bar-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 99px;
+    background: var(--teal);
+    transition: width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .bar-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 9px;
+    font-size: 13px;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .bar-line b { color: var(--ink); font-weight: 700; }
+
+  /* section heads */
+  .sec { display: flex; align-items: baseline; gap: 10px; margin: 30px 2px 10px; }
+  .sec h2 { font-size: 16.5px; font-weight: 800; letter-spacing: -0.01em; }
+  .sec-note { margin-inline-start: auto; font-size: 12px; color: var(--ink-3); }
+
+  /* exams */
+  .exams { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  @media (min-width: 380px) { .exams { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 620px) { .exams { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .exam {
+    position: relative;
+    background: var(--page);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px 14px 12px 12px;
+    overflow: hidden;
+  }
+  .exam::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 4px;
+    background: var(--ink);
+  }
+  .exams-sub {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin: 12px 2px 0;
+  }
+  .exams-sub:first-child { margin-top: 0; }
+  .exams-sub b { font-size: 13px; font-weight: 700; }
+  .exams-sub span { font-size: 11.5px; color: var(--ink-3); }
+  .exams-note {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--ink-2);
+    background: var(--sand);
+    border-radius: 12px;
+    padding: 9px 12px;
+  }
+  .exam-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
+  .exam-room { font-size: 12px; color: var(--ink-3); }
+  .chip-oral { background: var(--ink); color: #fff; }
+  .chip-prac { background: var(--teal); color: #fff; }
+  .chip-written { background: var(--sand); color: var(--ink-2); }
+  .exam-day { font-size: 12px; font-weight: 700; color: var(--ink-2); }
+  .exam-name { font-size: 14.5px; font-weight: 700; line-height: 1.45; margin-top: 2px; }
+  .exam-time { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+
+  /* weeks + day rows */
+  .week { margin-top: 18px; }
+  .week:first-child { margin-top: 0; }
+  .week-head { display: flex; align-items: baseline; gap: 8px; padding: 0 4px 7px; }
+  .week-title { font-size: 14px; font-weight: 800; }
+  .week-range { font-size: 12px; color: var(--ink-3); }
+  .week-count {
+    margin-inline-start: auto;
+    font-size: 12px;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .days {
+    list-style: none;
+    background: var(--page);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(37, 31, 33, 0.05), 0 14px 30px -26px rgba(37, 31, 33, 0.5);
+  }
+  .days li + li { border-top: 1px solid var(--line); }
+  .day {
+    display: flex;
+    gap: 11px;
+    width: 100%;
+    align-items: flex-start;
+    padding: 13px 14px;
+    background: none;
+    border: 0;
+    text-align: start;
+    color: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s ease;
+  }
+  .day:hover { background: #fbfaf9; }
+  .day:active { background: #f6f3f1; }
+  .day:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; }
+  .day.is-exam { box-shadow: inset 4px 0 0 var(--ink); background: #faf7f5; }
+  .tick {
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    margin-top: 1px;
+    border-radius: 50%;
+    border: 1.5px solid #d3ced0;
+    display: grid;
+    place-items: center;
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+  .tick svg { width: 13px; height: 13px; opacity: 0; transform: scale(0.5); transition: opacity 0.18s ease, transform 0.18s ease; }
+  .day[aria-pressed="true"] .tick { background: var(--teal); border-color: var(--teal); }
+  .day[aria-pressed="true"] .tick svg { opacity: 1; transform: scale(1); }
+  .day-body { flex: 1 1 auto; min-width: 0; }
+  .day-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .date { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .chip {
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.6;
+    padding: 1px 7px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+  .chip-exam { background: var(--ink); color: #fff; }
+  .chip-rev { background: var(--sand); color: var(--ink-2); }
+  .chip-hw { background: #eaf1ef; color: var(--teal-deep); }
+  .chip-today { background: var(--teal); color: #fff; }
+  .study { display: block; font-size: 15px; font-weight: 700; line-height: 1.55; margin-top: 3px; }
+  .note { display: block; font-size: 12.5px; line-height: 1.65; color: var(--ink-2); margin-top: 3px; }
+  .day[aria-pressed="true"] .study { color: var(--ink-3); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .day[aria-pressed="true"] .note { color: #b3aeae; }
+
+  /* code card */
+  .code-card {
+    margin-top: 30px;
+    background: var(--page);
+    border-radius: 20px;
+    padding: 18px 16px;
+    box-shadow: 0 1px 2px rgba(37, 31, 33, 0.05), 0 14px 30px -26px rgba(37, 31, 33, 0.5);
+  }
+  .code-title { font-size: 15px; font-weight: 800; }
+  .code-hint { font-size: 12.5px; line-height: 1.7; color: var(--ink-2); margin-top: 4px; }
+  .code-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--sand);
+    border-radius: 14px;
+    padding: 8px 10px 8px 8px;
+    margin-top: 12px;
+  }
+  .code-val {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14.5px;
+    letter-spacing: 0.04em;
+    direction: ltr;
+    text-align: start;
+    overflow-wrap: anywhere;
+    color: var(--ink);
+  }
+  .btn {
+    border: 0;
+    border-radius: 99px;
+    padding: 10px 16px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .btn-primary { background: var(--ink); color: #fff; }
+  .btn-quiet { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+  .btn-block { display: block; width: 100%; }
+  .code-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .btn[hidden] { display: none; }
+  .fine { font-size: 11.5px; line-height: 1.7; color: var(--ink-3); margin-top: 10px; }
+
+  .foot { margin: 26px 4px 0; font-size: 11.5px; line-height: 1.8; color: var(--ink-3); }
+
+  /* first-run sheet */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(37, 31, 33, 0.42);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+    animation: fade 0.2s ease;
+  }
+  .overlay[hidden] { display: none; }
+  @media (min-width: 560px) { .overlay { align-items: center; padding: 24px; } }
+  .sheet {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background: var(--page);
+    border-radius: 26px 26px 0 0;
+    padding: 24px 20px calc(22px + env(safe-area-inset-bottom));
+    box-shadow: 0 -10px 50px rgba(0, 0, 0, 0.22);
+    animation: rise 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @media (min-width: 560px) { .sheet { border-radius: 26px; } }
+  .sheet h2 { font-size: 21px; font-weight: 800; letter-spacing: -0.01em; }
+  .sheet-lede { font-size: 13.5px; line-height: 1.75; color: var(--ink-2); margin-top: 7px; }
+  .field-label { display: block; font-size: 12px; font-weight: 700; color: var(--ink-2); margin: 16px 0 6px; }
+  .input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: #fbfaf9;
+    color: var(--ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 16px;
+    letter-spacing: 0.05em;
+    direction: ltr;
+    text-align: start;
+  }
+  .input::placeholder { color: #bdb8b9; letter-spacing: 0.05em; }
+  .input:focus { outline: 2px solid var(--teal); outline-offset: 1px; border-color: transparent; }
+  .err { font-size: 12.5px; color: var(--red); margin-top: 7px; }
+  #useCode { margin-top: 14px; }
+  .or { display: flex; align-items: center; gap: 12px; margin: 14px 0; font-size: 11.5px; color: var(--ink-3); }
+  .or::before, .or::after { content: ""; flex: 1 1 auto; height: 1px; background: var(--line); }
+  .sheet-close {
+    position: absolute;
+    top: 12px;
+    inset-inline-end: 12px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--sand);
+    color: var(--ink-2);
+    font-size: 19px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .toast {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 22px;
+    margin: 0 auto;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    padding: 10px 18px;
+    border-radius: 99px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 70;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes rise { from { transform: translateY(16px); opacity: 0.6; } to { transform: translateY(0); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="topbar-title">خطة المذاكرة</span>
+    <span class="topbar-pct" id="topPct">٠٪</span>
+  </div>
+  <span class="topbar-bar"><span class="topbar-fill" id="topFill"></span></span>
+</div>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">من ١٦ ديسمبر لـ ١٧ يناير · ٣٣ يوم</p>
+    <h1>خطة المذاكرة</h1>
+    <p class="lede">الخطة ماشية على جدول سكشن ٢ الرسمي: العملي والشفوي من ٢٢ لـ ٢٨ ديسمبر، وبعدهم التحضير للتحريري في يناير. اليوم اللي قبله مراجعة مش محتوى جديد، و٣ محاضرات في اليوم كفاية. علّم على اليوم اللي خلصته، وتقدمك محفوظ على الجهاز.</p>
+    <div class="stats">
+      <div class="stat"><span class="stat-num" id="statDone">٠</span><span class="stat-label">يوم خلصت</span></div>
+      <div class="stat"><span class="stat-num" id="statLeft">٣٣</span><span class="stat-label">يوم فاضل</span></div>
+      <div class="stat"><span class="stat-num" id="statExam">—</span><span class="stat-label" id="statExamLabel">يوم على أول امتحان</span></div>
+    </div>
+    <div class="bar" id="heroBar" role="progressbar" aria-valuemin="0" aria-valuemax="33" aria-valuenow="0" aria-label="التقدم في الجدول">
+      <span class="bar-fill" id="heroFill"></span>
+    </div>
+    <p class="bar-line"><span id="barLine">لسه مبدأتش</span><span id="barPct">٠٪</span></p>
+  </section>
+
+  <div class="sec"><h2>أيام الامتحانات</h2><span class="sec-note">جدول سكشن ٢ الرسمي</span></div>
+  <div class="exams" id="exams"></div>
+
+  <div class="sec"><h2>الجدول يوم بيوم</h2><span class="sec-note">دوس على اليوم لما تخلصه</span></div>
+  <div id="weeks"></div>
+
+  <section class="code-card">
+    <h2 class="code-title">كود التقدم</h2>
+    <p class="code-hint">نسخة من تقدمك كله. التزامن شغال لوحده بين أجهزتك، والكود ده احتياطي لو النت قطع أو لو حبيت تفتح تقدمك على جهاز تاني.</p>
+    <div class="code-box">
+      <code class="code-val" id="codeVal">—</code>
+      <button class="btn btn-primary" id="copyBtn" type="button">انسخ</button>
+    </div>
+    <div class="code-actions">
+      <button class="btn btn-quiet" id="importBtn" type="button">استورد كود</button>
+      <button class="btn btn-quiet" id="resetBtn" type="button">ابدأ من الأول</button>
+    </div>
+    <p class="fine" id="syncLine">متزامن بين أجهزتك لوحدها.</p>
+    <p class="fine" id="storageNote" hidden>المتصفح ده مش بيسمح بالحفظ التلقائي، فاحتفظ بالكود ده لو هتقفل الصفحة.</p>
+  </section>
+
+  <p class="foot">الجدول مبني على خطة المذاكرة من ١٦ ديسمبر ٢٠٢٦ لـ ١٧ يناير ٢٠٢٧. علّم على اليوم اللي خلصته، والتقدم بيتزامن لوحده بين أجهزتك.</p>
+</main>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-describedby="sheetLede">
+    <button class="sheet-close" id="sheetClose" type="button" aria-label="إغلاق" hidden>&times;</button>
+    <h2 id="sheetTitle">عندك كود من قبل؟</h2>
+    <p class="sheet-lede" id="sheetLede">لو فتحت الجدول ده على جهاز تاني، أو حد بعتلك كود، الصقه هنا وهيرجع تقدمك زي ما هو.</p>
+    <label class="field-label" for="codeInput">الكود</label>
+    <input class="input" id="codeInput" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="SP1-XXXXXXXXXXXX" dir="ltr">
+    <p class="err" id="codeErr" role="alert" hidden>الكود ده مش مظبوط. راجع الحروف وجرب تاني.</p>
+    <button class="btn btn-primary btn-block" id="useCode" type="button">افتح بالكود</button>
+    <p class="or"><span>أو</span></p>
+    <button class="btn btn-quiet btn-block" id="startFresh" type="button">أبدأ من الأول</button>
+    <p class="fine">لو بدأت من الأول، هيتعملك كود جديد تقدر تنقله لجهاز تاني في أي وقت.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const EXAMS = [
+  {"iso": "2026-12-22", "wd": "الثلاثاء", "date": "٢٢ ديسمبر", "subject": "رياضيات متقطعة", "kind": "oral", "time": "٩–١٠ الصبح", "room": "قاعة ١"},
+  {"iso": "2026-12-23", "wd": "الأربعاء", "date": "٢٣ ديسمبر", "subject": "الجبر الخطي", "kind": "oral", "time": "٩–١٠ الصبح", "room": "قاعة ١"},
+  {"iso": "2026-12-24", "wd": "الخميس", "date": "٢٤ ديسمبر", "subject": "هياكل البيانات والخوارزميات", "kind": "practical", "time": "٩–١٠ الصبح", "room": "معمل 1A"},
+  {"iso": "2026-12-24", "wd": "الخميس", "date": "٢٤ ديسمبر", "subject": "هياكل البيانات والخوارزميات", "kind": "oral", "time": "١٢–١ الضهر", "room": "قاعة ١"},
+  {"iso": "2026-12-26", "wd": "السبت", "date": "٢٦ ديسمبر", "subject": "تنظيم وبناء الحاسبات", "kind": "oral", "time": "٩–١٠ الصبح", "room": "قاعة ١"},
+  {"iso": "2026-12-26", "wd": "السبت", "date": "٢٦ ديسمبر", "subject": "تنظيم وبناء الحاسبات", "kind": "practical", "time": "١١–١٢ الصبح", "room": "معمل 1A"},
+  {"iso": "2026-12-27", "wd": "الأحد", "date": "٢٧ ديسمبر", "subject": "تراسل البيانات", "kind": "oral", "time": "٤–٥ العصر", "room": "قاعة ١"},
+  {"iso": "2026-12-28", "wd": "الاثنين", "date": "٢٨ ديسمبر", "subject": "هندسة البرمجيات", "kind": "oral", "time": "٩–١٠ الصبح", "room": "قاعة ١"},
+  {"iso": "2026-12-28", "wd": "الاثنين", "date": "٢٨ ديسمبر", "subject": "هندسة البرمجيات", "kind": "practical", "time": "١١–١٢ الصبح", "room": "معمل 1A"},
+  {"iso": "2027-01-03", "wd": "الأحد", "date": "٣ يناير", "subject": "هندسة البرمجيات", "kind": "written", "time": "١٠ الصبح", "room": ""},
+  {"iso": "2027-01-05", "wd": "الثلاثاء", "date": "٥ يناير", "subject": "الجبر الخطي", "kind": "written", "time": "١٠ الصبح", "room": ""},
+  {"iso": "2027-01-10", "wd": "الأحد", "date": "١٠ يناير", "subject": "تنظيم وبناء الحاسبات", "kind": "written", "time": "١٠ الصبح", "room": ""},
+  {"iso": "2027-01-12", "wd": "الثلاثاء", "date": "١٢ يناير", "subject": "الرياضيات المتقطعة", "kind": "written", "time": "١٠ الصبح", "room": ""},
+  {"iso": "2027-01-14", "wd": "الخميس", "date": "١٤ يناير", "subject": "تراسل بيانات", "kind": "written", "time": "١٠ الصبح", "room": ""},
+  {"iso": "2027-01-17", "wd": "الأحد", "date": "١٧ يناير", "subject": "هياكل البيانات والخوارزميات", "kind": "written", "time": "١٠ الصبح", "room": ""},
+];
+
+const DAYS = [
+  {"id": "d01", "iso": "2026-12-16", "wd": "الأربعاء", "date": "١٦ ديسمبر", "type": "homework", "study": "تسليم Task7&8 و Task9، شيت ٤.١ لحد ٤.٦", "note": "واجب النهاردة مش مذاكرة. سلّم قبل ١١:٥٩ بالليل، وبعدها نام."},
+  {"id": "d02", "iso": "2026-12-17", "wd": "الخميس", "date": "١٧ ديسمبر", "type": "study", "study": "رياضيات متقطعة: محاضرات ١–٣ (المنطق والجمل)", "note": "الشفوي يوم ٢٢، فالمادة دي الأولوية. ساعتين ونص كفاية: محاضرة، ربع ساعة تلخيص، وبعدها ٥ مسائل."},
+  {"id": "d03", "iso": "2026-12-18", "wd": "الجمعة", "date": "١٨ ديسمبر", "type": "study", "study": "جبر خطي: محاضرات ١–٤ (المعادلات والمصفوفات)", "note": "بالتناوب مع الرياضيات المتقطعة عشان مفيش مادة تبرد. ساعة مراجعة خفيفة لمادة تانية بعد الضهر."},
+  {"id": "d04", "iso": "2026-12-19", "wd": "السبت", "date": "١٩ ديسمبر", "type": "study", "study": "رياضيات متقطعة: محاضرات ٤–٦ (الاستنتاج والمجموعات)", "note": "شيت ٥ و٦ هما المراجعة الحقيقية. حلّ ٣ مسائل من كل نوع بإيدك."},
+  {"id": "d05", "iso": "2026-12-20", "wd": "الأحد", "date": "٢٠ ديسمبر", "type": "study", "study": "جبر خطي: محاضرات ٥–٧ (المحددات والمعكوس)", "note": "مسائل المحددات بتتكرر في الشفوي، حلها ورقة وقلم مش بعينك."},
+  {"id": "d06", "iso": "2026-12-21", "wd": "الاثنين", "date": "٢١ ديسمبر", "type": "revision", "study": "رياضيات متقطعة: محاضرات ٧–٩، ومراجعة كاملة من الملخصات", "note": "بكرة الشفوي الصبح. بالليل مفيش حاجة جديدة خالص: ملخصات وتمارين، ونام بدري."},
+  {"id": "d07", "iso": "2026-12-22", "wd": "الثلاثاء", "date": "٢٢ ديسمبر", "type": "exam", "subject": "رياضيات متقطعة", "study": "رياضيات متقطعة، شفوي ٩–١٠ الصبح، قاعة ١", "note": "بعد الضهر جبر خطي بس. متفتحش مادة تانية."},
+  {"id": "d08", "iso": "2026-12-23", "wd": "الأربعاء", "date": "٢٣ ديسمبر", "type": "exam", "subject": "الجبر الخطي", "study": "الجبر الخطي، شفوي ٩–١٠ الصبح، قاعة ١", "note": "بعد الضهر مراجعة هياكل البيانات قبل العملي والشفوي بكرة."},
+  {"id": "d09", "iso": "2026-12-24", "wd": "الخميس", "date": "٢٤ ديسمبر", "type": "exam", "subject": "هياكل البيانات والخوارزميات", "study": "هياكل البيانات: عملي ٩–١٠ (معمل 1A)، وشفوي ١٢–١ الضهر (قاعة ١)", "note": "بين الاتنين ساعة فاضية، راجع فيها الـ traces بس. بعد الضهر راحة كاملة."},
+  {"id": "d10", "iso": "2026-12-25", "wd": "الجمعة", "date": "٢٥ ديسمبر", "type": "study", "study": "تنظيم وبناء الحاسبات: المراجعة المركزة (محاضرات ١–٦)", "note": "بكرة شفوي وعملي. ركّز على الحساب والـ addressing، مش الحفظ."},
+  {"id": "d11", "iso": "2026-12-26", "wd": "السبت", "date": "٢٦ ديسمبر", "type": "exam", "subject": "تنظيم وبناء الحاسبات", "study": "تنظيم وبناء الحاسبات: شفوي ٩–١٠، عملي ١١–١٢ (معمل 1A)", "note": "بعد الضهر تراسل بيانات يبدأ. متعملش حاجة جديدة في تنظيم."},
+  {"id": "d12", "iso": "2026-12-27", "wd": "الأحد", "date": "٢٧ ديسمبر", "type": "exam", "subject": "تراسل البيانات", "study": "تراسل البيانات: شفوي ٤–٥ العصر، قاعة ١", "note": "الصبح تراسل بيانات، وبعد الامتحان هندسة البرمجيات."},
+  {"id": "d13", "iso": "2026-12-28", "wd": "الاثنين", "date": "٢٨ ديسمبر", "type": "exam", "subject": "هندسة البرمجيات", "study": "هندسة البرمجيات: شفوي ٩–١٠، عملي ١١–١٢ (معمل 1A)", "note": "بعد الضهر راحة. من بكرة التحضير للتحريري."},
+  {"id": "d14", "iso": "2026-12-29", "wd": "الثلاثاء", "date": "٢٩ ديسمبر", "type": "study", "study": "هندسة البرمجيات: محاضرات ١–٤ (المتطلبات والـ DFDs)", "note": "التحريري ٣ يناير. المحاضرات والملخصات اللي كتبتها في ديسمبر هي المادة."},
+  {"id": "d15", "iso": "2026-12-30", "wd": "الأربعاء", "date": "٣٠ ديسمبر", "type": "study", "study": "هندسة البرمجيات: محاضرات ٥–٧ (use case و design)", "note": "ارسم diagram واحد بإيدك لكل نوع. ده اللي بييجي في التحريري."},
+  {"id": "d16", "iso": "2026-12-31", "wd": "الخميس", "date": "٣١ ديسمبر", "type": "study", "study": "جبر خطي: محاضرات ٨–١٠ (القيم الذاتية)، و٢٠ دقيقة هندسة برمجيات", "note": "هندسة البرمجيات بعد ٣ أيام، خد الـ٢٠ دقيقة بجدية."},
+  {"id": "d17", "iso": "2027-01-01", "wd": "الجمعة", "date": "١ يناير", "type": "study", "study": "هندسة البرمجيات: محاضرات ٨–١٠، وشيتات المادة", "note": "شيتات ديسمبر هي نفسها أسئلة التحريري تقريبًا."},
+  {"id": "d18", "iso": "2027-01-02", "wd": "السبت", "date": "٢ يناير", "type": "revision", "study": "مراجعة هندسة البرمجيات كاملة من الملخصات والشيتات", "note": "بكرة الامتحان. مفيش حاجة جديدة، ونام بدري."},
+  {"id": "d19", "iso": "2027-01-03", "wd": "الأحد", "date": "٣ يناير", "type": "exam", "subject": "هندسة البرمجيات", "study": "هندسة البرمجيات، تحريري ١٠ الصبح", "note": "بعد الضهر راحة. لو عندك طاقة، ساعة جبر خطي خفيفة."},
+  {"id": "d20", "iso": "2027-01-04", "wd": "الاثنين", "date": "٤ يناير", "type": "revision", "study": "مراجعة جبر خطي كاملة: شيتات ٤.١–٤.٦ وغلطات الكويز", "note": "بكرة الامتحان. أي مسألة وقفت فيها قبل كده، حلها تاني من الأول."},
+  {"id": "d21", "iso": "2027-01-05", "wd": "الثلاثاء", "date": "٥ يناير", "type": "exam", "subject": "الجبر الخطي", "study": "الجبر الخطي، تحريري ١٠ الصبح", "note": "بعد الضهر راحة. تنظيم وبناء الحاسبات من بكرة."},
+  {"id": "d22", "iso": "2027-01-06", "wd": "الأربعاء", "date": "٦ يناير", "type": "study", "study": "تنظيم وبناء الحاسبات: محاضرات ١–٤ (CPU و instruction cycle)", "note": "التحريري ١٠ يناير، فاضل ٤ أيام. محاضرتين الصبح ومحاضرتين بعد الضهر."},
+  {"id": "d23", "iso": "2027-01-07", "wd": "الخميس", "date": "٧ يناير", "type": "study", "study": "تنظيم وبناء الحاسبات: محاضرات ٥–٧ (الحساب والـ addressing)", "note": "الحساب بيتحل بورقة وقلم، متقراهوش بعينك."},
+  {"id": "d24", "iso": "2027-01-08", "wd": "الجمعة", "date": "٨ يناير", "type": "study", "study": "رياضيات متقطعة: محاضرات ١–٤ (تحريري ١٢ يناير)", "note": "تنظيم وبناء الحاسبات واقف لحد مراجعة بكرة، مش هيتنسي."},
+  {"id": "d25", "iso": "2027-01-09", "wd": "السبت", "date": "٩ يناير", "type": "revision", "study": "مراجعة تنظيم وبناء الحاسبات كاملة", "note": "بكرة الامتحان. الحساب والذاكرة والـ cache بس."},
+  {"id": "d26", "iso": "2027-01-10", "wd": "الأحد", "date": "١٠ يناير", "type": "exam", "subject": "تنظيم وبناء الحاسبات", "study": "تنظيم وبناء الحاسبات، تحريري ١٠ الصبح", "note": "بعد الضهر رياضيات متقطعة."},
+  {"id": "d27", "iso": "2027-01-11", "wd": "الاثنين", "date": "١١ يناير", "type": "revision", "study": "مراجعة رياضيات متقطعة كاملة", "note": "بكرة الامتحان."},
+  {"id": "d28", "iso": "2027-01-12", "wd": "الثلاثاء", "date": "١٢ يناير", "type": "exam", "subject": "الرياضيات المتقطعة", "study": "الرياضيات المتقطعة، تحريري ١٠ الصبح", "note": "بعد الضهر تراسل بيانات."},
+  {"id": "d29", "iso": "2027-01-13", "wd": "الأربعاء", "date": "١٣ يناير", "type": "revision", "study": "مراجعة تراسل بيانات كاملة", "note": "بكرة الامتحان. الشيتات والامتحانات القديمة بس."},
+  {"id": "d30", "iso": "2027-01-14", "wd": "الخميس", "date": "١٤ يناير", "type": "exam", "subject": "تراسل بيانات", "study": "تراسل بيانات، تحريري ١٠ الصبح", "note": "بعد الضهر راحة. فاضلك مادة واحدة."},
+  {"id": "d31", "iso": "2027-01-15", "wd": "الجمعة", "date": "١٥ يناير", "type": "study", "study": "هياكل البيانات: محاضرات ١–٥، والشيتات", "note": "الشيتات اللي محلولاش، حلها من الأول."},
+  {"id": "d32", "iso": "2027-01-16", "wd": "السبت", "date": "١٦ يناير", "type": "revision", "study": "هياكل البيانات: محاضرات ٦–١٠، ومسائل محلولة", "note": "بكرة آخر امتحان."},
+  {"id": "d33", "iso": "2027-01-17", "wd": "الأحد", "date": "١٧ يناير", "type": "exam", "subject": "هياكل البيانات والخوارزميات", "study": "هياكل البيانات والخوارزميات، تحريري ١٠ الصبح", "note": "خلصت."},
+];
+
+(function () {
+  'use strict';
+
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  var KEY = 'sp1.state.v1';
+  var CODE_PREFIX = 'SP1-';
+  var VERSION = 1;
+  var ORDER = DAYS.map(function (d) { return d.id; });
+  var TOTAL = DAYS.length;
+  var TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
+
+  /* ---- sync: a small Apps Script store, one room per device group ---- */
+  var SYNC_URL = 'https://script.google.com/macros/s/AKfycby-RnQ0rV22HH7dttgxRP9sBUn8qP9kcVA0afnHILyFe7-Zhic3cqlJJkFZgvnllIeM/exec';
+  var ROOM_KEY = 'sp2.room';
+  var ROOM_RE = /^[a-z0-9]{8,40}$/;
+  var POLL_MS = 20000;
+
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ---- code: 7 bytes = version + 33-bit mask + crc8, base32 ---- */
+  function crc8(bytes) {
+    var c = 0;
+    for (var i = 0; i < bytes.length; i++) {
+      c ^= bytes[i];
+      for (var b = 0; b < 8; b++) c = (c & 0x80) ? ((c << 1) ^ 0x07) & 0xff : (c << 1) & 0xff;
+    }
+    return c;
+  }
+  var B32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  function toB32(bytes) {
+    var bits = 0, val = 0, out = '';
+    for (var i = 0; i < bytes.length; i++) {
+      val = (val << 8) | bytes[i];
+      bits += 8;
+      while (bits >= 5) { out += B32[(val >>> (bits - 5)) & 31]; bits -= 5; }
+    }
+    if (bits > 0) out += B32[(val << (5 - bits)) & 31];
+    return out;
+  }
+  function fromB32(str) {
+    var bits = 0, val = 0, out = [];
+    for (var i = 0; i < str.length; i++) {
+      var idx = B32.indexOf(str[i]);
+      if (idx < 0) return null;
+      val = (val << 5) | idx;
+      bits += 5;
+      if (bits >= 8) { out.push((val >>> (bits - 8)) & 0xff); bits -= 8; }
+    }
+    return out;
+  }
+  function encodeCode(doneIds) {
+    var set = {}, mask = [0, 0, 0, 0, 0];
+    for (var i = 0; i < doneIds.length; i++) set[doneIds[i]] = true;
+    for (var j = 0; j < ORDER.length; j++) if (set[ORDER[j]]) mask[j >> 3] |= 1 << (j & 7);
+    var bytes = [VERSION, mask[0], mask[1], mask[2], mask[3], mask[4]];
+    bytes.push(crc8(bytes));
+    return CODE_PREFIX + toB32(bytes);
+  }
+  function decodeCode(text) {
+    if (typeof text !== 'string') return null;
+    var s = text.toUpperCase().replace(/[\s-]+/g, '');
+    if (s.length === 15 && s.indexOf('SP1') === 0) s = s.slice(3);
+    if (!/^[A-Z2-7]{12}$/.test(s)) return null;
+    var bytes = fromB32(s);
+    if (!bytes) return null;
+    if (bytes.length !== 7) return null;
+    var body = bytes.slice(0, 6);
+    if (crc8(body) !== bytes[6]) return null;
+    if (body[0] !== VERSION) return null;
+    var done = [];
+    for (var i = 0; i < ORDER.length; i++) if (body[1 + (i >> 3)] & (1 << (i & 7))) done.push(ORDER[i]);
+    return { done: done };
+  }
+
+  /* ---- state: m[id] = { s: 1|0, t: ms }. newest t wins when two devices disagree ---- */
+  var state = { m: {} };
+  var storageOk = true;
+  var syncRoom = null;
+  var pulling = false;
+  var pushTimer = null;
+
+  function doneIds() {
+    return ORDER.filter(function (id) { return state.m[id] && state.m[id].s; });
+  }
+  function hasProgress() {
+    for (var i = 0; i < ORDER.length; i++) if (state.m[ORDER[i]] && state.m[ORDER[i]].s) return true;
+    return false;
+  }
+  function loadLocal() {
+    var out = { m: {}, room: null, legacy: false };
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var s = JSON.parse(raw);
+        if (s && s.m && typeof s.m === 'object') {
+          ORDER.forEach(function (id) {
+            var e = s.m[id];
+            if (e && typeof e === 'object') out.m[id] = { s: e.s ? 1 : 0, t: Number(e.t) || 0 };
+          });
+        } else if (s && Array.isArray(s.done)) {
+          out.legacy = true;
+          s.done.forEach(function (id) { if (ORDER.indexOf(id) >= 0) out.m[id] = { s: 1, t: 0 }; });
+        }
+      }
+    } catch (e) {}
+    try { out.room = localStorage.getItem(ROOM_KEY) || null; } catch (e) {}
+    return out;
+  }
+  function persist() {
+    var payload = { v: 2, m: state.m, code: encodeCode(doneIds()) };
+    try {
+      localStorage.setItem(KEY, JSON.stringify(payload));
+      storageOk = true;
+    } catch (e) { storageOk = false; }
+    var note = document.getElementById('storageNote');
+    if (note) note.hidden = storageOk;
+  }
+  function saveRoom(room) {
+    try { localStorage.setItem(ROOM_KEY, room); } catch (e) {}
+  }
+  function mergeMap(map) {
+    var changed = false;
+    if (!map || typeof map !== 'object') return false;
+    Object.keys(map).forEach(function (id) {
+      if (ORDER.indexOf(id) < 0) return;
+      var inc = map[id];
+      if (!inc || typeof inc !== 'object') return;
+      var t = Number(inc.t) || 0;
+      var prev = state.m[id];
+      if (!prev || t > (Number(prev.t) || 0)) {
+        state.m[id] = { s: inc.s ? 1 : 0, t: t };
+        changed = true;
+      }
+    });
+    return changed;
+  }
+
+  function syncNote(ok) {
+    var line = document.getElementById('syncLine');
+    if (!line) return;
+    if (!syncRoom) {
+      line.textContent = 'التزامن مقفول على الجهاز ده. تقدمك هنا محفوظ لوحده.';
+      return;
+    }
+    line.textContent = ok === false
+      ? 'مش قادر أوصل للسيرفر دلوقتي. تقدمك محفوظ على الجهاز، وهيتزامن أول ما النت يرجع.'
+      : 'متزامن بين أجهزتك لوحدها.';
+  }
+
+  function pull() {
+    if (!syncRoom || pulling) return;
+    pulling = true;
+    fetch(SYNC_URL + '?room=' + encodeURIComponent(syncRoom) + '&_=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        pulling = false;
+        if (data && data.ok && mergeMap(data.m)) { persist(); render(); }
+        syncNote(true);
+      })
+      .catch(function () { pulling = false; syncNote(false); });
+  }
+
+  function push() {
+    if (!syncRoom) return;
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(function () {
+      fetch(SYNC_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ room: syncRoom, m: state.m, t: Date.now() })
+      }).then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (data && data.ok && mergeMap(data.m)) { persist(); render(); }
+          syncNote(true);
+        })
+        .catch(function () { syncNote(false); });
+    }, 350);
+  }
+
+  /* ---- dates ---- */
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function daysBetween(a, b) {
+    var x = a.split('-').map(Number), y = b.split('-').map(Number);
+    return Math.round((Date.UTC(y[0], y[1] - 1, y[2]) - Date.UTC(x[0], x[1] - 1, x[2])) / 86400000);
+  }
+
+  /* ---- build ---- */
+  var CHIP = {
+    exam: '<span class="chip chip-exam">امتحان</span>',
+    revision: '<span class="chip chip-rev">مراجعة</span>',
+    homework: '<span class="chip chip-hw">واجب</span>'
+  };
+
+  var KIND = {
+    oral: { cls: 'chip-oral', label: 'شفوي' },
+    practical: { cls: 'chip-prac', label: 'عملي' },
+    written: { cls: 'chip-written', label: 'تحريري' }
+  };
+
+  function buildExams() {
+    var box = document.getElementById('exams');
+    function head(title, note) {
+      var h = document.createElement('div');
+      h.className = 'exams-sub';
+      h.innerHTML = '<b>' + esc(title) + '</b><span>' + esc(note) + '</span>';
+      box.appendChild(h);
+    }
+    function card(x) {
+      var k = KIND[x.kind] || KIND.written;
+      var el = document.createElement('div');
+      el.className = 'exam';
+      el.innerHTML = '<div class="exam-day">' + esc(x.wd) + ' ' + esc(x.date) + '</div>' +
+        '<div class="exam-name">' + esc(x.subject) + '</div>' +
+        '<div class="exam-time">' + esc(x.time) + '</div>' +
+        '<div class="exam-meta"><span class="chip ' + k.cls + '">' + k.label + '</span>' +
+        (x.room ? '<span class="exam-room">' + esc(x.room) + '</span>' : '') + '</div>';
+      box.appendChild(el);
+    }
+    head('العملي والشفوي', 'سكشن ٢ · ٢٢–٢٨ ديسمبر');
+    var note = document.createElement('p');
+    note.className = 'exams-note';
+    note.innerHTML = 'الخميس ٢٤ ديسمبر عليه امتحانين: عملي هياكل البيانات ٩–١٠ في معمل 1A، وشفويها ١٢–١ الضهر في قاعة ١. ونفس الحكاية السبت ٢٦ والاثنين ٢٨.';
+    box.appendChild(note);
+    EXAMS.forEach(function (x) { if (x.kind !== 'written') card(x); });
+    head('التحريري', 'يناير · زي ما كان في الجدول');
+    EXAMS.forEach(function (x) { if (x.kind === 'written') card(x); });
+  }
+
+  function buildWeeks() {
+    var box = document.getElementById('weeks');
+    var today = todayISO();
+    for (var i = 0; i < DAYS.length; i += 7) {
+      var chunk = DAYS.slice(i, i + 7);
+      var week = document.createElement('section');
+      week.className = 'week';
+      var range = 'من ' + chunk[0].date + ' لـ ' + chunk[chunk.length - 1].date;
+      var head = document.createElement('div');
+      head.className = 'week-head';
+      head.innerHTML = '<span class="week-title">الأسبوع ' + ['الأول', 'التاني', 'التالت', 'الرابع', 'الخامس'][i / 7] + '</span>' +
+        '<span class="week-range">' + esc(range) + '</span>' +
+        '<span class="week-count" data-week-count="' + i / 7 + '"></span>';
+      var list = document.createElement('ul');
+      list.className = 'days';
+      chunk.forEach(function (day) {
+        var li = document.createElement('li');
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'day' + (day.type === 'exam' ? ' is-exam' : '');
+        b.setAttribute('data-id', day.id);
+        b.setAttribute('aria-pressed', 'false');
+        var chips = CHIP[day.type] || '';
+        if (day.iso === today) chips = '<span class="chip chip-today">النهاردة</span>' + chips;
+        b.innerHTML = '<span class="tick" aria-hidden="true">' + TICK + '</span>' +
+          '<span class="day-body">' +
+            '<span class="day-top"><span class="date">' + esc(day.wd) + ' ' + esc(day.date) + '</span>' + chips + '</span>' +
+            '<span class="study">' + esc(day.study) + '</span>' +
+            (day.note ? '<span class="note">' + esc(day.note) + '</span>' : '') +
+          '</span>';
+        b.addEventListener('click', function () { toggle(day.id); });
+        li.appendChild(b);
+        list.appendChild(li);
+      });
+      week.appendChild(head);
+      week.appendChild(list);
+      box.appendChild(week);
+    }
+  }
+
+  function toggle(id) {
+    var cur = !!(state.m[id] && state.m[id].s);
+    state.m[id] = { s: cur ? 0 : 1, t: Date.now() };
+    persist();
+    render();
+    push();
+  }
+
+  function clearAll() {
+    var t = Date.now();
+    ORDER.forEach(function (id) { state.m[id] = { s: 0, t: t }; });
+    persist();
+    render();
+    push();
+  }
+
+  function render() {
+    var ids = doneIds();
+    var done = ids.length;
+    var left = TOTAL - done;
+    var pct = Math.round((done / TOTAL) * 100);
+
+    document.querySelectorAll('.day').forEach(function (b) {
+      var id = b.getAttribute('data-id');
+      b.setAttribute('aria-pressed', (state.m[id] && state.m[id].s) ? 'true' : 'false');
+    });
+
+    document.getElementById('statDone').textContent = ar(done);
+    document.getElementById('statLeft').textContent = ar(left);
+    document.getElementById('heroFill').style.width = pct + '%';
+    document.getElementById('heroBar').setAttribute('aria-valuenow', String(done));
+    document.getElementById('topFill').style.width = pct + '%';
+    document.getElementById('topPct').textContent = ar(pct) + '٪';
+    document.getElementById('barPct').textContent = ar(pct) + '٪';
+
+    var line = document.getElementById('barLine');
+    if (done === 0) line.innerHTML = 'لسه مبدأتش، ابدأ من أول يوم فاضل';
+    else if (done === TOTAL) line.innerHTML = '<b>خلصت الجدول كله</b>، بالتوفيق في الامتحانات';
+    else line.innerHTML = 'خلصت <b>' + ar(done) + '</b> من ' + ar(TOTAL) + ' يوم';
+
+    for (var w = 0; w < 5; w++) {
+      var cell = document.querySelector('[data-week-count="' + w + '"]');
+      if (!cell) continue;
+      var chunk = DAYS.slice(w * 7, w * 7 + 7);
+      var d = chunk.filter(function (day) { return ids.indexOf(day.id) >= 0; }).length;
+      cell.textContent = ar(d) + ' من ' + ar(chunk.length);
+    }
+
+    var today = todayISO();
+    var next = null, nextIndex = -1;
+    for (var i = 0; i < EXAMS.length; i++) {
+      if (EXAMS[i].iso >= today) { next = EXAMS[i]; nextIndex = i; break; }
+    }
+    var num = document.getElementById('statExam');
+    var label = document.getElementById('statExamLabel');
+    if (next) {
+      var gap = daysBetween(today, next.iso);
+      if (gap === 0) { num.textContent = 'النهاردة'; num.classList.add('is-word'); }
+      else { num.textContent = ar(gap); num.classList.remove('is-word'); }
+      label.textContent = nextIndex === 0 ? 'يوم على أول امتحان' : 'يوم على الامتحان الجاي';
+    } else {
+      num.textContent = 'خلصت';
+      num.classList.add('is-word');
+      label.textContent = 'كل الامتحانات';
+    }
+
+    document.getElementById('codeVal').textContent = encodeCode(ids);
+  }
+
+  /* ---- sheet (code import only; sync needs no setup) ---- */
+  var overlay = document.getElementById('overlay');
+  var codeInput = document.getElementById('codeInput');
+  var codeErr = document.getElementById('codeErr');
+  var sheetTitle = document.getElementById('sheetTitle');
+  var sheetLede = document.getElementById('sheetLede');
+  var startFreshBtn = document.getElementById('startFresh');
+  var sheetClose = document.getElementById('sheetClose');
+
+  function openSheet(mode) {
+    codeErr.hidden = true;
+    codeInput.value = '';
+    if (mode === 'import') {
+      sheetTitle.textContent = 'الصق الكود';
+      sheetLede.textContent = 'هيستبدل التقدم اللي على الجهاز ده بالتقدم اللي في الكود.';
+      document.getElementById('useCode').textContent = 'استورد';
+      startFreshBtn.hidden = true;
+      sheetClose.hidden = false;
+    } else {
+      sheetTitle.textContent = 'عندك كود من قبل؟';
+      sheetLede.textContent = 'لو فتحت الجدول ده على جهاز تاني، أو حد بعتلك كود، الصقه هنا وهيرجع تقدمك زي ما هو.';
+      document.getElementById('useCode').textContent = 'افتح بالكود';
+      startFreshBtn.hidden = false;
+      sheetClose.hidden = true;
+    }
+    overlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { codeInput.focus(); }, 60);
+  }
+  function closeSheet() {
+    overlay.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function applyCode() {
+    var parsed = decodeCode(codeInput.value);
+    if (!parsed) { codeErr.hidden = false; codeInput.focus(); return false; }
+    var t = Date.now();
+    var m = {};
+    ORDER.forEach(function (id) { m[id] = { s: parsed.done.indexOf(id) >= 0 ? 1 : 0, t: t }; });
+    state.m = m;
+    persist();
+    render();
+    push();
+    closeSheet();
+    return true;
+  }
+
+  document.getElementById('useCode').addEventListener('click', function () { applyCode(); });
+  codeInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); applyCode(); } });
+  codeInput.addEventListener('input', function () { codeErr.hidden = true; });
+  startFreshBtn.addEventListener('click', function () {
+    clearAll();
+    closeSheet();
+    toast('اتعملك كود جديد، موجود تحت');
+  });
+  sheetClose.addEventListener('click', closeSheet);
+  document.getElementById('importBtn').addEventListener('click', function () { openSheet('import'); });
+
+  var resetBtn = document.getElementById('resetBtn');
+  var resetTimer = null;
+  resetBtn.addEventListener('click', function () {
+    if (resetBtn.getAttribute('data-armed') !== '1') {
+      resetBtn.setAttribute('data-armed', '1');
+      resetBtn.textContent = 'متأكد؟ التقدم هيتمسح';
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(function () {
+        resetBtn.removeAttribute('data-armed');
+        resetBtn.textContent = 'ابدأ من الأول';
+      }, 5000);
+      return;
+    }
+    clearTimeout(resetTimer);
+    resetBtn.removeAttribute('data-armed');
+    resetBtn.textContent = 'ابدأ من الأول';
+    clearAll();
+    toast('التقدم اتمسح، الكود الجديد جاهز');
+  });
+
+  /* ---- copy ---- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+  }
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    var code = encodeCode(doneIds());
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = code;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      toast(ok ? 'الكود اتنسخ' : 'مقدرتش أنسخ، علّم على الكود بإيدك');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(function () { toast('الكود اتنسخ'); }, fallback);
+    } else fallback();
+  });
+
+  /* ---- boot ---- */
+  var saved = loadLocal();
+  state.m = saved.m;
+
+  var hashRoom = '';
+  try {
+    var mm = (location.hash || '').match(/[#&]r=([a-z0-9]{8,40})/);
+    if (mm) hashRoom = mm[1];
+  } catch (e) {}
+
+  if (hashRoom) {
+    /* one-time pairing link: room lives in the #fragment, is kept on this device, then leaves the URL */
+    syncRoom = hashRoom;
+    saveRoom(syncRoom);
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  } else if (saved.room && ROOM_RE.test(saved.room)) {
+    syncRoom = saved.room;
+  }
+
+  buildExams();
+  buildWeeks();
+  render();
+  syncNote(null);
+  if (syncRoom) {
+    pull();
+    setInterval(function () { if (document.visibilityState === 'visible') pull(); }, POLL_MS);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') pull();
+    });
+    window.addEventListener('online', function () { pull(); push(); });
+  }
+})();
+</script>
+</body>
+</html>
+
